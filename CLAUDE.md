@@ -42,8 +42,8 @@ before writing code. This file is the non-negotiable summary.
 6. **Run `npm run verify`.**
 
 ## Build from the Blueprint (recommended)
-The app's spec lives in **`.ai/blueprint/`** — 8 staged files (customer → triggers →
-goal → objectives → functions → configuration → ERD → UX) with a status lifecycle
+The app's spec lives in **`.ai/blueprint/`** — 9 staged files (ideation & evidence →
+customer → triggers → goal → objectives → functions → configuration → ERD → UX) with a status lifecycle
 `empty → draft → approved`; only `approved` stages are build inputs. Start at
 `.ai/blueprint/README.md`; every stage file embeds its own Agent-instructions block.
 Claude Code skills: `blueprint` (status/next step), `blueprint-interview`,

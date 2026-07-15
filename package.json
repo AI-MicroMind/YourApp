@@ -1,6 +1,6 @@
 {
     "name": "yourapp-by-micromind",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "private": true,
     "description": "YourApp by MicroMind — full-stack SAAS base template. Root scripts host setup, dev, and template integrity guardrails.",
     "engines": {

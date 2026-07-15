@@ -225,10 +225,11 @@ convention was broken — fix it before continuing.
 
 **Purpose:** Staged, machine-readable definition of the app being built — the source agents build FROM  
 **Location:** `/.ai/blueprint/` (start at its `README.md`)  
-**Size:** 9 files (method README + 8 stages)
+**Size:** 10 files (method README + 9 stages)
 
-**The stages:** 01 customer profile → 02 trigger moments → 03 goal → 04 objectives →
-05 business functions → 06 configuration → 07 ERD → 08 UX.
+**The stages:** 00 ideation & evidence → 01 customer profile → 02 trigger moments →
+03 goal → 04 objectives → 05 business functions → 06 configuration → 07 ERD → 08 UX.
+Stage 00 is divergent and evidence-gated — it licenses stage 01 and is never a build input.
 
 **Key Concepts:**
 
@@ -710,7 +711,7 @@ The seed (`npm run db:setup`) is **re-run-safe**.
 ### Build from the Blueprint (recommended first)
 
 1. Read `.ai/blueprint/README.md`, then each stage's frontmatter `status` (Claude Code: run the `blueprint` skill)
-2. Interview the owner to fill stages 01→08 — each stage file's embedded "Agent instructions" is self-guiding; write drafts in English
+2. Interview the owner to fill stages 00→08 — each stage file's embedded "Agent instructions" is self-guiding; write drafts in English. Starting from a raw idea? Stage 00 (ideation & evidence — real, dated field conversations) comes first; owners who operate where the problem lives complete it in one session from lived evidence
 3. Get the owner's explicit approval per stage (`draft` → `approved`); only `approved` stages are build inputs
 4. Data model: turn stages 05+07 into tenancy-correct Prisma models + migration + seed
 5. Build one function/page at a time through the feature path below; record each in the stage's `built:` ledger

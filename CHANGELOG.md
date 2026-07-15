@@ -6,6 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [1.4.1] — 2026-07-15
+
+### 🧭 Method
+
+- **Stage 00 — Ideation & Evidence** (`.ai/blueprint/00-ideation.md`): a divergent pre-spec stage — 3–7 candidate problems → selection rubric (severity/frequency/access/proximity + envelope gate) → field-validation plan → dated evidence log (verbatim original-language quotes, observed workarounds) → persevere/pivot/stop decision. **Never a build input**: `approved` means exactly one thing — the licence to start stage 01. Closes the gap where interviewing an unvalidated idea produced confident fiction. **Operating-founder fast path**: same evidence bar, filled in one session from lived incidents (no "skipped" status).
+- **Stage-01 readiness triage**: before the first interview question, the owner must name one real person/role they personally saw struggle with the problem — hypothetical answers route to Stage 00.
+- Stage 00 is surface-agnostic by design: it needs no IDE and may run in a coding agent or on any MicroMind-Core-connected chat surface.
+
+### 🛠️ Skills
+
+- `blueprint` (orchestrator): new **Analyze — cross-stage consistency pass** (11 ordered checks: actors, moments, roles, objective↔function orphans, agent-action/confirm-required flag rule, page↔function reachability both ways, ERD noun coverage, configuration validity, SDK-barrel/nav rules, 00-never-cited) reported as an ERROR/WARN findings table — report-only, fixes go through re-interviews. New routing rules: 00-in-fieldwork progress reporting, and an Analyze offer once everything is approved and nothing is built. Stage range now 00→08 (fixing a latent file-count off-by-one).
+- `blueprint-interview`: **clarify coverage sweep** — before asking anything, silently sweep six ambiguity classes (actors & roles, data & lifecycle, permissions & visibility, edge cases, design-changing non-functionals, integration boundaries) and spend the unchanged ≤6-question budget on the material gaps only, stating assumptions for the rest. Triggers now include "I don't have an idea yet".
+
+### 📚 Docs
+
+- Blueprint README: Stage-00 row, never-a-build-input rule, and a new "Relation to other spec workflows" note — the coverage sweep and Analyze pass are patterns adapted from GitHub's spec-kit (MIT); spec-kit itself is deliberately not layered onto this template (its plan phase re-decides what the fixed stack already decides).
+- Stage counts updated across CLAUDE.md / AGENTS.md / GEMINI.md / AI_AGENTS_GUIDE.md / README.md.
+
+---
+
 ## [1.4.0] — 2026-07-14
 
 ### 🧭 Blueprint Skill Pack

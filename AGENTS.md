@@ -43,8 +43,8 @@ Page (`client/src/pages`) → route (`client/src/App.jsx`) → nav item (`core:f
 (`server/src/routes/app.js`) + `appService.js` call → **`npm run verify`**.
 
 ## Build from the Blueprint (recommended)
-The app's spec lives in **`.ai/blueprint/`** — 8 staged files (customer → triggers →
-goal → objectives → functions → configuration → ERD → UX), lifecycle
+The app's spec lives in **`.ai/blueprint/`** — 9 staged files (ideation & evidence →
+customer → triggers → goal → objectives → functions → configuration → ERD → UX), lifecycle
 `empty → draft → approved`; only `approved` stages are build inputs. Start at
 `.ai/blueprint/README.md` and follow each stage file's embedded Agent-instructions
 block — self-guiding for ANY coding agent (Claude Code additionally ships the skills

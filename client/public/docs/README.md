@@ -25,7 +25,7 @@ A modern, full-stack SAAS application template built with **React**, **Node.js**
 | 🔐 **Auth & Security** | JWT auth, 4 roles (Admin/Manager/User/Viewer), helmet, rate limiting, protected routes |
 | 📚 **Built-in Docs Hub** | 18 documentation files accessible at `/docs` inside your app |
 | 🚀 **Go-to-Market Tools** | AI prompt guides for websites, marketing materials, and sales flyers |
-| 🧭 **The Blueprint** | Guided founder interview → machine-readable app spec (`.ai/blueprint/`) any AI coding agent builds features from, gated by `npm run verify` |
+| 🧭 **The Blueprint** | Guided ideation + founder interview → machine-readable app spec (`.ai/blueprint/`) any AI coding agent builds features from, gated by `npm run verify` |
 
 ---
 

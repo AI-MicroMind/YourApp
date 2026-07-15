@@ -1,6 +1,6 @@
 {
     "name": "YourApp by MicroMind — Base Template",
-    "version": "1.4.0",
+    "version": "1.4.1",
     "description": "Machine-readable manifest of PROTECTED template assets. `npm run verify` (scripts/verify-template.js) fails if any of these are missing. When building a new app on this template, DO NOT delete protected paths, pages, SDKs, or core navigation items.",
     "protectedPaths": [
         "client/src/sdk",

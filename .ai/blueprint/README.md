@@ -18,6 +18,7 @@ Fill them in numeric order — each stage builds on the ones before it.
 
 | Stage | File | Captures | Feeds |
 |---|---|---|---|
+| 00 | `00-ideation.md` | Divergent idea selection + dated field evidence | Licenses 01 — never a build input |
 | 01 | `01-customer-profile.md` | Who the app serves; personas; role mapping | 02, 05, 08 |
 | 02 | `02-trigger-moments.md` | The concrete situations that make someone open the app | 03, 04, 05 |
 | 03 | `03-goal.md` | One-sentence north star + explicit out-of-scope fence | 04, 05 |
@@ -44,9 +45,11 @@ Each stage file's frontmatter carries `status:` and `updated:` (date of last wri
 
 ## How agents use the Blueprint
 
-1. Read this README, then stages 01 → 08 (frontmatter first — it tells you each stage's state).
+1. Read this README, then stages 00 → 08 (frontmatter first — it tells you each stage's state).
 2. **Only `approved` stages are build inputs.** Never generate schema, pages, or endpoints
-   from an `empty` or `draft` stage — interview and get approval first.
+   from an `empty` or `draft` stage — interview and get approval first. Stage 00 is the
+   inverse exception: even `approved` it is never a build input — nothing is ever
+   generated from it (it licenses stage 01, nothing more).
 3. Each stage file is self-guiding: follow its embedded *Agent instructions* block to
    interview the owner and fill it. Converse in the owner's language; write the file
    content in English (the canonical spec language).
@@ -86,3 +89,12 @@ its own history:
 
 Together these tell any agent (or human) exactly how far the app has progressed
 without reading a line of code.
+
+## Relation to other spec workflows
+
+The Blueprint replaces spec-driven toolkits (e.g. GitHub's spec-kit) in this template —
+do not layer both: two spec systems with competing constitutions confuse every agent
+that follows. The interview's coverage sweep and the orchestrator's Analyze pass are
+patterns adapted from spec-kit (MIT-licensed). Spec-kit's "plan" phase is deliberately
+absent here: this template IS the plan (fixed stack, SDKs, tenancy pattern, the 7-step
+feature path), and its guardrails exist so agents never re-decide it.

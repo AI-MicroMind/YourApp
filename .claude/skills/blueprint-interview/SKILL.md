@@ -1,6 +1,6 @@
 ---
 name: blueprint-interview
-description: "Run the founder interview for the next (or a named) Blueprint stage in .ai/blueprint/ and write the stage file. Use when the user wants to define their app - customer, personas, trigger moments, goal, objectives, business functions, configuration, data model, or pages - or says 'interview me', 'let's fill the blueprint', in any language."
+description: "Run the founder interview for the next (or a named) Blueprint stage in .ai/blueprint/ and write the stage file. Use when the user wants to define their app - ideation & evidence, customer, personas, trigger moments, goal, objectives, business functions, configuration, data model, or pages - or says 'interview me', 'let's fill the blueprint', or 'I don't have an idea yet', in any language."
 ---
 
 # Blueprint interview — fill one stage
@@ -12,16 +12,26 @@ that stage — that section is your authority; this skill only adds the workflow
 ## Procedure
 
 1. **Pick the stage.** If the user named one (by number or topic), use it. Otherwise take
-   the first stage in 01→08 order whose `status` is not `approved`. If `.ai/blueprint/` is
+   the first stage in 00→08 order whose `status` is not `approved`. If `.ai/blueprint/` is
    missing or broken, stop and run the `blueprint` skill first (it self-heals the
    structure).
 2. **Load context.** Read the chosen stage file fully — headings, inline example, and its
    Agent-instructions section — plus every stage it depends on (listed there). If a
    dependency is not `approved`, say so and offer to interview that stage instead.
 3. **Interview.** Converse in the user's language. At most 6 questions, asked in batches of
-   2–3 — never a wall of questions. Propose concrete defaults from what you already know
-   (earlier stages, this conversation, their business) so the owner corrects rather than
-   composes. Mirror your understanding back before writing anything.
+   2–3 — never a wall of questions. **Choose the questions with a coverage sweep (done
+   silently, before asking anything):** sweep the stage's headings against six ambiguity
+   classes — actors & roles · data & its lifecycle (created / changed / closed, by whom,
+   when) · permissions & visibility · edge cases & failure moments · non-functionals that
+   would change the design (volume, languages, compliance, devices) · integration
+   boundaries (what deliberately stays outside the app). Mark each class resolved /
+   material gap / not applicable to this stage, then spend the ≤6-question budget on the
+   material gaps only, most consequential first. The sweep buys better question CHOICE,
+   never more questions — the budget stays ≤6; for the rest, state your assumption ("I'm
+   assuming X from stage 02 — correct me if I'm wrong") instead of asking. Propose
+   concrete defaults from what you already know (earlier stages, this conversation, their
+   business) so the owner corrects rather than composes. Mirror your understanding back
+   before writing anything.
 4. **Write the stage.** Content in ENGLISH under the stage's existing headings. Keep the
    "Agent instructions" section verbatim. Remove the `*Example (replace):*` line once real
    content replaces it. Set `status: draft` and `updated:` to today. Leave any `built:`
