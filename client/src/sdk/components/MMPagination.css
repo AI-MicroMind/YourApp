@@ -28,7 +28,7 @@
 
 .mm-pagination-select:focus {
     outline: none;
-    border-color: var(--primary, #E0AA3E);
+    border-color: var(--primary);
 }
 
 .mm-pagination-info {
@@ -61,7 +61,7 @@
 
 .mm-pagination-btn:hover:not(:disabled) {
     background: var(--bg-hover, #262626);
-    border-color: var(--primary, #E0AA3E);
+    border-color: var(--primary);
 }
 
 .mm-pagination-btn:disabled {
@@ -70,9 +70,9 @@
 }
 
 .mm-pagination-number.active {
-    background: var(--primary, #E0AA3E);
-    color: #000;
-    border-color: var(--primary, #E0AA3E);
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
     font-weight: 600;
 }
 

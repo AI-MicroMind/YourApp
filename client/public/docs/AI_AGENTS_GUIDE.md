@@ -1,4 +1,4 @@
-# 🤖 AI Agents Guide - MicroMind Base SAAS Template
+# 🤖 AI Agents Guide - YourApp by MicroMind
 
 **Complete documentation index and quick-start guide for AI coding agents working with this template.**
 
@@ -6,9 +6,39 @@
 
 ## 📋 Quick Reference
 
-This template is a **production-ready multi-tenant SAAS platform** with authentication, analytics, AI services, team collaboration, and subscription management.
+This template is a **production-ready multi-tenant SAAS platform** with authentication, analytics, AI services, team collaboration, and subscription management. It is distributed as a **folder copy** (no git repository) — a new app starts with `node scripts/init-app.js --name "My App"` followed by `npm run setup`.
 
-**Template Location:** `D:\templates\MicroMind-Base-Template\`
+---
+
+## 🚦 Before You Build — Read the Rules, Then Verify
+
+This template ships **per-IDE rule files** so your assistant picks up the standards
+automatically. They all summarize `.ai/constitution.md`:
+
+| IDE / Agent | File it auto-loads |
+|-------------|--------------------|
+| Claude Code | `CLAUDE.md` |
+| Google Antigravity / Gemini | `GEMINI.md`, `AGENTS.md` |
+| Cursor | `.cursor/rules/yourapp.mdc` |
+| Any agent | `AGENTS.md` + `.ai/constitution.md` |
+
+**Protected assets** (the SDKs, the core nav sections — My Co-Pilots, Documents,
+Dashboards, Report Bot, Reports Explorer, Documentation, Campus — and core pages) are
+listed in [`TEMPLATE.lock.md`](TEMPLATE.lock.md) and [`template.manifest.json`](template.manifest.json).
+**Never delete them.**
+
+**After any build or structural change, run the integrity gate:**
+
+```bash
+npm run verify
+```
+
+Six checks run in order: preflight (syntax + SDK load) → template integrity (incl.
+manifest↔package version sync) → i18n completeness → `.env.example` completeness
+(every `process.env`/`import.meta.env` var documented) → hygiene (no internal files,
+no contacts outside `branding.js`, no theme tokens outside `theme.css`, no hex colors
+in JSX) → docs sync check. A non-zero exit means something protected was removed or a
+convention was broken — fix it before continuing.
 
 ---
 
@@ -23,12 +53,12 @@ This template is a **production-ready multi-tenant SAAS platform** with authenti
 **Key Sections:**
 
 - ✨ Features overview (8 major features)
-- 🚀 Quick start (6 steps)
+- 🚀 Quick start (6 steps: copy folder → init-app → setup → .env → db:setup → dev)
 - 📁 Project structure
 - 🗄️ Database schema summary
-- 🎨 V4 SDK component library (16 components)
+- 🎨 V4 SDK component library (20 components)
 - 🌐 Multi-language support (5 languages)
-- 🔑 Default credentials
+- 🔑 Default credentials (admin@acme.com / user@acme.com / jane@example.com)
 - 🛠️ Available npm scripts
 
 **Read this first to understand what the template includes!**
@@ -43,15 +73,15 @@ This template is a **production-ready multi-tenant SAAS platform** with authenti
 
 **Key Sections:**
 
-- 📋 Prerequisites (Node.js, PostgreSQL, etc.)
+- 📋 Prerequisites (Node.js 18.18+, PostgreSQL, etc.)
 - 🚀 8-step setup process
-  - Clone repository
-  - Install dependencies
+  - Copy the template folder + `init-app.js`
+  - Install dependencies (`npm run setup`)
   - PostgreSQL setup (local & Docker)
-  - Environment configuration
-  - Database initialization (Prisma)
-  - Seed demo data
-  - Start dev servers
+  - Environment configuration (incl. mandatory 32+ char JWT_SECRET)
+  - Database initialization (`npm run db:setup` — migrate deploy + seed)
+  - Verify schema
+  - Start dev servers (`npm run dev`)
   - Access application
 - ✅ Verification checklist
 - 🔧 Troubleshooting (6 common issues)
@@ -69,20 +99,18 @@ This template is a **production-ready multi-tenant SAAS platform** with authenti
 
 **Key Sections:**
 
-1. **Changing Logos** (sidebar, login, favicon)
-2. **Updating Color Scheme** (4 example palettes)
-3. **Customizing Typography** (Google Fonts)
-4. **Theme Configuration** (Tailwind config)
+1. **The Branding Config** (`client/src/config/branding.js` — identity + contacts, single source)
+2. **Changing Logos** (via `branding.logoPath`)
+3. **Updating Color Scheme** (`client/src/sdk/styles/theme.css` — token single source; 7 built-in palettes: gold default, sapphire, graphite, teal, coral, violet, mint)
+4. **Customizing Typography** (Google Fonts + font tokens)
 5. **Application Name & Metadata**
 6. **Favicon & Browser Tab**
-7. **Quick Checklist** (10-step branding guide)
+7. **Quick Checklist**
 
-**Color Scheme Examples Included:**
+**Built-in Palettes Documented:**
 
-- 🟢 Corporate Green
-- 🟣 Purple Innovation
-- 🟠 Vibrant Orange
-- 🔵 Professional Teal
+- 💼 B2B: Executive Gold (default), Corporate Sapphire, Graphite, Operatives Teal
+- 🛍️ B2C: Coral Sunset, Violet Pop, Mint Fresh (softer radii + shadows)
 
 **Use this when customizing the template for a new client/project!**
 
@@ -174,11 +202,13 @@ This template is a **production-ready multi-tenant SAAS platform** with authenti
 9. **Troubleshooting** - Common issues & fixes
 10. **Import Reference** - All components listed
 
-**Covers All 12 Components:**
+**Covers All 20 Components:**
 
-- Form: MMButton, MMInput, MMSelect, MMTextarea, MMCheckbox, MMSwitch
-- Display: MMCard, MMBadge, MMTable, MMPagination, MMSearch
-- Utility: MMFilterBar
+- Core: MMCard, MMButton, MMBadge, MMSpinner, MMEmptyState
+- Overlays & Feedback: MMModal, MMToast (+ MMToastStack)
+- Data & Inputs: MMTable, MMSearch, MMSelect, MMFilterBar, MMPagination
+- Form Inputs: MMInput, MMTextarea, MMCheckbox, MMSwitch
+- Modules & Layout: MMMap, MMCalendarBoard, MMFileImport, MMDrawer
 
 **Use this when:**
 
@@ -191,6 +221,31 @@ This template is a **production-ready multi-tenant SAAS platform** with authenti
 
 ---
 
+### 7. **The Blueprint** - The App's Spec (`.ai/blueprint/`) ⭐⭐⭐
+
+**Purpose:** Staged, machine-readable definition of the app being built — the source agents build FROM  
+**Location:** `/.ai/blueprint/` (start at its `README.md`)  
+**Size:** 9 files (method README + 8 stages)
+
+**The stages:** 01 customer profile → 02 trigger moments → 03 goal → 04 objectives →
+05 business functions → 06 configuration → 07 ERD → 08 UX.
+
+**Key Concepts:**
+
+- Frontmatter lifecycle per stage: `empty → draft → approved` — only `approved` stages are build inputs
+- Every stage file embeds its own "Agent instructions" block (self-guiding for ANY coding agent)
+- Interview the owner in their language; write stage content in English
+- `built:` ledgers (stages 05/08) + "Applied migrations" (stage 07) record build progress
+- Claude Code ships companion skills: `blueprint`, `blueprint-interview`, `blueprint-erd`, `blueprint-build`
+
+**Use this when:**
+
+- Starting work on a fresh copy of the template ("what should I build?")
+- The owner wants to define or evolve their app spec
+- Generating the data model, endpoints, or pages — build from `approved` stages, never guess
+
+---
+
 ## 🏗️ Architecture Overview
 
 ### Tech Stack
@@ -199,61 +254,60 @@ This template is a **production-ready multi-tenant SAAS platform** with authenti
 
 - React 18
 - Vite 5 (build tool)
-- Tailwind CSS v4 (styling)
+- CSS variables + vanilla CSS (Executive Gold theme; Tailwind available for base utilities only)
 - i18next (internationalization)
 - Lucide React (icons)
 
 **Backend:**
 
-- Node.js + Express
-- Prisma ORM
+- Node.js + Express (helmet, env-driven CORS, rate limiting)
+- Prisma ORM (shared client via `getPrisma()`)
 - PostgreSQL 14+
-- JWT authentication
+- JWT authentication (SDK `authenticateJWT`; mandatory 32+ char `JWT_SECRET`)
 - bcrypt (password hashing)
 
 **AI Services:**
 
-- OpenAI integration ready
-- AI Co-Pilot system
+- MicroMind Core integration (authenticated `/api/v1/ai` proxy)
+- AI Co-Pilot system (propose → confirm → execute)
 - Report generation bot
-- Chart.js for visualizations
+- recharts for dashboard visualizations (SmartChart)
 
 ---
 
 ## 📁 Project Structure
 
 ```
-MicroMind-Base-Template/
+YourApp-by-MicroMind/
 ├── client/                     # React Frontend
 │   ├── public/
-│   │   └── assets/            # Logos, favicons
+│   │   ├── assets/            # Logos, favicons
+│   │   └── docs/              # In-app docs hub (synced from root via sync-docs)
 │   ├── src/
-│   │   ├── sdk/               # V4 SDK (16 components)
-│   │   │   ├── components/    # MMButton, MMCard, MMSelect, etc.
-│   │   │   ├── modules/       # MMMap, MMChart, MMDataTable
-│   │   │   └── styles/        # Executive Gold theme
-│   │   ├── components/        # App components (9 files)
-│   │   │   ├── AIAgentChat.jsx
+│   │   ├── sdk/               # V4 SDK (20 components)
+│   │   │   ├── components/    # MMButton, MMCard, MMModal, MMToast, etc.
+│   │   │   ├── modules/       # MMMap, MMCalendarBoard, MMFileImport
+│   │   │   └── styles/        # theme.css — token single source
+│   │   ├── components/        # App components
+│   │   │   ├── AppLayout.jsx
 │   │   │   ├── LanguageSwitcher.jsx
-│   │   │   ├── ManagerLayout.jsx
-│   │   │   ├── OfflineBanner.jsx
-│   │   │   ├── OrganizationSwitcher.jsx  # ← Multi-tenant!
 │   │   │   ├── ProtectedRoute.jsx
 │   │   │   ├── ReportsExplorer.jsx
-│   │   │   ├── Sidebar.jsx
-│   │   │   └── CustomSelect.jsx
-│   │   ├── pages/             # Pages (8 files)
-│   │   │   ├── HomePage.jsx
-│   │   │   ├── CoPilotsPage.jsx
-│   │   │   ├── DashboardsPage.jsx
-│   │   │   ├── DocumentsLibrary.jsx
-│   │   │   ├── LoginScreen.jsx
-│   │   │   ├── ReportBotPage.jsx
-│   │   │   ├── ReportsPage.jsx
-│   │   │   └── SettingsPage.jsx
-│   │   ├── services/          # API services
-│   │   │   ├── authService.js
-│   │   │   └── managerService.js
+│   │   │   ├── Sidebar.jsx    # renders config/navigation.js
+│   │   │   └── analytics/     # SmartChart, DashboardForm, DashboardCard
+│   │   ├── pages/             # Pages (Home, Co-Pilots, Documents, Dashboards,
+│   │   │                      #  Report Bot, Reports, Settings, Campus, Docs,
+│   │   │                      #  + 5 auth pages: Login, Signup, InviteAccept,
+│   │   │                      #    ForgotPassword, ResetPassword)
+│   │   ├── config/            # App config
+│   │   │   ├── navigation.js   # Sidebar nav (core sections — do not remove)
+│   │   │   └── branding.js     # Identity + contacts (single source)
+│   │   ├── contexts/
+│   │   │   └── ToastContext.jsx # useToast() — renders SDK MMToastStack/MMModal
+│   │   ├── services/          # API services (shared axios instance)
+│   │   │   ├── api.js, appService.js, authService.js,
+│   │   │   ├── organizationService.js, dashboardService.js,
+│   │   │   └── copilotService.js, aiService.js   # ← new in 1.2.0
 │   │   ├── locales/           # Translations (5 languages)
 │   │   │   ├── en.json        # English
 │   │   │   ├── ar.json        # Arabic (RTL)
@@ -261,44 +315,46 @@ MicroMind-Base-Template/
 │   │   │   ├── de.json        # German
 │   │   │   └── sw.json        # Swahili
 │   │   ├── App.jsx            # Routes + lazy loading
-│   │   ├── main.jsx           # Entry point
-│   │   ├── index.css          # Theme CSS
+│   │   ├── main.jsx           # Entry (imports sdk/styles/theme.css BEFORE index.css)
+│   │   ├── index.css          # Global element styles only (no tokens)
 │   │   └── i18n.js            # i18n config
 │   ├── index.html
-│   ├── tailwind.config.js     # Tailwind v4
 │   ├── vite.config.js         # Vite config
-│   ├── postcss.config.js
 │   └── package.json
 │
 ├── server/                    # Node.js Backend
 │   ├── src/
-│   │   ├── index.js           # Express server
-│   │   ├── middleware/        # Middleware
-│   │   │   ├── tenantContext.js     # ← Multi-tenant!
-│   │   │   └── quotaCheck.js        # ← Subscription limits!
+│   │   ├── index.js           # Express server (helmet, CORS, limits, error handlers)
+│   │   ├── config/
+│   │   │   ├── planConfig.js  # ← Plan definitions (single source)!
+│   │   │   └── micromind.js   # AI chatflow registry
+│   │   ├── middleware/        # tenantContext.js, quotaCheck.js
+│   │   ├── services/          # emailService.js (active transport), micromindService.js…
+│   │   ├── sdk/               # Backend SDK (responses, middleware, services, getPrisma)
 │   │   └── utils/
-│   │       └── subscriptionPlans.js  # ← Plan definitions!
+│   │       └── subscriptionPlans.js  # Quota engine — derives from planConfig.js
 │   ├── prisma/
-│   │   ├── schema.prisma      # Database schema (10 models)
-│   │   └── seed.js            # Demo data (2 organizations)
+│   │   ├── schema.prisma      # Database schema (12 models)
+│   │   ├── migrations/        # 000000000000_init baseline + yours
+│   │   └── seed.js            # Demo data (2 organizations, re-run-safe)
 │   ├── .env                   # Environment variables (dev)
-│   ├── .env.example           # Template
+│   ├── .env.example           # Template (kept complete by verify)
 │   └── package.json
 │
+├── scripts/                   # init-app, dev, verify suite, sync-docs, release-check
 ├── README.md                  # ⭐ Project overview
 ├── BRANDING.md                # ⭐ Customization guide
 ├── SETUP.md                   # ⭐ Installation guide
 ├── DEPLOYMENT.md              # ⭐ Production deployment
 ├── SAAS.md                    # ⭐⭐⭐ Multi-tenancy guide
-├── .gitignore
-└── task.md (artifact)         # Development tracking
+└── template.manifest.json     # Protected assets (enforced by verify)
 ```
 
 ---
 
 ## 🗄️ Database Schema Summary
 
-**10 Models | 5 Enums**
+**12 Models | 5 Enums** — all created by the committed baseline migration (`server/prisma/migrations/000000000000_init/`)
 
 ### Multi-Tenant SAAS Models
 
@@ -328,16 +384,22 @@ MicroMind-Base-Template/
 2. **Session** - JWT sessions
    - `userId`, `token`, `expiresAt`
 
-3. **Dashboard** - SQL analytics dashboards
-   - `organizationId` 🔒, `userId`, `title`, `sqlQuery`, `chartConfig`
+3. **PasswordResetToken** - Forgot-password flow
+   - `userId`, `token`, `expiresAt` (single-use, 1-hour expiry)
 
-4. **Report** - Generated reports
+4. **Dashboard** - SQL analytics dashboards
+   - `organizationId` 🔒, `userId`, `title`, `scope`, `isPublic`
+
+5. **Card** - Dashboard cards (AI-generated SQL)
+   - `dashboardId`, `organizationId` 🔒 (denormalized), `question`, `query`, `chartType`, layout
+
+6. **Report** - Generated reports
    - `organizationId` 🔒, `userId`, `title`, `content`, `s3Path`
 
-5. **Document** - Document management
+7. **Document** - Document management
    - `organizationId` 🔒, `title`, `fileType`, `s3Path`, `tags`
 
-6. **ChatHistory** - AI chat logs
+8. **ChatHistory** - AI chat logs
     - `organizationId` 🔒, `userId`, `agentType`, `message`, `response`
 
 **🔒 = Tenant-scoped** (automatic data isolation)
@@ -393,37 +455,46 @@ MicroMind-Base-Template/
 
 ## 🎨 V4 SDK Component Library
 
-**16 Premium Components** in `client/src/sdk/components/`
+**20 Premium Components** exported from the barrel `client/src/sdk/index.js`
 
 > 📘 **For complete component reference with props, examples, and patterns:**  
-> **See [V4_SDK_REFERENCE.md](./V4_SDK_REFERENCE.md)** - Comprehensive 600+ line guide!
+> **See [V4_SDK_REFERENCE.md](./V4_SDK_REFERENCE.md)!**
 
 ### Quick Component Overview
 
-#### Form Components (7)
+#### Form Components (6)
 
 - **MMButton** - Interactive buttons with 4 variants (gold, glass, danger, ghost), loading states, icons
 - **MMInput** - Text inputs with validation, error display, leading icons
-- **MMSelect** - Dropdown selects with search functionality
+- **MMSelect** - Custom dropdown (`icon` + `style` props new in 1.2.0)
 - **MMTextarea** - Multi-line text input with error handling
 - **MMCheckbox** - Checkbox with labels
 - **MMSwitch** - Toggle switches for boolean values
-- **MMDatePicker** - Date selection (coming soon)
+
+#### Feedback & Overlays (4 — new in 1.2.0)
+
+- **MMSpinner** - Loading indicator (sm/md/lg, label, fullPage)
+- **MMModal** - Overlay dialog (isOpen/onClose/title/footer/size, Escape handling)
+- **MMToast / MMToastStack** - Notifications (success/error/warning/info) — app-level `useToast()` in `ToastContext.jsx` renders these
+- **MMEmptyState** - "Nothing here yet" panel with optional CTA
 
 #### Display Components (5)
 
 - **MMCard** - Container cards with glassmorphism effect
-- **MMBadge** - Status indicators (success, warning, danger, info)
-- **MMTable** - Sortable data tables
+- **MMBadge** - Status indicators (success, warning, error, info, gold, outline)
+- **MMTable** - High-density data tables
 - **MMPagination** - Pagination controls with page info
 - **MMSearch** - Search input with icons
 
-#### Utility Components (4)
+#### Layout, Filters & Modules (5)
 
-- **MMFilterBar** - Filter chips/tags
-- **MMStats** - KPI statistics display (coming soon)
-- **MMAvatarGroup** - User avatar groups (coming soon)
-- **MMProgressBar** - Progress indicators (coming soon)
+- **MMFilterBar** - Aligns search (left) with filters/actions (right)
+- **MMDrawer** - Slide-out detail panel (RTL-aware)
+- **MMMap** - Leaflet map module
+- **MMCalendarBoard** - Drag-and-drop Kanban/calendar board
+- **MMFileImport** - File upload wizard
+
+> **Do not import phantom components** — there is no `MMTabs`, `MMRadio`, `MMTooltip`, or `MMAlert` (they're on the roadmap in `client/src/sdk/README.md`). SDK components are **translation-agnostic**: every user-visible string is a prop; pass `t()` values.
 
 ### Quick Start Example
 
@@ -452,14 +523,14 @@ function QuickExample() {
 
 ### Theme & Styling
 
-**Executive Gold Theme**
+**Executive Gold Theme (default palette)**
 
-- Primary Color: `#E0AA3E` (Executive Gold)
-- Dark Background: `#0F0F0F` (Deep Night)
+- Primary Color: `#E0AA3E` (Executive Gold; light mode uses `#A16207` deep gold on ivory)
+- Dark Background: `#0F0F0F` (Deep Night); light background: `#FAF7F0` (warm ivory)
 - Surface: `#1C1C1C` with glassmorphism
-- Supports dark/light modes via `data-theme` attribute
+- Two axes on `<html>`: `data-theme` = mode (`dark`/`light`) × `data-palette` = brand family — 7 built-in palettes (gold default, sapphire, graphite, teal, coral, violet, mint; the old teal light theme lives on as the `teal` palette). Apps switch via `useTheme()` from `client/src/contexts/ThemeContext.jsx`
 
-**Theme Variables in:** `client/src/sdk/styles/theme.css`
+**Theme Variables in:** `client/src/sdk/styles/theme.css` — the **single source** (imported by `main.jsx` before `index.css`; defining tokens elsewhere fails `npm run verify`)
 
 ```css
 /* Use theme variables in your custom CSS */
@@ -537,12 +608,14 @@ function QuickExample() {
 
 ## 💳 Subscription Plans
 
-| Plan | Price/Mo | Members | Dashboards | Reports/Mo | Storage | Chat/Mo |
-|------|----------|---------|------------|------------|---------|---------|
-| FREE | $0 | 3 | 5 | 10 | 100MB | 100 |
-| STARTER | $29 | 10 | 25 | 100 | 10GB | 1,000 |
-| PRO | $99 | 50 | ∞ | ∞ | 100GB | ∞ |
-| ENTERPRISE | Custom | ∞ | ∞ | ∞ | ∞ | ∞ |
+**Single source:** `server/src/config/planConfig.js` (`utils/subscriptionPlans.js` derives from it)
+
+| Plan | Price/Mo | Members | Storage | Co-Pilots | Documents | Dashboards | Reports/Mo | Chat/Mo |
+|------|----------|---------|---------|-----------|-----------|------------|------------|---------|
+| FREE | $0 | 3 | 1GB | 1 | 50 | 2 | 10 | 50 |
+| STARTER | $0 (self-service) | 5 | 5GB | 2 | 200 | 5 | 100 | 500 |
+| PRO | $29.99 | 25 | 50GB | 10 | ∞ | ∞ | ∞ | ∞ |
+| ENTERPRISE | $99.99 | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ | ∞ |
 
 **Quota Enforcement:** Automatic via `checkResourceQuota()` middleware
 
@@ -613,16 +686,18 @@ await prisma.dashboard.update({
 
 ## 📝 Demo Data (After Seed)
 
+The seed (`npm run db:setup`) is **re-run-safe**.
+
 **Organization 1: Acme Corporation (PRO Plan)**
 
 - Owner: `admin@acme.com` / `admin123`
 - Member: `user@acme.com` / `user123`
-- Subscription: PRO (unlimited)
+- Subscription: PRO
 - Data: 1 dashboard, 1 document
 
-**Organization 2: MicroMind Labs (FREE Plan)**
+**Organization 2: Demo Labs (FREE Plan)** — slug `demo-labs`
 
-- Owner: `jane@micromind.com` / `user123`
+- Owner: `jane@example.com` / `user123`
 - Subscription: FREE (limited)
 - Data: 1 dashboard
 
@@ -632,14 +707,24 @@ await prisma.dashboard.update({
 
 ## 🛠️ Common Tasks for AI Agents
 
+### Build from the Blueprint (recommended first)
+
+1. Read `.ai/blueprint/README.md`, then each stage's frontmatter `status` (Claude Code: run the `blueprint` skill)
+2. Interview the owner to fill stages 01→08 — each stage file's embedded "Agent instructions" is self-guiding; write drafts in English
+3. Get the owner's explicit approval per stage (`draft` → `approved`); only `approved` stages are build inputs
+4. Data model: turn stages 05+07 into tenancy-correct Prisma models + migration + seed
+5. Build one function/page at a time through the feature path below; record each in the stage's `built:` ledger
+6. Run `npm run verify` after every build step
+
 ### Add a New Page
 
 1. Create page in `client/src/pages/NewPage.jsx`
 2. Use SDK components (`MMCard`, `MMButton`, etc.)
 3. Add route in `client/src/App.jsx`
-4. Add to sidebar in `client/src/components/Sidebar.jsx`
-5. Add translations in `client/src/locales/*.json`
+4. Add a nav item (`core: false`) to a section in `client/src/config/navigation.js` — do **not** edit `Sidebar.jsx`
+5. Add translations in ALL 5 `client/src/locales/*.json`
 6. If multi-tenant: filter by `organizationId`
+7. Run `npm run verify`
 
 ### Add a New Database Model
 
@@ -648,11 +733,11 @@ await prisma.dashboard.update({
 3. Run `npx prisma migrate dev --name add_model`
 4. Run `npx prisma generate`
 5. Update seed script if needed
-6. Create API routes with tenant middleware
+6. Create API routes with tenant middleware (Prisma via `getPrisma()`)
 
 ### Add a New Subscription Quota
 
-1. Add to plan limits in `server/src/utils/subscriptionPlans.js`
+1. Add to every plan's limits in `server/src/config/planConfig.js`
 2. Add count logic to `checkQuota()` function
 3. Use `checkResourceQuota('newResource')` in routes
 4. Update `getUsageStats()` to track it
@@ -660,11 +745,10 @@ await prisma.dashboard.update({
 
 ### Customize Color Scheme
 
-1. Read [BRANDING.md](./BRANDING.md) Section 2
-2. Edit `client/src/index.css` (CSS variables)
-3. Update primary/secondary/accent colors
-4. Test dark & light modes
-5. Use provided color examples as reference
+1. Read [BRANDING.md](./BRANDING.md) Section 3
+2. Pick a built-in palette: set `DEFAULT_PALETTE` in `client/src/config/themes.js` (gold, sapphire, graphite, teal, coral, violet, mint)
+3. Or edit/add palette blocks in `client/src/sdk/styles/theme.css` (16-token contract, both dark + light blocks; brand ramp = `--primary`, `--primary-light`, `--on-primary`, `--primary-rgb`)
+4. Test dark & light modes, and spot-check a second palette (the Settings → Appearance gallery switches instantly)
 
 ---
 
@@ -673,20 +757,24 @@ await prisma.dashboard.update({
 | What You Need | File Location |
 |---------------|---------------|
 | **Prisma Schema** | `server/prisma/schema.prisma` |
-| **Seed Data** | `server/prisma/seed.js` |
-| **Subscription Plans** | `server/src/utils/subscriptionPlans.js` |
+| **Baseline Migration** | `server/prisma/migrations/000000000000_init/` |
+| **Seed Data** | `server/prisma/seed.js` (re-run-safe) |
+| **Subscription Plans** | `server/src/config/planConfig.js` (single source; `utils/subscriptionPlans.js` derives) |
+| **Shared Prisma Client** | `server/src/sdk/database/client.js` (`getPrisma()`) |
 | **Tenant Middleware** | `server/src/middleware/tenantContext.js` |
 | **Quota Middleware** | `server/src/middleware/quotaCheck.js` |
-| **Main Server** | `server/src/index.js` |
+| **Email Transport (active)** | `server/src/services/emailService.js` (Resend/SMTP/console) |
+| **Main Server** | `server/src/index.js` (helmet, CORS, limits, error handlers) |
 | **Routes** | `client/src/App.jsx` |
-| **Sidebar Menu** | `client/src/components/Sidebar.jsx` |
-| **Org Switcher** | `client/src/components/OrganizationSwitcher.jsx` |
-| **SDK Components** | `client/src/sdk/components/` |
-| **Theme CSS** | `client/src/index.css` + `client/src/sdk/styles/theme.css` |
+| **Sidebar Menu (config)** | `client/src/config/navigation.js` |
+| **App Identity & Contacts** | `client/src/config/branding.js` |
+| **SDK Components** | `client/src/sdk/components/` (import via the `../sdk` barrel) |
+| **Theme CSS (single source)** | `client/src/sdk/styles/theme.css` (all 7 palettes) |
+| **Theme Registry (palettes)** | `client/src/config/themes.js` (`DEFAULT_PALETTE`) |
+| **Toasts/Confirms** | `client/src/contexts/ToastContext.jsx` (`useToast()`) |
 | **Translations** | `client/src/locales/*.json` |
 | **i18n Config** | `client/src/i18n.js` |
-| **Tailwind Config** | `client/tailwind.config.js` |
-| **Environment** | `server/.env` (dev) + `server/.env.example` (template) |
+| **Environment** | `server/.env` (dev) + `server/.env.example` (kept complete by verify) |
 
 ---
 
@@ -720,21 +808,17 @@ await prisma.dashboard.update({
 
 ## ⚡ Quick Commands
 
-### Development
+### Setup & Development (folder root)
 
 ```bash
-# Client
-cd client
-npm install
-npm run dev          # Start Vite dev server (http://localhost:5173)
-
-# Server
-cd server
-npm install
-npx prisma generate  # Generate Prisma client
-npx prisma migrate dev --name init  # Run migrations
-npm run prisma:seed  # Seed demo data
-npm run dev          # Start Express server (http://localhost:3000)
+node scripts/init-app.js --name "My App"  # First run only: turn the copy into YOUR app
+npm run setup        # Install server + client deps, prisma generate
+npm run db:setup     # prisma migrate deploy + seed (baseline migration included)
+npm run dev          # Server (http://localhost:3000) + client (http://localhost:5173)
+npm run verify       # Six-check integrity gate — run after structural changes
+npm run lint         # Advisory ESLint
+npm run sync-docs    # Propagate root docs to client/public/docs
+npm run release-check  # Fresh-copy install/build/boot gate (--with-db "<url>" adds DB smoke)
 ```
 
 ### Database
@@ -742,9 +826,9 @@ npm run dev          # Start Express server (http://localhost:3000)
 ```bash
 cd server
 npx prisma studio    # Open Prisma Studio (http://localhost:5555)
-npx prisma migrate dev  # Create & run migration
+npx prisma migrate dev  # Create & run a NEW migration (development)
 npx prisma generate  # Regenerate Prisma client
-npm run prisma:seed  # Reseed database
+npm run prisma:seed  # Reseed database (re-run-safe)
 ```
 
 ### Production Build
@@ -771,10 +855,11 @@ npm start            # Start production server
 - ✅ **Analytics** (SQL dashboards with charts)
 - ✅ **AI services** (Co-Pilot, Report Bot)
 - ✅ **Document management** (S3-ready)
-- ✅ **Multi-language** (5 languages + RTL)
-- ✅ **Premium UI** (16 SDK components + Executive Gold theme)
+- ✅ **Multi-language** (5 languages + RTL; 610 keys per locale, incl. all 5 auth pages)
+- ✅ **Premium UI** (20 SDK components + Executive Gold theme)
+- ✅ **Security hardening** (helmet, env-driven CORS, rate limits, authenticated AI proxy, password policy)
 - ✅ **Responsive design** (mobile-friendly)
-- ✅ **Comprehensive docs** (5 guides, 2,500+ lines)
+- ✅ **Comprehensive docs** (synced into the in-app `/docs` hub)
 
 ### What Developers Need to Add
 
@@ -784,7 +869,7 @@ npm start            # Start production server
 - Production database instance
 - Domain name & SSL
 - Optional: Payment processing (Stripe integration)
-- Optional: Email services (invitations, notifications)
+- Optional: An email API key (`RESEND_API_KEY` or SMTP — the transport itself ships in `emailService.js`)
 - Optional: Advanced AI features
 
 ---

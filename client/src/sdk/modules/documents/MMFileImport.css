@@ -38,8 +38,8 @@
 }
 
 .mm-import-dropzone.dragging {
-    border-color: #FFD700;
-    background: rgba(255, 215, 0, 0.05);
+    border-color: var(--primary-bright);
+    background: rgba(var(--primary-rgb), 0.05);
 }
 
 .mm-import-dropzone.has-file {
@@ -66,7 +66,7 @@
 }
 
 .mm-dropzone-label:hover .mm-upload-icon {
-    color: #FFD700;
+    color: var(--primary-bright);
 }
 
 /* File Preview */
@@ -78,7 +78,7 @@
 }
 
 .mm-file-icon {
-    color: #FFD700;
+    color: var(--primary-bright);
 }
 
 .mm-file-info {
@@ -110,7 +110,7 @@
 }
 
 .mm-remove-file:hover {
-    color: #ef4444;
+    color: var(--danger-color);
 }
 
 /* Overlays */
@@ -129,14 +129,14 @@
 }
 
 .mm-import-overlay.success {
-    color: #10b981;
+    color: var(--success-color);
 }
 
 .mm-spinner {
     width: 24px;
     height: 24px;
     border: 2px solid rgba(255, 255, 255, 0.1);
-    border-top-color: #FFD700;
+    border-top-color: var(--primary-bright);
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }
@@ -151,10 +151,10 @@
 .mm-import-error {
     margin-top: 12px;
     padding: 10px;
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.2);
+    background: rgba(var(--danger-rgb), 0.1);
+    border: 1px solid rgba(var(--danger-rgb), 0.2);
     border-radius: 6px;
-    color: #ef4444;
+    color: var(--danger-color);
     font-size: 13px;
     display: flex;
     align-items: center;
@@ -168,8 +168,8 @@
 }
 
 .mm-btn-primary {
-    background: linear-gradient(135deg, #FFD700 0%, #E0AA3E 100%);
-    color: #000;
+    background: linear-gradient(135deg, var(--primary-bright) 0%, var(--primary) 100%);
+    color: var(--on-primary);
     border: none;
     padding: 10px 20px;
     border-radius: 6px;
@@ -181,6 +181,6 @@
 .mm-btn-primary:disabled {
     opacity: 0.5;
     cursor: not-allowed;
-    background: #444;
-    color: #888;
+    background: var(--border);
+    color: var(--text-muted);
 }

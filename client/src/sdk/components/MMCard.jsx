@@ -15,10 +15,11 @@ const MMCard = ({
     title,
     action,
     variant = 'default',
-    className = ''
+    className = '',
+    ...props
 }) => {
     return (
-        <div className={`mm-card mm-card--${variant} ${className}`}>
+        <div className={`mm-card mm-card--${variant} ${className}`} {...props}>
             {(title || action) && (
                 <div className="mm-card__header">
                     {title && <h3 className="mm-card__title">{title}</h3>}

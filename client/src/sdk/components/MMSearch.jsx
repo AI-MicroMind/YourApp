@@ -14,10 +14,11 @@ const MMSearch = ({
     value,
     onChange,
     placeholder = 'Search...',
-    className = ''
+    className = '',
+    ...props
 }) => {
     return (
-        <div className={`mm-search ${className}`}>
+        <div className={`mm-search ${className}`} {...props}>
             <Search className="mm-search__icon" size={18} />
             <input
                 type="text"

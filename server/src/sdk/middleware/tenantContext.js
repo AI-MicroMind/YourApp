@@ -1,7 +1,5 @@
 const jwt = require('jsonwebtoken');
-const { PrismaClient } = require('@prisma/client');
-
-const prisma = new PrismaClient();
+const { getPrisma } = require('../database/client');
 
 /**
  * Tenant Context Middleware
@@ -18,14 +16,12 @@ const tenantContext = async (req, res, next) => {
         const token = authHeader.split(' ')[1];
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        // Fetch user with organization memberships
-        const user = await prisma.user.findUnique({
-            where: { id: decoded.userId },
+        // Fetch user with ALL memberships; the current one is derived below.
+        // (Tokens carry the user id as `id`.)
+        const user = await getPrisma().user.findUnique({
+            where: { id: decoded.id },
             include: {
                 memberships: {
-                    where: {
-                        organizationId: user?.currentOrganizationId || undefined
-                    },
                     include: {
                         organization: true
                     }
@@ -126,7 +122,7 @@ const validateOrgAccess = async (req, res, next) => {
     }
 
     // Check if user is member of target organization
-    const membership = await prisma.organizationMember.findUnique({
+    const membership = await getPrisma().organizationMember.findUnique({
         where: {
             organizationId_userId: {
                 organizationId: targetOrgId,

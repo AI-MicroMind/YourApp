@@ -4,10 +4,12 @@ import { Plus, Search, LayoutDashboard, Loader2, Sparkles } from 'lucide-react';
 import dashboardService from '../services/dashboardService';
 import DashboardCard from '../components/analytics/DashboardCard';
 import DashboardForm from '../components/analytics/DashboardForm';
+import { useToast } from '../contexts/ToastContext';
 import './DashboardsPage.css';
 
 const DashboardsPage = () => {
     const { t } = useTranslation();
+    const { showConfirm, showToast } = useToast();
     const [dashboards, setDashboards] = useState([]);
     const [loading, setLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState('');
@@ -38,30 +40,29 @@ const DashboardsPage = () => {
             setDashboards(data);
         } catch (error) {
             console.error('Error fetching dashboards:', error);
+            showToast(t('common.loadFailed'), 'error');
         } finally {
             setLoading(false);
         }
     };
 
     const handleCreateDashboard = async (formData) => {
-        try {
-            await dashboardService.createDashboard(formData);
-            fetchDashboards();
-            setShowCreateModal(false);
-        } catch (error) {
-            throw error;
-        }
+        // Errors propagate to DashboardForm, which shows them inline.
+        await dashboardService.createDashboard(formData);
+        fetchDashboards();
+        setShowCreateModal(false);
     };
 
     const handleDeleteDashboard = async (id) => {
-        if (window.confirm(t('dashboardsPage.confirmDelete'))) {
+        showConfirm(t('dashboardsPage.confirmDelete'), async () => {
             try {
                 await dashboardService.deleteDashboard(id);
                 fetchDashboards();
             } catch (error) {
                 console.error('Error deleting dashboard:', error);
+                showToast(t('common.actionFailed'), 'error');
             }
-        }
+        });
     };
 
     const filteredDashboards = dashboards.filter(dash =>

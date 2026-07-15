@@ -1,0 +1,23 @@
+{
+    "name": "yourapp-by-micromind",
+    "version": "1.4.0",
+    "private": true,
+    "description": "YourApp by MicroMind — full-stack SAAS base template. Root scripts host setup, dev, and template integrity guardrails.",
+    "engines": {
+        "node": ">=18.18"
+    },
+    "scripts": {
+        "setup": "npm --prefix server install && npm --prefix server run prisma:generate && npm --prefix client install",
+        "dev": "node scripts/dev.js",
+        "db:setup": "npm --prefix server run prisma:deploy && npm --prefix server run prisma:seed",
+        "init-app": "node scripts/init-app.js",
+        "sync-docs": "node scripts/sync-docs.js",
+        "sync-docs:check": "node scripts/sync-docs.js --check",
+        "release-check": "node scripts/release-check.js",
+        "lint": "npm --prefix client run lint",
+        "verify": "node scripts/preflight.js && node scripts/verify-template.js && node scripts/check-i18n.js && node scripts/check-env-example.js && node scripts/check-hygiene.js && node scripts/sync-docs.js --check",
+        "preflight": "node scripts/preflight.js",
+        "verify:template": "node scripts/verify-template.js",
+        "verify:i18n": "node scripts/check-i18n.js"
+    }
+}

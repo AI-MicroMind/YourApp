@@ -4,18 +4,22 @@ import './MMSelect.css';
 
 /**
  * MMSelect - Custom Dropdown
- * 
+ *
  * @param {string} value - Current value
  * @param {function} onChange - Handle change (value)
  * @param {Array} options - [{ value: 'a', label: 'Option A' }]
- * @param {string} placeholder - Default text
+ * @param {string} placeholder - Default text (pass a t() value)
+ * @param {Component} icon - Optional leading icon component (e.g. lucide-react)
+ * @param {Object} style - Inline style for the container (width overrides etc.)
  */
 const MMSelect = ({
     value,
     onChange,
     options = [],
     placeholder = 'Select...',
-    className = ''
+    icon: Icon = null,
+    className = '',
+    style
 }) => {
     const [isOpen, setIsOpen] = useState(false);
     const containerRef = useRef(null);
@@ -42,13 +46,17 @@ const MMSelect = ({
         <div
             className={`mm-select-container ${className} ${isOpen ? 'is-open' : ''}`}
             ref={containerRef}
+            style={style}
         >
             <div
                 className="mm-select-trigger"
                 onClick={() => setIsOpen(!isOpen)}
             >
-                <span className={`mm-select-value ${!selectedOption ? 'placeholder' : ''}`}>
-                    {selectedOption ? selectedOption.label : placeholder}
+                <span className="mm-select-lead">
+                    {Icon && <Icon size={16} className="mm-select-lead-icon" />}
+                    <span className={`mm-select-value ${!selectedOption ? 'placeholder' : ''}`}>
+                        {selectedOption ? selectedOption.label : placeholder}
+                    </span>
                 </span>
                 <ChevronDown size={16} className="mm-select-icon" />
             </div>

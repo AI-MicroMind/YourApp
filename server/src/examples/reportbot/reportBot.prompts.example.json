@@ -1,0 +1,91 @@
+{
+    "_comment": "REFERENCE ONLY — Credit Control reportBot.* block (scopes + prompt libraries). Merge the keys you need into client/src/locales/*.json (all 5) when you register the matching scopes. The template ships a generic reportBot.* with a single 'general' scope.",
+    "reportBot": {
+        "title": "Report Bot",
+        "subtitle": "AI-powered reporting assistant for credit control analytics",
+        "context": {
+            "scopes": {
+                "visitsPlanning": "Visits Planning",
+                "collections": "Collections",
+                "relationships": "Relationships",
+                "collectorPerformance": "Collector Performance",
+                "visitsAudit": "Visits Audit",
+                "customerAccount": "Customer Account"
+            }
+        },
+        "prompts": {
+            "visits_planning": {
+                "reports": {
+                    "a": "Top 10 high-priority customers to visit this week",
+                    "b": "Unscheduled customers with overdue balance",
+                    "c": "Customers with strong growth — credit-limit review candidates"
+                },
+                "conversation": {
+                    "a": "Who should I visit this week and why?",
+                    "b": "Which customers just became high risk?",
+                    "c": "Where are my biggest scheduling gaps?"
+                }
+            },
+            "collections": {
+                "reports": {
+                    "a": "Total overdue debt and top 5 cities by exposure",
+                    "b": "Aging breakdown of the overdue book",
+                    "c": "Organic vs Field collections this month"
+                },
+                "conversation": {
+                    "a": "How much overdue do we have, and where?",
+                    "b": "Are we recovering faster than we're invoicing?",
+                    "c": "What drove the spike in cash receipts this week?"
+                }
+            },
+            "relationships": {
+                "reports": {
+                    "a": "Customers overdue and not visited in 30+ days",
+                    "b": "VIPs with no standard visit in 60 days",
+                    "c": "Customers in collection-only mode (transactional fatigue)"
+                },
+                "conversation": {
+                    "a": "Which relationships need attention this week?",
+                    "b": "Any negative sentiment in recent visit notes?",
+                    "c": "Suggest a VIP outreach list for this month"
+                }
+            },
+            "collector_performance": {
+                "reports": {
+                    "a": "Top collectors by visits in the last 30 days",
+                    "b": "Collectors ranked by success rate",
+                    "c": "Hustle ratio — collection vs standard visits per collector"
+                },
+                "conversation": {
+                    "a": "Who's under-performing this week?",
+                    "b": "Which collectors need coaching right now?",
+                    "c": "Summarize team performance for today's standup"
+                }
+            },
+            "visits_audit": {
+                "reports": {
+                    "a": "Visits with invalid GPS in the last 30 days",
+                    "b": "Ghost payments — successes with no notes",
+                    "c": "PTP visits with missing dates or amounts"
+                },
+                "conversation": {
+                    "a": "Which visits look suspicious this week?",
+                    "b": "Composite audit flag for the last 30 days",
+                    "c": "Any schedule violations to review?"
+                }
+            },
+            "customer_account": {
+                "reports": {
+                    "a": "Tell me about customer ",
+                    "b": "Top 10 customers by overdue amount",
+                    "c": "Customers with open legal flags"
+                },
+                "conversation": {
+                    "a": "Tell me about customer ",
+                    "b": "Which customer has the highest open invoice?",
+                    "c": "Show last 10 events for customer "
+                }
+            }
+        }
+    }
+}

@@ -1,65 +1,73 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BarChart3, Trash2 } from 'lucide-react';
+import { BarChart3, Trash2, ChevronRight } from 'lucide-react';
 
 /**
- * DashboardCard - Displays a dashboard summary card with delete action
+ * DashboardCard — dashboard summary in the grid. Click opens the detail/builder
+ * view; the trash button deletes. Card count comes from `dashboard._count.cards`.
  */
 const DashboardCard = ({ dashboard, onDelete }) => {
     const { t } = useTranslation();
+    const navigate = useNavigate();
+    const cardCount = dashboard?._count?.cards ?? 0;
 
     return (
-        <div style={{
-            background: 'var(--bg-component, #1C1C1C)',
-            border: '1px solid var(--border-subtle, #333)',
-            borderRadius: '12px',
-            padding: '20px',
-            transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
-            position: 'relative',
-        }}
+        <div
+            onClick={() => navigate(`/analytics/dashboards/${dashboard.id}`)}
+            style={{
+                background: 'var(--bg-surface)',
+                border: '1px solid var(--border)',
+                borderRadius: '12px',
+                padding: '20px',
+                cursor: 'pointer',
+                transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+                position: 'relative',
+            }}
             onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = '#E0AA3E';
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(224, 170, 62, 0.1)';
+                e.currentTarget.style.borderColor = 'var(--primary)';
+                e.currentTarget.style.boxShadow = '0 4px 12px rgba(var(--primary-rgb), 0.1)';
             }}
             onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'var(--border-subtle, #333)';
+                e.currentTarget.style.borderColor = 'var(--border)';
                 e.currentTarget.style.boxShadow = 'none';
             }}
         >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '12px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flex: 1, minWidth: 0 }}>
-                    <BarChart3 size={20} style={{ color: '#E0AA3E', flexShrink: 0 }} />
-                    <h3 style={{ color: 'var(--text-primary, #F2F3EC)', fontSize: '1rem', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <BarChart3 size={20} style={{ color: 'var(--primary)', flexShrink: 0 }} />
+                    <h3 style={{ color: 'var(--text-primary)', fontSize: '1rem', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {dashboard?.title || t('dashboardsPage.empty.title')}
                     </h3>
                 </div>
                 {onDelete && (
                     <button
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            onDelete();
-                        }}
+                        onClick={(e) => { e.stopPropagation(); onDelete(); }}
                         title={t('common.delete')}
                         style={{
-                            background: 'none',
-                            border: 'none',
-                            cursor: 'pointer',
-                            color: 'var(--text-muted, #666)',
-                            padding: '4px',
-                            borderRadius: '4px',
-                            transition: 'color 0.2s ease',
-                            flexShrink: 0,
+                            background: 'none', border: 'none', cursor: 'pointer',
+                            color: 'var(--text-secondary)', padding: '4px', borderRadius: '4px',
+                            transition: 'color 0.2s ease', flexShrink: 0,
                         }}
-                        onMouseEnter={(e) => e.currentTarget.style.color = '#EF4444'}
-                        onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-muted, #666)'}
+                        onMouseEnter={(e) => e.currentTarget.style.color = 'var(--danger-color)'}
+                        onMouseLeave={(e) => e.currentTarget.style.color = 'var(--text-secondary)'}
                     >
                         <Trash2 size={16} />
                     </button>
                 )}
             </div>
-            <p style={{ color: 'var(--text-secondary, #888)', fontSize: '0.85rem', margin: 0, lineHeight: '1.5' }}>
-                {dashboard?.description || t('dashboardsPage.noDescription', 'No description')}
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', margin: '0 0 12px 0', lineHeight: '1.5', minHeight: '2.5em' }}>
+                {dashboard?.description || t('dashboardsPage.noDescription')}
             </p>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <span style={{
+                    fontSize: '10px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em',
+                    color: 'var(--primary)', background: 'rgba(var(--primary-rgb), 0.1)', padding: '3px 8px', borderRadius: '4px',
+                }}>
+                    {t('dashboardsPage.chartsCount', { count: cardCount })}
+                </span>
+                <ChevronRight size={16} style={{ color: 'var(--text-secondary)' }} />
+            </div>
         </div>
     );
 };

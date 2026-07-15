@@ -1,6 +1,6 @@
 # 🚀 Deployment Guide
 
-Complete guide for deploying the **MicroMind Base SAAS Template** to production.
+Complete guide for deploying the **YourApp by MicroMind** to production.
 
 ---
 
@@ -75,10 +75,10 @@ Before deploying, ensure:
    CORS_ORIGIN=https://yourdomain.com
    ```
 
-3. **Generate JWT Secret:**
+3. **Generate JWT Secret** (required — the server refuses to boot if `JWT_SECRET` is missing or shorter than 32 characters):
 
    ```bash
-   node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+   node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
    ```
 
 4. **Set Start Command:**
@@ -91,12 +91,15 @@ Before deploying, ensure:
    ```
 
 5. **Run Migrations:**
-   - Railway CLI or manual:
+   - Railway CLI or manual (a baseline migration ships with the template, so `migrate deploy` works on a fresh database):
 
    ```bash
-   npm run prisma:migrate
+   npx prisma migrate deploy
    npm run prisma:seed
    ```
+
+   > **Pre-1.2.0 databases** (created with `prisma db push`): run once
+   > `npx prisma migrate resolve --applied 000000000000_init` before `migrate deploy`.
 
 6. **Get API URL:**
 
@@ -142,19 +145,14 @@ Before deploying, ensure:
 
 ### D. Update CORS
 
-**Edit `server/src/index.js`:**
-
-```javascript
-app.use(cors({
-  origin: process.env.CORS_ORIGIN || 'http://localhost:5173',
-  credentials: true
-}));
-```
+CORS is configured out of the box — the server honors the `CORS_ORIGIN` environment variable (a comma-separated list of origins, or `*` for any origin; default `http://localhost:5173`). No code change needed.
 
 **Set in Railway:**
 
 ```bash
 CORS_ORIGIN=https://yourdomain.vercel.app
+# multiple origins:
+# CORS_ORIGIN=https://yourdomain.com,https://app.yourdomain.com
 ```
 
 ---
@@ -206,12 +204,17 @@ CORS_ORIGIN=https://yourdomain.vercel.app
    sudo npm install -g pm2
    ```
 
-4. **Clone & Setup:**
+4. **Upload & Setup:**
+
+   The template is distributed as a folder copy — upload your app folder to the instance (or pull from your own private repo if you created one for your app):
 
    ```bash
-   git clone <your-repo>
-   cd MicroMind-Base-Template/server
-   npm install
+   # from your machine
+   scp -i your-key.pem -r ./my-app ubuntu@your-ec2-ip:~/my-app
+
+   # on the instance
+   cd ~/my-app/server
+   npm ci
    ```
 
 5. **Configure Environment:**
@@ -362,11 +365,13 @@ CORS_ORIGIN=https://yourdomain.vercel.app
 
 ## 🔒 Security Best Practices
 
+Since 1.2.0 the template ships hardened defaults — helmet, env-driven CORS, rate limiting, a 1 MB JSON body limit, authenticated AI routes, and a mandatory `JWT_SECRET`. Your job at deploy time is mostly configuration:
+
 ### 1. Environment Variables
 
 ```bash
-# NEVER commit these to Git
-JWT_SECRET=<64-char-random-string>
+# NEVER commit these anywhere public
+JWT_SECRET=<random-string, 32+ chars — server refuses to boot otherwise>
 DATABASE_URL=<secure-connection-string>
 ```
 
@@ -375,40 +380,27 @@ DATABASE_URL=<secure-connection-string>
 - Always use SSL in production
 - Redirect HTTP to HTTPS
 
-### 3. CORS Configuration
+### 3. CORS Configuration (built in)
 
-```javascript
-app.use(cors({
-  origin: 'https://yourdomain.com',
-  credentials: true
-}));
-```
-
-### 4. Rate Limiting
-
-```javascript
-const rateLimit = require('express-rate-limit');
-
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100
-});
-
-app.use('/api', limiter);
-```
-
-### 5. Helmet.js
+The server already honors `CORS_ORIGIN` (comma-separated list or `*`; default `http://localhost:5173`). Just set it to your production frontend origin(s):
 
 ```bash
-npm install helmet
+CORS_ORIGIN=https://yourdomain.com,https://app.yourdomain.com
 ```
 
-```javascript
-const helmet = require('helmet');
-app.use(helmet());
-```
+### 4. Rate Limiting (built in)
 
-### 6. Database Security
+The template already rate-limits per IP: auth endpoints (login/register/forgot/reset/accept-invite) at **5 attempts / 15 minutes**, and AI + Co-Pilot routes at **100 requests / minute**. The limiter is **in-memory** — fine for a single instance. If you scale to multiple instances or want limits to survive restarts, upgrade to a Redis-backed store (e.g. `rate-limit-redis`).
+
+### 5. Helmet.js (built in)
+
+`helmet` is already installed and enabled in `server/src/index.js` (with `crossOriginResourcePolicy: 'cross-origin'` so S3 media renders). Nothing to add.
+
+### 6. AI Routes Require Auth (built in)
+
+All `/api/v1/ai` routes require a valid JWT — the generic chat proxy is not anonymous. Keep it that way: AI calls spend upstream credits.
+
+### 7. Database Security
 
 - Use strong passwords
 - Restrict IP access
@@ -568,7 +560,7 @@ Update `CORS_ORIGIN` to match frontend domain
 
 ## 🎉 Deployment Complete
 
-Your MicroMind Base SAAS Template is now live in production!
+Your YourApp by MicroMind is now live in production!
 
 **Next steps:**
 

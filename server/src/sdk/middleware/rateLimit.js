@@ -8,17 +8,14 @@
 
 const { tooManyRequests } = require('../responses/error');
 
-// In-memory store (use Redis in production)
-const requestCounts = new Map();
-
 /**
  * Rate limiter middleware
- * 
+ *
  * Usage:
  * ```javascript
  * router.post('/api/heavy', rateLimit({ windowMs: 60000, max: 10 }), ...);
  * ```
- * 
+ *
  * @param {Object} options - Rate limit options
  * @param {number} options.windowMs - Time window in milliseconds
  * @param {number} options.max - Maximum requests per window
@@ -32,6 +29,22 @@ function rateLimit(options = {}) {
         keyGenerator = (req) => req.ip || req.connection.remoteAddress,
         message = 'Too many requests, please try again later'
     } = options;
+
+    // Per-instance in-memory store (use Redis in production). Each limiter must
+    // count independently — a shared store would let traffic on one limiter
+    // (e.g. the 100/min API limiter) exhaust another (the 5/15min auth limiter).
+    const requestCounts = new Map();
+
+    // Periodic cleanup of expired windows; unref() so this timer never keeps a
+    // process alive on its own (scripts that require the SDK barrel must exit).
+    setInterval(() => {
+        const now = Date.now();
+        for (const [key, record] of requestCounts.entries()) {
+            if (now > record.resetTime) {
+                requestCounts.delete(key);
+            }
+        }
+    }, 60000).unref();
 
     return (req, res, next) => {
         const key = keyGenerator(req);
@@ -105,18 +118,6 @@ function authRateLimit() {
         message: 'Too many authentication attempts, please try again later'
     });
 }
-
-/**
- * Clean up old entries periodically
- */
-setInterval(() => {
-    const now = Date.now();
-    for (const [key, record] of requestCounts.entries()) {
-        if (now > record.resetTime) {
-            requestCounts.delete(key);
-        }
-    }
-}, 60000); // Clean every minute
 
 module.exports = {
     rateLimit,

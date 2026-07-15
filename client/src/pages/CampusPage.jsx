@@ -4,6 +4,7 @@ import {
     GraduationCap, Code2, Rocket, Mail, Globe,
     ExternalLink, MessageCircle, ArrowRight
 } from 'lucide-react';
+import { branding } from '../config/branding';
 
 // Brand-aligned SVG icons for social platforms
 const LinkedInIcon = () => (
@@ -36,6 +37,14 @@ const DiscordIcon = () => (
     </svg>
 );
 
+// Social platforms rendered on the contact card; URLs come from config/branding.js.
+const SOCIAL_PLATFORMS = [
+    { key: 'linkedin', label: 'LinkedIn', Icon: LinkedInIcon },
+    { key: 'facebook', label: 'Facebook', Icon: FacebookIcon },
+    { key: 'youtube', label: 'YouTube', Icon: YouTubeIcon },
+    { key: 'x', label: 'X (Twitter)', Icon: XIcon },
+];
+
 /* ────────────────────────────── Styles ────────────────────────────── */
 const styles = {
     page: {
@@ -47,9 +56,9 @@ const styles = {
         textAlign: 'center',
         marginBottom: '3rem',
         padding: '2.5rem 2rem',
-        background: 'linear-gradient(135deg, rgba(224,170,62,0.08) 0%, rgba(224,170,62,0.02) 100%)',
+        background: 'linear-gradient(135deg, rgba(var(--primary-rgb),0.08) 0%, rgba(var(--primary-rgb),0.02) 100%)',
         borderRadius: '16px',
-        border: '1px solid rgba(224,170,62,0.12)',
+        border: '1px solid rgba(var(--primary-rgb),0.12)',
     },
     heroIcon: {
         display: 'inline-flex',
@@ -58,9 +67,9 @@ const styles = {
         width: '64px',
         height: '64px',
         borderRadius: '16px',
-        background: 'linear-gradient(135deg, rgba(224,170,62,0.2) 0%, rgba(224,170,62,0.05) 100%)',
+        background: 'linear-gradient(135deg, rgba(var(--primary-rgb),0.2) 0%, rgba(var(--primary-rgb),0.05) 100%)',
         marginBottom: '1.25rem',
-        color: 'var(--primary, #E0AA3E)',
+        color: 'var(--primary)',
     },
     heroTitle: {
         fontSize: '2.25rem',
@@ -157,7 +166,7 @@ const styles = {
         lineHeight: 1.5,
     },
     bulletArrow: {
-        color: 'var(--primary, #E0AA3E)',
+        color: 'var(--primary)',
         marginTop: '3px',
         flexShrink: 0,
     },
@@ -197,8 +206,8 @@ const styles = {
         width: '36px',
         height: '36px',
         borderRadius: '8px',
-        backgroundColor: 'rgba(224,170,62,0.1)',
-        color: 'var(--primary, #E0AA3E)',
+        backgroundColor: 'rgba(var(--primary-rgb),0.1)',
+        color: 'var(--primary)',
         flexShrink: 0,
     },
     contactLabel: {
@@ -215,7 +224,7 @@ const styles = {
     },
     contactLink: {
         fontSize: '0.9rem',
-        color: 'var(--primary, #E0AA3E)',
+        color: 'var(--primary)',
         textDecoration: 'none',
         display: 'inline-flex',
         alignItems: 'center',
@@ -264,8 +273,8 @@ const styles = {
         letterSpacing: '0.08em',
         padding: '2px 6px',
         borderRadius: '4px',
-        backgroundColor: 'rgba(224,170,62,0.15)',
-        color: 'var(--primary, #E0AA3E)',
+        backgroundColor: 'rgba(var(--primary-rgb),0.15)',
+        color: 'var(--primary)',
         marginLeft: 'auto',
     },
     cardTitle: {
@@ -287,10 +296,10 @@ const getTracks = (t) => [
         title: t('campus.tracks.aiAgent.title'),
         subtitle: t('campus.tracks.aiAgent.subtitle'),
         audience: t('campus.tracks.aiAgent.audience'),
-        audienceColor: { background: 'rgba(224,170,62,0.12)', color: '#E0AA3E' },
-        iconBg: 'linear-gradient(135deg, rgba(224,170,62,0.2) 0%, rgba(224,170,62,0.05) 100%)',
-        iconColor: '#E0AA3E',
-        accentColor: '#E0AA3E',
+        audienceColor: { background: 'rgba(var(--primary-rgb),0.12)', color: 'var(--primary)' },
+        iconBg: 'linear-gradient(135deg, rgba(var(--primary-rgb),0.2) 0%, rgba(var(--primary-rgb),0.05) 100%)',
+        iconColor: 'var(--primary)',
+        accentColor: 'var(--primary)',
         bullets: [
             t('campus.tracks.aiAgent.bullet1'),
             t('campus.tracks.aiAgent.bullet2'),
@@ -303,10 +312,10 @@ const getTracks = (t) => [
         title: t('campus.tracks.fullStack.title'),
         subtitle: t('campus.tracks.fullStack.subtitle'),
         audience: t('campus.tracks.fullStack.audience'),
-        audienceColor: { background: 'rgba(52,211,153,0.12)', color: '#34D399' },
-        iconBg: 'linear-gradient(135deg, rgba(52,211,153,0.2) 0%, rgba(52,211,153,0.05) 100%)',
-        iconColor: '#34D399',
-        accentColor: '#34D399',
+        audienceColor: { background: 'rgba(var(--accent-emerald-rgb),0.12)', color: 'var(--accent-emerald)' },
+        iconBg: 'linear-gradient(135deg, rgba(var(--accent-emerald-rgb),0.2) 0%, rgba(var(--accent-emerald-rgb),0.05) 100%)',
+        iconColor: 'var(--accent-emerald)',
+        accentColor: 'var(--accent-emerald)',
         bullets: [
             t('campus.tracks.fullStack.bullet1'),
             t('campus.tracks.fullStack.bullet2'),
@@ -319,10 +328,10 @@ const getTracks = (t) => [
         title: t('campus.tracks.founder.title'),
         subtitle: t('campus.tracks.founder.subtitle'),
         audience: t('campus.tracks.founder.audience'),
-        audienceColor: { background: 'rgba(251,113,133,0.12)', color: '#FB7185' },
-        iconBg: 'linear-gradient(135deg, rgba(251,113,133,0.2) 0%, rgba(251,113,133,0.05) 100%)',
-        iconColor: '#FB7185',
-        accentColor: '#FB7185',
+        audienceColor: { background: 'rgba(var(--accent-rose-rgb),0.12)', color: 'var(--accent-rose)' },
+        iconBg: 'linear-gradient(135deg, rgba(var(--accent-rose-rgb),0.2) 0%, rgba(var(--accent-rose-rgb),0.05) 100%)',
+        iconColor: 'var(--accent-rose)',
+        accentColor: 'var(--accent-rose)',
         bullets: [
             t('campus.tracks.founder.bullet1'),
             t('campus.tracks.founder.bullet2'),
@@ -353,7 +362,7 @@ function CampusPage() {
             {/* ── Section: What You'll Get ── */}
             <div style={{ marginBottom: '3rem' }}>
                 <h2 style={styles.sectionTitle}>
-                    <span style={{ color: 'var(--primary, #E0AA3E)' }}>
+                    <span style={{ color: 'var(--primary)' }}>
                         <GraduationCap size={24} />
                     </span>
                     {t('campus.sectionTitle')}
@@ -384,8 +393,8 @@ function CampusPage() {
                                 }}>
                                     {track.useLogo ? (
                                         <img
-                                            src="/assets/logo.png"
-                                            alt="AI MicroMind"
+                                            src={branding.logoPath}
+                                            alt={branding.appName}
                                             style={{ width: '28px', height: '28px', objectFit: 'contain' }}
                                         />
                                     ) : (
@@ -427,7 +436,7 @@ function CampusPage() {
             {/* ── Section: How to Communicate ── */}
             <div style={styles.contactSection}>
                 <h2 style={styles.sectionTitle}>
-                    <span style={{ color: 'var(--primary, #E0AA3E)' }}>
+                    <span style={{ color: 'var(--primary)' }}>
                         <MessageCircle size={24} />
                     </span>
                     {t('campus.contactTitle')}
@@ -437,95 +446,94 @@ function CampusPage() {
                 </p>
 
                 <div style={styles.contactGrid}>
-                    {/* Direct Contact Card */}
+                    {/* Direct Contact Card — rows come from config/branding.js */}
                     <MMCard style={styles.contactCard}>
                         <div style={styles.cardTitle}>
-                            <Mail size={18} style={{ color: 'var(--primary, #E0AA3E)' }} />
+                            <Mail size={18} style={{ color: 'var(--primary)' }} />
                             {t('campus.directContact')}
                         </div>
 
-                        <div style={styles.contactItem}>
-                            <div style={styles.contactIconWrapper}>
-                                <Mail size={16} />
+                        {branding.supportEmail && (
+                            <div style={styles.contactItem}>
+                                <div style={styles.contactIconWrapper}>
+                                    <Mail size={16} />
+                                </div>
+                                <div>
+                                    <div style={styles.contactLabel}>{t('campus.email')}</div>
+                                    <a href={`mailto:${branding.supportEmail}`} style={styles.contactLink}>
+                                        {branding.supportEmail}
+                                        <ExternalLink size={12} />
+                                    </a>
+                                </div>
                             </div>
-                            <div>
-                                <div style={styles.contactLabel}>{t('campus.email')}</div>
-                                <a href="mailto:Campus@aimicromind.com" style={styles.contactLink}>
-                                    Campus@aimicromind.com
-                                    <ExternalLink size={12} />
-                                </a>
-                            </div>
-                        </div>
+                        )}
 
-                        <div style={styles.contactItem}>
-                            <div style={styles.contactIconWrapper}>
-                                <Globe size={16} />
+                        {branding.websiteUrl && (
+                            <div style={styles.contactItem}>
+                                <div style={styles.contactIconWrapper}>
+                                    <Globe size={16} />
+                                </div>
+                                <div>
+                                    <div style={styles.contactLabel}>{t('campus.website')}</div>
+                                    <a href={branding.websiteUrl} target="_blank" rel="noopener noreferrer" style={styles.contactLink}>
+                                        {branding.websiteLabel || branding.websiteUrl}
+                                        <ExternalLink size={12} />
+                                    </a>
+                                </div>
                             </div>
-                            <div>
-                                <div style={styles.contactLabel}>{t('campus.website')}</div>
-                                <a href="https://aimicromind.com" target="_blank" rel="noopener noreferrer" style={styles.contactLink}>
-                                    aimicromind.com
-                                    <ExternalLink size={12} />
-                                </a>
-                            </div>
-                        </div>
+                        )}
 
-                        <div style={styles.contactItemLast}>
-                            <div style={styles.contactIconWrapper}>
-                                <DiscordIcon />
+                        {branding.communityUrl && (
+                            <div style={styles.contactItemLast}>
+                                <div style={styles.contactIconWrapper}>
+                                    <DiscordIcon />
+                                </div>
+                                <div>
+                                    <div style={styles.contactLabel}>{t('campus.discordCommunity')}</div>
+                                    <a href={branding.communityUrl} target="_blank" rel="noopener noreferrer" style={styles.contactLink}>
+                                        {t('campus.joinDiscord')}
+                                        <ExternalLink size={12} />
+                                    </a>
+                                </div>
                             </div>
-                            <div>
-                                <div style={styles.contactLabel}>{t('campus.discordCommunity')}</div>
-                                <a href="https://discord.gg/D68xJE3s" target="_blank" rel="noopener noreferrer" style={styles.contactLink}>
-                                    {t('campus.joinDiscord')}
-                                    <ExternalLink size={12} />
-                                </a>
-                            </div>
-                        </div>
+                        )}
+
+                        {!branding.supportEmail && !branding.websiteUrl && !branding.communityUrl && (
+                            <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', margin: 0 }}>
+                                {t('campus.contactPlaceholder')}
+                            </p>
+                        )}
                     </MMCard>
 
-                    {/* Social Media Card */}
+                    {/* Social Media Card — links come from config/branding.js */}
                     <MMCard style={styles.contactCard}>
                         <div style={styles.cardTitle}>
-                            <Globe size={18} style={{ color: 'var(--primary, #E0AA3E)' }} />
+                            <Globe size={18} style={{ color: 'var(--primary)' }} />
                             {t('campus.followUs')}
                         </div>
 
                         <div style={styles.socialGrid}>
-                            <a
-                                href="https://www.linkedin.com/company/ai-micromind/"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={styles.socialLink}
-                                onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--primary)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
-                                onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.transform = 'none'; }}
-                            >
-                                <LinkedInIcon /> LinkedIn
-                            </a>
-                            <a
-                                href="https://www.facebook.com/profile.php?id=61559573424749"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={styles.socialLink}
-                                onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--primary)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
-                                onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.transform = 'none'; }}
-                            >
-                                <FacebookIcon /> Facebook
-                            </a>
-                            <a
-                                href="https://youtube.com/@aimicromind?si=FJfzwJSF9k2ns-1e"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                style={styles.socialLink}
-                                onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--primary)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
-                                onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.transform = 'none'; }}
-                            >
-                                <YouTubeIcon /> YouTube
-                            </a>
-                            <div style={styles.socialDisabled}>
-                                <XIcon /> X (Twitter)
-                                <span style={styles.comingSoonBadge}>{t('campus.comingSoon')}</span>
-                            </div>
+                            {SOCIAL_PLATFORMS.map(({ key, label, Icon }) => {
+                                const url = branding.socials[key];
+                                return url ? (
+                                    <a
+                                        key={key}
+                                        href={url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={styles.socialLink}
+                                        onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--primary)'; e.currentTarget.style.transform = 'translateY(-1px)'; }}
+                                        onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.transform = 'none'; }}
+                                    >
+                                        <Icon /> {label}
+                                    </a>
+                                ) : (
+                                    <div key={key} style={styles.socialDisabled}>
+                                        <Icon /> {label}
+                                        <span style={styles.comingSoonBadge}>{t('campus.comingSoon')}</span>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </MMCard>
                 </div>

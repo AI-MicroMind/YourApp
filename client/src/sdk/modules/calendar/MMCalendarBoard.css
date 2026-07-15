@@ -60,9 +60,9 @@
 }
 
 .mm-calendar-droppable.is-dragging-over {
-    background: rgba(255, 215, 0, 0.05);
+    background: rgba(var(--primary-rgb), 0.05);
     /* Gold tint on hover */
-    border: 1px dashed rgba(255, 215, 0, 0.3);
+    border: 1px dashed rgba(var(--primary-rgb), 0.3);
 }
 
 /* Item Wrapper */

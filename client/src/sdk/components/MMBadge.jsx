@@ -13,10 +13,11 @@ const MMBadge = ({
     variant = 'info',
     size = 'md',
     pulse = false,
-    className = ''
+    className = '',
+    ...props
 }) => {
     return (
-        <span className={`mm-badge mm-badge--${variant} mm-badge--${size} ${className}`}>
+        <span className={`mm-badge mm-badge--${variant} mm-badge--${size} ${className}`} {...props}>
             {pulse && <span className="mm-badge__dot" />}
             {children}
         </span>

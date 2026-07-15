@@ -1,8 +1,8 @@
 # Oracle EBS Integration Layer - Reference Example
 
-**Enterprise ERP Integration Built with MicroMind Base Template**
+**Enterprise ERP Integration Built with YourApp by MicroMind**
 
-This document showcases the **Oracle E-Business Suite (EBS) Integration Layer** as a reference example of enterprise ERP connectivity, complex ETL pipelines, cross-version data compatibility, and deterministic data synchronization patterns built using the MicroMind Base SAAS Template.
+This document showcases the **Oracle E-Business Suite (EBS) Integration Layer** as a reference example of enterprise ERP connectivity, complex ETL pipelines, cross-version data compatibility, and deterministic data synchronization patterns built using the YourApp by MicroMind.
 
 ---
 
@@ -970,5 +970,5 @@ The **Oracle EBS Integration Layer** demonstrates:
 **Integration:** Oracle E-Business Suite ETL Layer  
 **Version:** 2.0  
 **Last Updated:** February 2, 2026  
-**Template:** MicroMind Base SAAS Template v1.0  
+**Template:** YourApp by MicroMind v1.0  
 **Supported EBS Versions:** R11.5, R12.0, R12.1, R12.2+

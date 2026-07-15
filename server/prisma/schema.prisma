@@ -102,14 +102,22 @@ model User {
   role                  UserRole  @default(USER)
   active                Boolean   @default(true)
   currentOrganizationId String?
+  // Profile & security (Settings page)
+  phone                 String?
+  region                String?
+  profilePictureUrl     String?   // S3 object key; presigned on read
+  twoFactorSecret       String?   // base32 TOTP secret (speakeasy)
+  twoFactorEnabled      Boolean   @default(false)
+  lastLoginAt           DateTime?
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
-  
+
   // Relations
-  sessions        Session[]
-  memberships     OrganizationMember[]
-  dashboards      Dashboard[]
-  reports         Report[]
+  sessions              Session[]
+  passwordResetTokens   PasswordResetToken[]
+  memberships           OrganizationMember[]
+  dashboards            Dashboard[]
+  reports               Report[]
   
   @@index([email])
   @@index([role])
@@ -133,6 +141,23 @@ model Session {
   @@map("sessions")
 }
 
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String
+  token     String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  
+  // Relations
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@index([token])
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
 // ============================================================================
 // ANALYTICS & REPORTING
 // ============================================================================
@@ -140,23 +165,49 @@ model Session {
 model Dashboard {
   id              String   @id @default(uuid())
   organizationId  String
-  userId          String
+  userId          String?
   title           String
   description     String?
-  sqlQuery        String?  @db.Text
-  chartConfig     Json?
+  scope           String   @default("default") // MicroMind chatflow role for AI card generation
   isPublic        Boolean  @default(false)
+  isBuiltIn       Boolean  @default(false)      // org/shared seeded dashboards (locked from edit/delete)
+  refreshInterval Int?
   createdAt       DateTime @default(now())
   updatedAt       DateTime @updatedAt
-  
+
   // Relations
   organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
-  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  
+  user            User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  cards           Card[]
+
   @@index([organizationId])
   @@index([userId])
   @@index([isPublic])
   @@map("dashboards")
+}
+
+model Card {
+  id              String   @id @default(uuid())
+  dashboardId     String
+  organizationId  String   // denormalized for tenant-safe queries
+  title           String
+  question        String   @db.Text // the natural-language prompt
+  query           String   @db.Text // AI-generated SQL (executed read-only at render)
+  chartType       String   @default("BAR")
+  position        Int      @default(0)
+  x               Int?
+  y               Int?
+  width           Int?
+  height          Int?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  dashboard       Dashboard @relation(fields: [dashboardId], references: [id], onDelete: Cascade)
+
+  @@index([dashboardId])
+  @@index([organizationId])
+  @@index([position])
+  @@map("cards")
 }
 
 model Report {

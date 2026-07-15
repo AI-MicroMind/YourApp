@@ -3,11 +3,13 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from './LanguageSwitcher';
 import {
-    Home, Users, BarChart2, Bot, FileText, HelpCircle,
-    GraduationCap, Settings, LogOut, Sun, Moon, Search,
-    ChevronRight, ChevronDown, BarChart3, FolderOpen
+    Settings, LogOut, Sun, Moon, Search,
+    ChevronRight, ChevronDown
 } from 'lucide-react';
+import { navigation, flattenNavItems } from '../config/navigation';
 import './Sidebar.css';
+import { branding } from '../config/branding';
+import { useTheme } from '../contexts/ThemeContext';
 
 const Sidebar = () => {
     const { t } = useTranslation();
@@ -16,12 +18,21 @@ const Sidebar = () => {
     const [searchQuery, setSearchQuery] = useState('');
     const [isSearchOpen, setIsSearchOpen] = useState(false);
 
-    // Section expansion state - Analytics starts expanded
-    const [analyticsOpen, setAnalyticsOpen] = useState(true);
-
-    const [theme, setTheme] = useState(() => {
-        return localStorage.getItem('theme') || 'dark';
+    // Collapsible section expansion state, seeded from the nav config
+    const [openSections, setOpenSections] = useState(() => {
+        const state = {};
+        navigation.sections.forEach((section) => {
+            if (section.collapsible) state[section.id] = section.defaultOpen !== false;
+        });
+        return state;
     });
+
+    const toggleSection = (sectionId) => {
+        setOpenSections((prev) => ({ ...prev, [sectionId]: !prev[sectionId] }));
+    };
+
+    // Day/night flip within the active palette (theme state lives in ThemeContext)
+    const { mode, toggleMode } = useTheme();
 
     // User data - initialized from localStorage
     const [userData] = useState(() => {
@@ -43,12 +54,6 @@ const Sidebar = () => {
         };
     });
 
-    // Apply theme
-    useEffect(() => {
-        document.documentElement.setAttribute('data-theme', theme);
-        localStorage.setItem('theme', theme);
-    }, [theme]);
-
     // Keyboard shortcut for search (Cmd/Ctrl+K)
     useEffect(() => {
         const handleKeyDown = (e) => {
@@ -63,10 +68,6 @@ const Sidebar = () => {
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, []);
 
-    const toggleTheme = () => {
-        setTheme(prev => prev === 'dark' ? 'light' : 'dark');
-    };
-
     const handleLogout = () => {
         localStorage.removeItem('user');
         localStorage.removeItem('token');
@@ -77,14 +78,15 @@ const Sidebar = () => {
         return location.pathname.startsWith(path);
     };
 
-    // All searchable items (flattened for search)
+    // All searchable items (derived from the nav config + settings)
     const allSearchableItems = [
-        { id: 'home', label: t('nav.dashboard', 'Dashboard'), path: '/', icon: Home, keywords: ['home', 'dashboard'] },
-        { id: 'copilots', label: t('copilots.title', 'Co-Pilots'), path: '/copilots', icon: Users, keywords: ['copilots', 'ai', 'assistants', 'chat'] },
-        { id: 'documents', label: t('nav.documents', 'Documents'), path: '/documents', icon: FolderOpen, keywords: ['documents', 'files', 'library', 'archive'] },
-        { id: 'dashboards', label: t('nav.dashboards', 'Dashboards'), path: '/analytics/dashboards', icon: BarChart3, keywords: ['dashboards', 'analytics', 'charts', 'sql'] },
-        { id: 'report-bot', label: t('nav.reportBot', 'Report Bot'), path: '/report-bot', icon: Bot, keywords: ['report', 'bot', 'ai', 'generate'] },
-        { id: 'reports-explorer', label: t('nav.reportsExplorer', 'Reports Explorer'), path: '/reports', icon: FileText, keywords: ['reports', 'explorer', 'view'] },
+        ...flattenNavItems().map((item) => ({
+            id: item.id,
+            label: t(item.labelKey, item.defaultLabel),
+            path: item.path,
+            icon: item.icon,
+            keywords: item.keywords || [],
+        })),
         { id: 'settings', label: t('nav.settings', 'Settings'), path: '/settings', icon: Settings, keywords: ['settings', 'preferences', 'config'] },
     ];
 
@@ -109,11 +111,11 @@ const Sidebar = () => {
             {/* Header */}
             <div className="sidebar-header">
                 <div className="sidebar-logo">
-                    <img src="/assets/logo.png" alt="MicroMind Logo" style={{ width: '40px', height: '40px', objectFit: 'contain' }} />
+                    <img src={branding.logoPath} alt={branding.appName} style={{ width: '40px', height: '40px', objectFit: 'contain' }} />
                 </div>
                 <div className="sidebar-branding">
-                    <div className="brand-name">MicroMind</div>
-                    <div className="product-name">Base Template</div>
+                    <div className="brand-name">{branding.appName}</div>
+                    <div className="product-name">{branding.tagline}</div>
                 </div>
             </div>
 
@@ -152,81 +154,77 @@ const Sidebar = () => {
                 )}
             </div>
 
-            {/* Navigation */}
+            {/* Navigation — rendered from config/navigation.js */}
             <nav className="sidebar-nav">
-                {/* Home / Dashboard */}
-                <button
-                    className={`nav-item ${isActive('/') && location.pathname === '/' ? 'active' : ''}`}
-                    onClick={() => handleNavigation('/')}
-                >
-                    <Home size={18} className="nav-icon" />
-                    <span className="nav-label">{t('nav.dashboard', 'Dashboard')}</span>
-                </button>
+                {/* Top-level items (e.g. Home / Dashboard) */}
+                {navigation.primary.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                        <button
+                            key={item.id}
+                            className={`nav-item ${isActive(item.path) && (item.path !== '/' || location.pathname === '/') ? 'active' : ''}`}
+                            onClick={() => handleNavigation(item.path)}
+                        >
+                            <Icon size={18} className="nav-icon" />
+                            <span className="nav-label">{t(item.labelKey, item.defaultLabel)}</span>
+                        </button>
+                    );
+                })}
 
-                {/* AUTOMATION SECTION */}
-                <div className="nav-section">
-                    <div className="section-label">{t('nav.automation', 'Automation')}</div>
+                {/* Sections */}
+                {navigation.sections.map((section) => {
+                    const SectionIcon = section.icon;
+                    const isOpen = section.collapsible ? openSections[section.id] : true;
+                    return (
+                        <div className="nav-section" key={section.id}>
+                            <div className="section-label">{t(section.labelKey, section.defaultLabel)}</div>
 
-                    {/* My Co-Pilots */}
-                    <button
-                        className={`nav-item ${isActive('/copilots') ? 'active' : ''}`}
-                        onClick={() => handleNavigation('/copilots')}
-                    >
-                        <Users size={18} className="nav-icon" />
-                        <span className="nav-label">{t('nav.copilots', 'Co-Pilots')}</span>
-                    </button>
-
-                    {/* Documents Library */}
-                    <button
-                        className={`nav-item ${isActive('/documents') ? 'active' : ''}`}
-                        onClick={() => handleNavigation('/documents')}
-                    >
-                        <FolderOpen size={18} className="nav-icon" />
-                        <span className="nav-label">{t('nav.documents', 'Documents')}</span>
-                    </button>
-                </div>
-
-                {/* ANALYTICS SECTION */}
-                <div className="nav-section">
-                    <div className="section-label">{t('nav.analytics', 'Analytics')}</div>
-
-                    {/* Analytics Sub-menu (Collapsible) */}
-                    <button
-                        className="nav-item nav-item-parent"
-                        onClick={() => setAnalyticsOpen(!analyticsOpen)}
-                    >
-                        <BarChart2 size={18} className="nav-icon" />
-                        <span className="nav-label">{t('nav.analytics', 'Analytics')}</span>
-                        {analyticsOpen ? <ChevronDown size={16} className="chevron" /> : <ChevronRight size={16} className="chevron" />}
-                    </button>
-
-                    {/* Analytics Sub-items */}
-                    {analyticsOpen && (
-                        <div className="nav-sub-items">
-                            <button
-                                className={`nav-item nav-sub-item ${isActive('/analytics/dashboards') ? 'active' : ''}`}
-                                onClick={() => handleNavigation('/analytics/dashboards')}
-                            >
-                                <BarChart3 size={16} className="nav-icon" />
-                                <span className="nav-label">{t('nav.dashboards', 'Dashboards')}</span>
-                            </button>
-                            <button
-                                className={`nav-item nav-sub-item ${isActive('/report-bot') ? 'active' : ''}`}
-                                onClick={() => handleNavigation('/report-bot')}
-                            >
-                                <Bot size={16} className="nav-icon" />
-                                <span className="nav-label">{t('nav.reportBot', 'Report Bot')}</span>
-                            </button>
-                            <button
-                                className={`nav-item nav-sub-item ${isActive('/reports') ? 'active' : ''}`}
-                                onClick={() => handleNavigation('/reports')}
-                            >
-                                <FileText size={16} className="nav-icon" />
-                                <span className="nav-label">{t('nav.reportsExplorer', 'Reports Explorer')}</span>
-                            </button>
+                            {section.collapsible ? (
+                                <>
+                                    <button
+                                        className="nav-item nav-item-parent"
+                                        onClick={() => toggleSection(section.id)}
+                                    >
+                                        {SectionIcon && <SectionIcon size={18} className="nav-icon" />}
+                                        <span className="nav-label">{t(section.labelKey, section.defaultLabel)}</span>
+                                        {isOpen ? <ChevronDown size={16} className="chevron" /> : <ChevronRight size={16} className="chevron" />}
+                                    </button>
+                                    {isOpen && (
+                                        <div className="nav-sub-items">
+                                            {section.items.map((item) => {
+                                                const Icon = item.icon;
+                                                return (
+                                                    <button
+                                                        key={item.id}
+                                                        className={`nav-item nav-sub-item ${isActive(item.path) ? 'active' : ''}`}
+                                                        onClick={() => handleNavigation(item.path)}
+                                                    >
+                                                        <Icon size={16} className="nav-icon" />
+                                                        <span className="nav-label">{t(item.labelKey, item.defaultLabel)}</span>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+                                    )}
+                                </>
+                            ) : (
+                                section.items.map((item) => {
+                                    const Icon = item.icon;
+                                    return (
+                                        <button
+                                            key={item.id}
+                                            className={`nav-item ${isActive(item.path) ? 'active' : ''}`}
+                                            onClick={() => handleNavigation(item.path)}
+                                        >
+                                            <Icon size={18} className="nav-icon" />
+                                            <span className="nav-label">{t(item.labelKey, item.defaultLabel)}</span>
+                                        </button>
+                                    );
+                                })
+                            )}
                         </div>
-                    )}
-                </div>
+                    );
+                })}
             </nav>
 
             {/* Footer */}
@@ -234,16 +232,17 @@ const Sidebar = () => {
                 <div className="footer-links" style={{ padding: '8px 12px', borderBottom: 'none' }}>
                     <LanguageSwitcher />
                 </div>
-                {/* System Links */}
+                {/* System Links — from config/navigation.js */}
                 <div className="footer-links">
-                    <button className="footer-link" onClick={() => handleNavigation('/docs')}>
-                        <HelpCircle size={16} />
-                        <span>{t('nav.documentation', 'Documentation')}</span>
-                    </button>
-                    <button className="footer-link" onClick={() => handleNavigation('/campus')}>
-                        <GraduationCap size={16} />
-                        <span>{t('nav.campus', 'Campus')}</span>
-                    </button>
+                    {navigation.footer.map((item) => {
+                        const Icon = item.icon;
+                        return (
+                            <button key={item.id} className="footer-link" onClick={() => handleNavigation(item.path)}>
+                                <Icon size={16} />
+                                <span>{t(item.labelKey, item.defaultLabel)}</span>
+                            </button>
+                        );
+                    })}
                 </div>
 
                 {/* User Plate */}
@@ -262,10 +261,10 @@ const Sidebar = () => {
                     <div className="control-cluster">
                         <button
                             className="control-btn"
-                            onClick={toggleTheme}
+                            onClick={toggleMode}
                             title="Toggle theme"
                         >
-                            {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+                            {mode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
                         </button>
                         <button
                             className="control-btn"

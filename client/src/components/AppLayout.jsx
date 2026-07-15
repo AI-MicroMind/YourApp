@@ -7,8 +7,14 @@ import Sidebar from './Sidebar';
  * 
  * Renders the fixed sidebar (240px) on the left and the page content
  * area on the right using React Router's <Outlet />.
- * 
- * Used by ManagerLayout as the default desktop layout.
+ *
+ * Mounted as the layout route element for all protected routes (App.jsx).
+ *
+ *
+ * ⚠️ IMPORTANT: Sidebar is rendered HERE (outside <Outlet />) to ensure
+ * it stays mounted during all route transitions. NEVER move <Sidebar />
+ * inside individual page components or inside <Routes> — doing so causes
+ * the sidebar to unmount and disappear on navigation.
  */
 const AppLayout = () => {
     return (

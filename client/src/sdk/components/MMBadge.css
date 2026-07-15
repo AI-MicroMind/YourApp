@@ -28,34 +28,34 @@
 
 /* Variants */
 .mm-badge--success {
-    background: rgba(40, 167, 69, 0.15);
-    color: #4cd964;
-    border: 1px solid rgba(40, 167, 69, 0.3);
+    background: rgba(var(--success-rgb), 0.15);
+    color: var(--success-color);
+    border: 1px solid rgba(var(--success-rgb), 0.3);
 }
 
 .mm-badge--warning {
-    background: rgba(255, 193, 7, 0.15);
-    color: #ffc107;
-    border: 1px solid rgba(255, 193, 7, 0.3);
+    background: rgba(var(--warning-rgb), 0.15);
+    color: var(--primary);
+    border: 1px solid rgba(var(--warning-rgb), 0.3);
 }
 
 .mm-badge--error {
-    background: rgba(255, 68, 68, 0.15);
-    color: #ff4444;
-    border: 1px solid rgba(255, 68, 68, 0.3);
+    background: rgba(var(--danger-rgb), 0.15);
+    color: var(--danger-color);
+    border: 1px solid rgba(var(--danger-rgb), 0.3);
 }
 
 .mm-badge--info {
-    background: rgba(33, 150, 243, 0.15);
-    color: #2196f3;
-    border: 1px solid rgba(33, 150, 243, 0.3);
+    background: rgba(var(--info-rgb), 0.15);
+    color: var(--info-color);
+    border: 1px solid rgba(var(--info-rgb), 0.3);
 }
 
 .mm-badge--gold {
-    background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(200, 160, 0, 0.2) 100%);
-    color: #ffd700;
-    border: 1px solid rgba(255, 215, 0, 0.4);
-    box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+    background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.2) 0%, rgba(var(--primary-rgb), 0.2) 100%);
+    color: var(--primary-bright);
+    border: 1px solid rgba(var(--primary-rgb), 0.4);
+    box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.1);
 }
 
 .mm-badge--outline {

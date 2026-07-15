@@ -8,7 +8,7 @@
 
 Before starting, ensure you have:
 
-- A working MicroApp built on the MicroMind Base SAAS Template
+- A working MicroApp built on the YourApp by MicroMind
 - An AI coding assistant (Google Antigravity, Cursor, Copilot, etc.)
 - Clear understanding of your app's target audience and value proposition
 

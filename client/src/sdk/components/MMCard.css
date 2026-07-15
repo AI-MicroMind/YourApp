@@ -23,7 +23,7 @@
 /* Hover Effect (Executive Feel) */
 .mm-card:hover {
     box-shadow: var(--shadow-lg, 0 4px 20px rgba(0, 0, 0, 0.4));
-    border-color: var(--primary-dim, #665c2b);
+    border-color: var(--primary-disabled);
 }
 
 /* Header */

@@ -1,0 +1,48 @@
+/* MMEmptyState.css */
+.mm-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--spacing-xl) var(--spacing-lg);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+}
+
+.mm-empty-state__icon {
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-md);
+    opacity: 0.7;
+}
+
+.mm-empty-state__title {
+    font-family: var(--heading-font);
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin: 0 0 var(--spacing-xs);
+}
+
+.mm-empty-state__subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0 0 var(--spacing-md);
+    max-width: 420px;
+}
+
+.mm-empty-state__action {
+    padding: 0.6rem 1.4rem;
+    background: var(--primary);
+    color: var(--on-primary);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.mm-empty-state__action:hover {
+    background: var(--primary-light);
+}

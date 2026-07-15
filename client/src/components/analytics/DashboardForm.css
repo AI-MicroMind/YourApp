@@ -1,58 +1,12 @@
 /* DashboardForm - "New Intelligence Layer" Modal
    MicroMind V4 Executive Gold Design System */
 
-/* =============== OVERLAY =============== */
-.df-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.7);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    padding: 24px;
-}
-
-/* =============== MODAL =============== */
-.df-modal {
-    width: 100%;
-    max-width: 820px;
-    max-height: 90vh;
-    overflow-y: auto;
-    background: #1A1A1A;
-    border: 1px solid #333;
-    border-radius: 16px;
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
-}
-
-.df-modal::-webkit-scrollbar {
-    width: 6px;
-}
-
-.df-modal::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-.df-modal::-webkit-scrollbar-thumb {
-    background: #444;
-    border-radius: 3px;
-}
-
 /* =============== HEADER =============== */
-.df-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    padding: 24px 28px 0;
-}
-
 .df-badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    color: #E0AA3E;
+    color: var(--primary);
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
@@ -60,43 +14,14 @@
     margin-bottom: 6px;
 }
 
-.df-title {
-    color: #F2F3EC;
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin: 0;
-    line-height: 1.3;
-}
-
-.df-close-btn {
-    background: none;
-    border: 1px solid #444;
-    border-radius: 50%;
-    width: 36px;
-    height: 36px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #888;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    flex-shrink: 0;
-}
-
-.df-close-btn:hover {
-    color: #F2F3EC;
-    border-color: #666;
-    background: rgba(255, 255, 255, 0.05);
-}
-
 /* =============== ERROR =============== */
 .df-error {
     margin: 16px 28px 0;
     padding: 12px 16px;
-    background: rgba(239, 68, 68, 0.1);
-    border: 1px solid rgba(239, 68, 68, 0.3);
+    background: rgba(var(--danger-rgb), 0.1);
+    border: 1px solid rgba(var(--danger-rgb), 0.3);
     border-radius: 8px;
-    color: #EF4444;
+    color: var(--danger-color);
     font-size: 0.85rem;
 }
 
@@ -130,17 +55,17 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: #E0AA3E;
+    color: var(--primary);
     margin-bottom: 8px;
 }
 
 .df-input {
     width: 100%;
     padding: 12px 14px;
-    background: #262626;
-    border: 1px solid #333;
+    background: var(--bg-hover);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    color: #F2F3EC;
+    color: var(--text-main);
     font-size: 0.875rem;
     font-family: inherit;
     outline: none;
@@ -149,21 +74,21 @@
 }
 
 .df-input:focus {
-    border-color: #E0AA3E;
-    box-shadow: 0 0 0 3px rgba(224, 170, 62, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
 }
 
 .df-input::placeholder {
-    color: #555;
+    color: var(--text-muted);
 }
 
 .df-textarea {
     width: 100%;
     padding: 12px 14px;
-    background: #262626;
-    border: 1px solid #333;
+    background: var(--bg-hover);
+    border: 1px solid var(--border);
     border-radius: 6px;
-    color: #F2F3EC;
+    color: var(--text-main);
     font-size: 0.875rem;
     font-family: inherit;
     outline: none;
@@ -174,12 +99,12 @@
 }
 
 .df-textarea:focus {
-    border-color: #E0AA3E;
-    box-shadow: 0 0 0 3px rgba(224, 170, 62, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.1);
 }
 
 .df-textarea::placeholder {
-    color: #555;
+    color: var(--text-muted);
 }
 
 /* =============== COVER IMAGE UPLOAD =============== */
@@ -194,12 +119,12 @@
     justify-content: center;
     gap: 8px;
     padding: 40px 20px;
-    background: #1E1E1E;
-    border: 2px dashed #444;
+    background: var(--bg-surface);
+    border: 2px dashed var(--border);
     border-radius: 10px;
     cursor: pointer;
     transition: all 0.2s ease;
-    color: #777;
+    color: var(--text-muted);
     text-align: center;
     min-height: 180px;
     box-sizing: border-box;
@@ -207,13 +132,13 @@
 
 .df-upload-zone:hover,
 .df-upload-zone.drag-over {
-    border-color: #E0AA3E;
-    background: rgba(224, 170, 62, 0.03);
-    color: #E0AA3E;
+    border-color: var(--primary);
+    background: rgba(var(--primary-rgb), 0.03);
+    color: var(--primary);
 }
 
 .df-upload-link {
-    color: #E0AA3E;
+    color: var(--primary);
     font-weight: 600;
 }
 
@@ -221,7 +146,7 @@
     font-size: 11px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: #555;
+    color: var(--text-muted);
     margin-top: 4px;
 }
 
@@ -233,7 +158,7 @@
     position: relative;
     border-radius: 10px;
     overflow: hidden;
-    border: 2px dashed #444;
+    border: 2px dashed var(--border);
     min-height: 180px;
 }
 
@@ -264,7 +189,7 @@
 }
 
 .df-remove-photo:hover {
-    background: #EF4444;
+    background: var(--danger-color);
     transform: scale(1.1);
 }
 
@@ -279,28 +204,28 @@
     gap: 10px;
     cursor: pointer;
     font-size: 0.875rem;
-    color: #888;
+    color: var(--text-muted);
     transition: color 0.2s ease;
 }
 
 .df-checkbox-label:hover {
-    color: #F2F3EC;
+    color: var(--text-main);
 }
 
 .df-checkbox {
     width: 18px;
     height: 18px;
-    border: 2px solid #444;
+    border: 2px solid var(--border);
     border-radius: 4px;
     cursor: pointer;
-    accent-color: #E0AA3E;
+    accent-color: var(--primary);
     flex-shrink: 0;
 }
 
 /* =============== AI CONFIGURATION SECTION =============== */
 .df-ai-section {
-    background: #1E1E1E;
-    border: 1px solid rgba(224, 170, 62, 0.2);
+    background: var(--bg-surface);
+    border: 1px solid rgba(var(--primary-rgb), 0.2);
     border-radius: 12px;
     padding: 20px 24px 10px;
     margin-bottom: 24px;
@@ -310,7 +235,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #E0AA3E;
+    color: var(--primary);
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
@@ -338,13 +263,13 @@
     gap: 12px;
     justify-content: center;
     padding-top: 20px;
-    border-top: 1px solid #333;
+    border-top: 1px solid var(--border);
 }
 
 .df-cancel-btn {
     padding: 12px 28px;
     background: transparent;
-    color: #777;
+    color: var(--text-muted);
     border: none;
     font-weight: 600;
     font-size: 0.8rem;
@@ -355,7 +280,7 @@
 }
 
 .df-cancel-btn:hover {
-    color: #F2F3EC;
+    color: var(--text-main);
 }
 
 .df-submit-btn {
@@ -363,8 +288,8 @@
     align-items: center;
     gap: 10px;
     padding: 14px 36px;
-    background: linear-gradient(135deg, #E0AA3E 0%, #F5C451 100%);
-    color: #000;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: var(--on-primary);
     border: none;
     border-radius: 8px;
     font-weight: 700;
@@ -373,13 +298,13 @@
     letter-spacing: 0.1em;
     cursor: pointer;
     transition: all 0.2s ease;
-    box-shadow: 0 2px 8px rgba(224, 170, 62, 0.3);
+    box-shadow: 0 2px 8px rgba(var(--primary-rgb), 0.3);
 }
 
 .df-submit-btn:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(224, 170, 62, 0.4);
-    background: linear-gradient(135deg, #F5C451 0%, #FFD700 100%);
+    box-shadow: 0 4px 16px rgba(var(--primary-rgb), 0.4);
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-bright) 100%);
 }
 
 .df-submit-btn:disabled,
@@ -390,10 +315,6 @@
 }
 
 /* =============== RTL SUPPORT =============== */
-[dir="rtl"] .df-header {
-    flex-direction: row-reverse;
-}
-
 [dir="rtl"] .df-badge {
     flex-direction: row-reverse;
 }

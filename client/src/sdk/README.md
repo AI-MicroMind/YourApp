@@ -31,17 +31,31 @@ export default defineConfig({
 });
 ```
 
-3. Import theme CSS in your main entry point:
+3. Import theme CSS in your main entry point — **before** any global stylesheet:
 
 ```javascript
-import './sdk/styles/theme.css';
+import './sdk/styles/theme.css'; // Theme tokens (single source) — MUST precede index.css
+import './index.css';
 ```
 
 ---
 
 ## 🎨 Theme Customization
 
-The SDK uses CSS variables for theming. All variables are defined in `sdk/styles/theme.css`.
+The SDK uses CSS variables for theming. All variables are defined in `sdk/styles/theme.css` — **the single source of theme tokens** (all 7 built-in palettes included). Do not define CSS variables anywhere else (`npm run verify` fails otherwise). Notable tokens beyond colors: `--radius-sm/md/lg`, `--z-dropdown/modal/toast`, `--overlay`, `--shadow-drawer`, `--font-mono`, semantic `-rgb` triplets (`--danger-rgb`, etc.) for `rgba()` tints, and `--accent-emerald`/`--accent-rose`.
+
+### Two Attributes: Mode × Palette
+
+The SDK stays **attribute-driven and framework-passive** — components only consume CSS variables. Two independent attributes on `<html>` select the active token set:
+
+```html
+<html data-theme="dark" data-palette="gold">
+```
+
+- `data-theme` — mode: `dark` (default) | `light`
+- `data-palette` — brand family: `gold` (default) | `sapphire` | `graphite` | `teal` | `coral` | `violet` | `mint`
+
+In this app, don't set the attributes by hand — use the app-level `useTheme()` hook from `client/src/contexts/ThemeContext.jsx` (`{ mode, palette, setMode, setPalette, toggleMode }`); it owns both attributes and localStorage persistence.
 
 ### Dark Mode (Default)
 
@@ -53,13 +67,9 @@ The SDK uses CSS variables for theming. All variables are defined in `sdk/styles
 }
 ```
 
-### Light Mode
+### Palettes
 
-Toggle theme by setting `data-theme="light"` on the `<html>` element:
-
-```javascript
-document.documentElement.setAttribute('data-theme', 'light');
-```
+Every palette defines a **16-token contract** per mode — `--bg-page --bg-surface --bg-card --bg-input --bg-hover --bg-sidebar --primary --primary-light --primary-bright --primary-disabled --on-primary --primary-rgb --text-main --text-muted --border --accent-color` — as `[data-theme="dark|light"][data-palette="<id>"]` blocks placed below the base (gold) blocks. `npm run verify` enforces the contract (every registered palette defines all 16 tokens in both modes, and vice versa).
 
 ### Custom Overrides
 
@@ -75,6 +85,8 @@ Override any variable in your own CSS:
 
 ## 📚 Components Reference
 
+> **Translation-agnostic:** SDK components never hardcode user-visible strings — every label, placeholder, and message is a prop. Pages pass `t()` values.
+
 ### Core Components
 
 #### MMCard
@@ -85,7 +97,7 @@ Standard container component with glassmorphism and gold accents.
 
 - `children` - Card content
 - `title` - Optional header title
-- `subtitle` - Optional header subtitle
+- `action` - Optional action element in the header (e.g. an Edit button)
 - `variant` - `'default'` | `'glass'` | `'solid'`
 - `className` - Additional CSS classes
 
@@ -212,12 +224,15 @@ Custom dropdown component (replaces browser default).
 - `value` - Current selected value
 - `onChange` - Change handler (receives value)
 - `options` - Array of `{ value, label }`
-- `placeholder` - Default text
+- `placeholder` - Default text (pass a `t()` value)
+- `icon` - Optional leading icon **component** (e.g. a lucide-react icon) — new in 1.2.0
+- `style` - Inline style for the container (width overrides etc.) — new in 1.2.0
 
 **Example:**
 
 ```jsx
 import { MMSelect } from '@sdk';
+import { Filter } from 'lucide-react';
 
 const options = [
   { value: 'all', label: 'All Items' },
@@ -228,6 +243,8 @@ const options = [
   value={filter} 
   onChange={setFilter}
   options={options}
+  icon={Filter}
+  style={{ minWidth: 200 }}
 />
 ```
 
@@ -251,6 +268,104 @@ import { MMFilterBar, MMSearch, MMSelect } from '@sdk';
   <MMSearch value={search} onChange={setSearch} />
   <MMSelect value={filter} onChange={setFilter} options={options} />
 </MMFilterBar>
+```
+
+---
+
+#### MMInput, MMTextarea, MMCheckbox, MMSwitch
+
+Executive Gold form inputs.
+
+**Shared props:** `value`/`checked`, `onChange`, `label`, `disabled`. `MMInput`/`MMTextarea` also take `placeholder`, `error`, `required` (+ `type` and `icon` on `MMInput`, `rows` on `MMTextarea`).
+
+```jsx
+import { MMInput, MMSwitch } from '@sdk';
+import { Mail } from 'lucide-react';
+
+<MMInput label="Email" type="email" icon={Mail} value={email} onChange={(e) => setEmail(e.target.value)} />
+<MMSwitch label="Enable notifications" checked={on} onChange={setOn} />
+```
+
+---
+
+#### MMPagination
+
+Pagination controls with optional items-per-page selector.
+
+**Props:** `currentPage` (1-indexed), `totalPages`, `onPageChange`, `itemsPerPage`, `totalItems`, `showItemsPerPage`, `onItemsPerPageChange`, `itemsPerPageOptions` (default `[10, 20, 50, 100]`).
+
+---
+
+#### MMDrawer
+
+Slide-out panel for detail views and edit forms (RTL-aware).
+
+```jsx
+import { MMDrawer } from '@sdk';
+
+<MMDrawer isOpen={open} onClose={() => setOpen(false)} title="Details">
+  {/* content */}
+</MMDrawer>
+```
+
+---
+
+### Feedback & Overlays (new in 1.2.0)
+
+#### MMSpinner
+
+Loading indicator.
+
+**Props:** `size` (`'sm'` | `'md'` | `'lg'`), `label` (optional text under the spinner — pass a `t()` value), `fullPage` (center within the full viewport for route/page loads).
+
+```jsx
+import { MMSpinner } from '@sdk';
+
+<MMSpinner fullPage label="Loading…" />
+```
+
+---
+
+#### MMModal
+
+Overlay dialog. Presentational only — open/close state lives in the caller. Escape and backdrop click close it.
+
+**Props:** `isOpen`, `onClose`, `title`, `children` (body), `footer` (action-buttons slot), `size` (`'sm'` | `'md'` | `'lg'`), `closeOnBackdrop` (default `true`).
+
+```jsx
+import { MMModal, MMButton } from '@sdk';
+
+<MMModal
+  isOpen={open}
+  onClose={() => setOpen(false)}
+  title="Confirm delete"
+  footer={<MMButton variant="danger" onClick={confirm}>Delete</MMButton>}
+>
+  <p>This cannot be undone.</p>
+</MMModal>
+```
+
+---
+
+#### MMToast & MMToastStack
+
+Notifications. `MMToast` is a single presentational toast; `MMToastStack` is the fixed-position container. Toast state (list, timeouts) lives in the app layer — the template ships `client/src/contexts/ToastContext.jsx` (`useToast()` → `showToast`/`showConfirm`/`showPrompt`), which renders these internally.
+
+**Props:** `MMToast`: `type` (`'success'` | `'error'` | `'warning'` | `'info'`), `message`, `onDismiss`. `MMToastStack`: `toasts` (`[{ id, message, type }]`), `onDismiss(id)`.
+
+---
+
+#### MMEmptyState
+
+Friendly "nothing here yet" panel.
+
+**Props:** `icon` (optional icon component), `title` (required), `subtitle`, `actionLabel` (optional CTA), `onAction`.
+
+```jsx
+import { MMEmptyState } from '@sdk';
+import { FileText } from 'lucide-react';
+
+<MMEmptyState icon={FileText} title="No documents yet" actionLabel="Upload" onAction={openUploader} />
 ```
 
 ---
@@ -371,10 +486,12 @@ Some advanced modules require additional libraries:
 | **MMCalendarBoard** | `react-beautiful-dnd` |
 | **All Components** | `lucide-react` (for icons) |
 
-Install if needed:
+Install if needed (these are already in `client/package.json`; pin the React-18
+compatible lines so a fresh install doesn't pull `react-leaflet@5`, which requires
+React 19):
 
 ```bash
-npm install leaflet react-leaflet react-beautiful-dnd lucide-react
+npm install leaflet "react-leaflet@^4.2.1" react-beautiful-dnd lucide-react
 ```
 
 ---
@@ -400,13 +517,12 @@ import { Plus, Download } from 'lucide-react';
 
 <MMCard 
   title="Recent Customers" 
-  subtitle="Last 30 days"
   variant="glass"
+  action={<MMButton variant="ghost" icon={Download}>Export</MMButton>}
 >
   {/* Content */}
   <div style={{ marginTop: '1rem', display: 'flex', gap: '0.5rem' }}>
     <MMButton variant="gold" icon={Plus}>Add New</MMButton>
-    <MMButton variant="ghost" icon={Download}>Export</MMButton>
   </div>
 </MMCard>
 ```
@@ -430,13 +546,12 @@ import { MMFilterBar, MMSearch, MMSelect, MMTable } from '@sdk';
 
 ## 🚀 Roadmap
 
-Future components planned:
+Future components planned (not yet in the SDK — do **not** import these):
 
-- `MMPagination` - Table pagination controls
-- `MMInput` - Form text inputs
-- `MMModal` - Centered modal dialogs
-- `MMToast` - Notification system
 - `MMTabs` - Tabbed interfaces
+- `MMRadio` - Radio group
+- `MMTooltip` - Hover tooltips
+- `MMAlert` - Inline alert banners
 
 ---
 

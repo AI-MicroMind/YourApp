@@ -9,9 +9,14 @@
 /**
  * Validate SQL query is safe
  * @param {string} query - SQL query
+ * @param {Object} [options]
+ * @param {boolean} [options.requireTenantScope=false] - When true, a query with no
+ *   organizationId/organization_id filter is REJECTED instead of just warned about.
+ *   Use for any query built from untrusted input (e.g. AI-generated dashboard SQL).
  * @returns {Object} { valid, error, warnings }
  */
-function validateSQLQuery(query) {
+function validateSQLQuery(query, options = {}) {
+    const { requireTenantScope = false } = options;
     const errors = [];
     const warnings = [];
 
@@ -38,9 +43,13 @@ function validateSQLQuery(query) {
         }
     });
 
-    // Warn if no tenant scoping
-    if (!query.toLowerCase().includes('organizationid')) {
-        warnings.push('Query may not be tenant-scoped (missing organizationId filter)');
+    // Tenant scoping: match organizationId or organization_id in any casing/quoting.
+    if (!/organization_?id/i.test(query)) {
+        if (requireTenantScope) {
+            errors.push('Query must be tenant-scoped (missing organizationId filter)');
+        } else {
+            warnings.push('Query may not be tenant-scoped (missing organizationId filter)');
+        }
     }
 
     return {

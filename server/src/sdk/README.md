@@ -756,6 +756,28 @@ NODE_ENV=development
 
 ---
 
+## Optional services & their packages
+
+SDK services are **lazy-loaded** — a service module is only `require()`d the first time
+you access it (e.g. `sdk.services.pdf`). This keeps boot fast and lets you skip heavy
+dependencies you don't use. `fileService`, `sqlService`, and `auditService` work with the
+base install. The following services need an **extra package**, installed only if you use
+that service:
+
+| Service | Package | Install | Notes |
+|---------|---------|---------|-------|
+| `services.pdf` | `puppeteer` | `npm i puppeteer` | ~150 MB Chromium download; HTML→PDF |
+| `services.ai` (OpenAI) | `openai` | `npm i openai` | OpenAI **v4** SDK; set `OPENAI_API_KEY` |
+| `services.cache` (Redis) | `ioredis` | `npm i ioredis` | Falls back to in-memory cache if absent |
+| `services.email` (SendGrid) | `@sendgrid/mail` | `npm i @sendgrid/mail` | Only when `EMAIL_PROVIDER=sendgrid` |
+
+If you call one of these without its package installed, it throws a clear
+"install &lt;pkg&gt;" error **at call time** — it never crashes server boot. The light deps
+these services otherwise use (`axios`, `nodemailer`, `exceljs`, `xlsx`) are declared in
+`package.json` and installed by default.
+
+---
+
 ## Support
 
 For issues, feature requests, or questions, please refer to:
@@ -766,4 +788,4 @@ For issues, feature requests, or questions, please refer to:
 
 ---
 
-**Built with ❤️ for the MicroMind SAAS Template**
+**Built with ❤️ for YourApp by MicroMind**

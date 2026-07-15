@@ -10,12 +10,7 @@
         "reportsExplorer": "Explorateur de rapports",
         "settings": "Paramètres",
         "documentation": "Documentation",
-        "campus": "Campus",
-        "teamSync": "TeamSync",
-        "projects": "Projets",
-        "tasks": "Tâches",
-        "team": "Équipe",
-        "customers": "Clients"
+        "campus": "Campus"
     },
     "copilots": {
         "title": "Co-Pilotes",
@@ -48,131 +43,6 @@
             "newProject": "Nouveau projet",
             "viewTasks": "Voir les tâches",
             "askCopilot": "Demander au Co-Pilote"
-        }
-    },
-    "projects": {
-        "title": "Projets",
-        "subtitle": "Gérez les projets de votre équipe et suivez la progression",
-        "create": "Nouveau projet",
-        "searchPlaceholder": "Rechercher des projets...",
-        "allStatuses": "Tous les statuts",
-        "noProjects": "Aucun projet pour l'instant. Créez votre premier projet.",
-        "confirmArchive": "Êtes-vous sûr de vouloir archiver ce projet ?",
-        "archive": "Archiver",
-        "progress": "Progression",
-        "kanban": "Tableau",
-        "list": "Liste",
-        "notFound": "Projet introuvable",
-        "status": {
-            "active": "Actif",
-            "onHold": "En pause",
-            "completed": "Terminé",
-            "archived": "Archivé"
-        },
-        "form": {
-            "name": "Nom du projet",
-            "namePlaceholder": "ex. Refonte du site web",
-            "description": "Description",
-            "descriptionPlaceholder": "Brève description du projet...",
-            "color": "Couleur"
-        }
-    },
-    "tasks": {
-        "title": "Tâches",
-        "subtitle": "{{count}} tâches au total",
-        "create": "Nouvelle tâche",
-        "searchPlaceholder": "Rechercher des tâches...",
-        "myTasks": "Mes tâches",
-        "allTasks": "Toutes les tâches",
-        "allStatuses": "Tous les statuts",
-        "allPriorities": "Toutes les priorités",
-        "allTypes": "Tous les types",
-        "noTasks": "Aucune tâche trouvée",
-        "noDescription": "Aucune description fournie",
-        "confirmDelete": "Êtes-vous sûr de vouloir supprimer cette tâche ?",
-        "delete": "Supprimer la tâche",
-        "fields": {
-            "title": "Titre",
-            "description": "Description",
-            "status": "Statut",
-            "priority": "Priorité",
-            "type": "Type",
-            "assignee": "Responsable",
-            "dueDate": "Date d'échéance",
-            "project": "Projet",
-            "column": "Colonne du tableau"
-        },
-        "form": {
-            "titlePlaceholder": "Que faut-il faire ?",
-            "unassigned": "Non assigné"
-        },
-        "priority": {
-            "critical": "Critique",
-            "high": "Haute",
-            "medium": "Moyenne",
-            "low": "Basse"
-        },
-        "type": {
-            "internal": "Interne",
-            "customer": "Client"
-        },
-        "drawer": {
-            "details": "Détails",
-            "comments": "Commentaires",
-            "activity": "Activité",
-            "properties": "Propriétés",
-            "subtasks": "Sous-tâches",
-            "labels": "Étiquettes",
-            "addComment": "Écrire un commentaire...",
-            "noComments": "Aucun commentaire pour l'instant",
-            "noActivity": "Aucune activité enregistrée"
-        }
-    },
-    "team": {
-        "title": "Équipe",
-        "subtitle": "Gérer les équipes, les membres et la charge de travail",
-        "createTeam": "Nouvelle équipe",
-        "deleteTeam": "Supprimer l'équipe",
-        "addMember": "Ajouter un membre",
-        "selectMember": "Sélectionner un membre...",
-        "members": "Membres",
-        "noMembers": "Aucun membre pour l'instant",
-        "noTeams": "Aucune équipe créée",
-        "confirmDelete": "Êtes-vous sûr de vouloir supprimer cette équipe ?",
-        "tabs": {
-            "teams": "Équipes",
-            "workload": "Charge de travail"
-        },
-        "form": {
-            "name": "Nom de l'équipe",
-            "description": "Description",
-            "color": "Couleur"
-        },
-        "workload": {
-            "teamSize": "Taille de l'équipe",
-            "activeTasks": "Tâches actives",
-            "avgLoad": "Charge moy.",
-            "distribution": "Répartition de la charge",
-            "overloaded": "Surchargé",
-            "balanced": "Équilibré",
-            "underloaded": "Sous-chargé"
-        }
-    },
-    "customers": {
-        "title": "Clients",
-        "subtitle": "{{count}} clients enregistrés",
-        "create": "Nouveau client",
-        "edit": "Modifier le client",
-        "searchPlaceholder": "Rechercher des clients...",
-        "noCustomers": "Aucun client. Ajoutez votre premier client.",
-        "confirmDeactivate": "Êtes-vous sûr de vouloir désactiver ce client ?",
-        "tasks": "tâches",
-        "form": {
-            "name": "Nom",
-            "company": "Entreprise",
-            "email": "E-mail",
-            "phone": "Téléphone",
-            "notes": "Notes"
         }
     },
     "notifications": {
@@ -218,154 +88,181 @@
             "errors": {
                 "titleRequired": "Le titre est requis",
                 "createFailed": "Échec de la création du tableau de bord"
-            }
+            },
+            "scopeLabel": "AI Agent (Scope)",
+            "scopeHelp": "The MicroMind agent that generates chart queries from your questions.",
+            "scopeDefault": "Default"
+        },
+        "chartsCount": "{{count}} charts",
+        "detail": {
+            "initializing": "Initializing dashboard…",
+            "notFound": "Dashboard not found",
+            "back": "Back to Dashboards",
+            "intelligenceLayer": "Intelligence Layer",
+            "enterprise": "Shared",
+            "commandPlaceholder": "Describe the data you need (e.g., 'Total sales by month')",
+            "execute": "Generate insight",
+            "emptyTitle": "Your insights await",
+            "emptySubtitle": "This dashboard is empty. Type a natural-language request above to generate your first chart.",
+            "newSegment": "New insight",
+            "deleteCardConfirm": "Delete this chart? This cannot be undone.",
+            "cardDeleted": "Chart deleted.",
+            "cardDeleteFailed": "Failed to delete the chart. Please try again.",
+            "renameCard": "Rename chart",
+            "cardRenamed": "Chart renamed.",
+            "cardRenameFailed": "Failed to rename the chart. Please try again.",
+            "generateFailed": "Could not generate the insight. Check your AI configuration and try again."
+        },
+        "chart": {
+            "typeTag": "{{type}} visualization",
+            "downloadImage": "Download as image",
+            "maximize": "Maximize",
+            "exportImage": "Export as image",
+            "exportCsv": "Export as CSV",
+            "copyClipboard": "Copy to clipboard",
+            "rename": "Rename chart",
+            "delete": "Delete chart",
+            "noData": "No data available",
+            "formatMismatch": "Data format mismatch"
         }
     },
     "reportsExplorer": {
-        "title": "Explorateur de rapports",
-        "subtitle": "Accédez et générez des rapports complets",
-        "selectReport": "Sélectionner un rapport",
-        "chooseReport": "-- Choisir un rapport --",
-        "parameters": "Paramètres du rapport",
-        "execute": "Exécuter le rapport",
-        "executing": "Exécution...",
-        "results": "Résultats du rapport",
-        "recordsFound": "enregistrement(s) trouvé(s)",
-        "exportCsv": "Exporter CSV",
-        "noData": "Aucune donnée disponible.",
-        "summaryView": "Vue résumée",
-        "detailedView": "Vue détaillée",
-        "recentlyGenerated": "Récemment généré",
-        "columns": {
-            "reportName": "Nom du rapport",
+        "title": "Reports Explorer",
+        "subtitle": "Browse, configure, and generate reports for your application",
+        "selectReport": "Select Report",
+        "chooseReport": "-- Choose a Report --",
+        "parameters": "Report Parameters",
+        "execute": "Execute Report",
+        "executing": "Executing...",
+        "results": "Report Results",
+        "recordsFound": "record(s) found",
+        "exportCsv": "Export CSV",
+        "noData": "No data available for the selected parameters.",
+        "noReports": "No reports configured yet. Define reports in ReportsExplorer.jsx to get started.",
+        "summaryView": "Summary View",
+        "detailedView": "Detailed View",
+        "missingFields": "Please fill in required fields",
+        "executeFailed": "Failed to execute report. Please try again.",
+        "dateLabel": "Date",
+        "recentlyGenerated": "Recently Generated",
+        "clearHistory": "Clear History",
+        "noHistory": "No reports generated yet. Select a report above and run it to get started.",
+        "download": "Download",
+        "historyColumns": {
+            "reportName": "Report Name",
             "date": "Date",
-            "generatedBy": "Généré par",
+            "rows": "Rows",
             "action": "Action"
+        },
+        "examples": {
+            "documentsByType": {
+                "name": "Documents by Type",
+                "description": "Counts your organization's documents grouped by file type. An example report — see server/src/reports/registry.js."
+            }
         }
     },
     "reportBot": {
-        "title": "Robot de rapports",
-        "subtitle": "Génération et analyse de rapports par IA"
-    },
-    "aiChat": {
-        "title": "Assistant IA",
-        "newChat": "Nouvelle conversation",
+        "title": "Report Bot",
+        "subtitle": "AI-powered reporting assistant",
         "context": {
-            "title": "Paramètres du contexte",
-            "scope": "Portée",
-            "mode": "Mode",
             "scopes": {
-                "visitAudit": "Audit des visites",
-                "collections": "Collectes",
-                "weeklyPlanning": "Planification hebdomadaire",
-                "dailyActions": "Actions quotidiennes",
-                "general": "Demande générale"
-            },
-            "modes": {
-                "conversation": "Conversation",
-                "reports": "Rapports",
-                "analysis": "Analyse"
+                "general": "General"
             }
         },
-        "welcome": {
-            "title": "Bienvenue dans l'Assistant IA",
-            "startBlank": "Démarrer une conversation vide"
-        },
-        "history": {
-            "title": "Historique des conversations",
-            "untitled": "Conversation sans titre",
-            "delete": "Supprimer",
-            "rename": "Renommer",
-            "confirmDelete": "Supprimer cette conversation ?"
-        },
-        "input": {
-            "placeholder": "Tapez votre message...",
-            "send": "Envoyer"
-        },
-        "messages": {
-            "greeting": "Je suis prêt à vous aider avec {{context}} en mode {{mode}}.",
-            "welcomeBack": "Bon retour ! Continuons avec {{context}}.",
-            "thinking": "Réflexion en cours...",
-            "error": "Une erreur s'est produite. Veuillez réessayer.",
-            "serverError": "Serveur temporairement indisponible.",
-            "networkError": "Erreur réseau. Vérifiez votre connexion.",
-            "visualization": "Voici la visualisation de vos données.",
-            "loadingImage": "Chargement de l'image...",
-            "imageError": "Échec du chargement de l'image : {{error}}"
-        },
         "prompts": {
-            "conversation": {
-                "recent": "Activité récente",
-                "team": "Vue d'ensemble de l'équipe",
-                "risk": "Évaluation des risques"
-            },
-            "reports": {
-                "visits": "Rapports de visites"
-            },
-            "analysis": {
-                "trends": "Analyse des tendances"
-            },
-            "weeklyPlanning": {
-                "aging": "Analyse de l'ancienneté",
-                "balance": "Aperçu des soldes",
-                "efficiency": "Rapport d'efficacité",
-                "gap": "Analyse des écarts",
-                "location": "Résumé par localisation"
-            },
-            "dailyActions": {
-                "progress": "Progrès quotidien",
-                "cash": "Collectes en espèces",
-                "closed": "Comptes clôturés",
-                "compliance": "Vérification de conformité",
-                "efficiency": "Métriques d'efficacité",
-                "reschedule": "Visites reprogrammées",
-                "risk": "Alertes de risque",
-                "stalled": "Actions bloquées"
+            "general": {
+                "reports": {
+                    "a": "Summarize this month's key metrics as a table",
+                    "b": "Top 10 records by value",
+                    "c": "Breakdown by category"
+                },
+                "conversation": {
+                    "a": "What are the highlights this week?",
+                    "b": "Where should I focus my attention?",
+                    "c": "Any anomalies I should know about?"
+                }
             }
         }
     },
+    "aiChat": {
+        "title": "AI Assistant",
+        "newChat": "New Chat",
+        "context": {
+            "title": "Context",
+            "scope": "Scope",
+            "mode": "Mode",
+            "modes": {
+                "conversation": "Conversation",
+                "reports": "Reports"
+            }
+        },
+        "welcome": {
+            "title": "Welcome to the AI Assistant",
+            "subtitle": "I'm ready to help with <1>{{context}}</1> in <3>{{mode}}</3> mode.\nSelect a prompt below to start immediately.",
+            "startBlank": "Start Blank Chat"
+        },
+        "history": {
+            "title": "Recent Chats",
+            "untitled": "Untitled Chat",
+            "rename": "Rename",
+            "delete": "Delete",
+            "confirmDelete": "Are you sure you want to delete this chat?"
+        },
+        "input": {
+            "placeholder": "Type your message…",
+            "send": "Send"
+        },
+        "messages": {
+            "greeting": "Hello! I'm ready to help with **{{context}}** in **{{mode}}** mode. Ask me anything!",
+            "welcomeBack": "Welcome back! I'm ready to help with **{{context}}**. Ask me anything!",
+            "thinking": "Thinking...",
+            "error": "Sorry, I encountered an error processing your request.",
+            "serverError": "Server error (500): The AI service is temporarily unavailable. Please try again shortly.",
+            "networkError": "Network error: Unable to reach the AI service. Check your connection.",
+            "emptyResponse": "The AI returned an empty result — likely no related data exists. Please rephrase and try again.",
+            "gatewayTimeout": "La passerelle a expiré — essayez une question plus précise ou réessayez."
+        },
+        "actions": {
+            "exportExcel": "Export to Excel"
+        },
+        "toggle": {
+            "collapseSidebar": "Hide sidebar for full reading width",
+            "expandSidebar": "Show sidebar"
+        }
+    },
     "documents": {
-        "title": "Bibliothèque de documents",
-        "subtitle": "Parcourir et gérer les documents et médias",
+        "title": "Documents",
+        "subtitle": "Browse and manage your files and documents",
         "filters": {
-            "collector": "Collecteur",
-            "allCollectors": "Tous les collecteurs",
-            "startDate": "Date de début",
-            "endDate": "Date de fin",
-            "mediaType": "Type de média",
-            "allTypes": "Tous les types",
-            "search": "Recherche",
-            "searchPlaceholder": "Rechercher par nom de client..."
+            "type": "Type",
+            "allTypes": "All Types",
+            "startDate": "Start Date",
+            "endDate": "End Date",
+            "search": "Search",
+            "searchPlaceholder": "Search by name..."
         },
         "stats": {
-            "found": "documents trouvés"
+            "found": "documents found"
         },
         "empty": {
-            "title": "Aucun document trouvé",
-            "subtitle": "Essayez de modifier vos filtres."
+            "title": "No Documents Found",
+            "subtitle": "Try adjusting your filters or upload a new document."
         },
-        "mediaTypes": {
-            "photo": "Photo",
-            "sitePhoto": "Photo du site",
-            "voiceNote": "Note vocale",
-            "siteEvaluation": "Évaluation du site"
-        },
-        "outcomes": {
-            "SUCCESS_PAYMENT": "Paiement reçu",
-            "PTP": "Promesse de paiement",
-            "CLIENT_UNAVAILABLE": "Client indisponible",
-            "FAILURE_NO_CONTACT": "Aucun contact",
-            "REJECTED": "Rejeté"
+        "types": {
+            "pdf": "PDF",
+            "image": "Image",
+            "spreadsheet": "Spreadsheet",
+            "document": "Document",
+            "other": "Other"
         },
         "table": {
-            "dateTime": "Date et heure",
-            "customer": "Client",
-            "collector": "Collecteur",
-            "mediaType": "Type de média",
-            "outcome": "Résultat",
-            "gpsStatus": "Statut GPS",
+            "name": "Name",
+            "type": "Type",
+            "uploadedBy": "Uploaded By",
+            "date": "Date",
+            "size": "Size",
             "actions": "Actions",
-            "download": "Télécharger"
+            "download": "Download"
         }
     },
     "campus": {
@@ -410,11 +307,12 @@
                 "bullet3": "Lancez rapidement — optimisez les opérations de votre startup",
                 "bullet4": "Pour les fondateurs techniques et non-techniques"
             }
-        }
+        },
+        "contactPlaceholder": "Ajoutez vos coordonnées dans client/src/config/branding.js."
     },
     "docs": {
         "heroTitle": "Documentation",
-        "heroSubtitle": "Tout ce dont vous avez besoin pour déployer, étendre et maîtriser le Template MicroMind Base SAAS.",
+        "heroSubtitle": "Tout ce dont vous avez besoin pour déployer, étendre et maîtriser YourApp by MicroMind.",
         "searchPlaceholder": "Rechercher dans la documentation...",
         "backToHub": "Tous les docs",
         "breadcrumbHub": "Docs",
@@ -489,6 +387,335 @@
             "salesFlyersDesc": "Concevez des flyers A4 prêts à imprimer avec le design Executive Gold."
         }
     },
+    "settings": {
+        "title": "Paramètres",
+        "subtitle": "Gérez votre compte, organisation et abonnement",
+        "tabs": {
+            "profile": "Profil",
+            "appearance": "Apparence",
+            "organization": "Organisation",
+            "team": "Équipe",
+            "subscription": "Abonnement"
+        },
+        "profile": {
+            "title": "Informations du profil",
+            "displayName": "Nom affiché",
+            "email": "E-mail",
+            "notifications": "Notifications",
+            "pushNotifications": "Notifications push",
+            "pushDescription": "Recevez des notifications sur les mises à jour importantes",
+            "security": "Sécurité",
+            "twoFactor": "Authentification à deux facteurs",
+            "twoFactorDescription": "Ajoutez une couche de sécurité supplémentaire à votre compte",
+            "changePassword": "Changer le mot de passe",
+            "saveChanges": "Enregistrer les modifications",
+            "saved": "Paramètres enregistrés avec succès !",
+            "phone": "Numéro de téléphone",
+            "picture": "Photo de profil",
+            "pictureHint": "Téléchargez une nouvelle photo de profil (max 2 Mo)",
+            "region": "Région",
+            "readOnly": "lecture seule",
+            "saveFailed": "Échec de l’enregistrement du profil",
+            "avatarTooLarge": "L’image doit faire moins de 2 Mo",
+            "avatarInvalid": "Veuillez choisir un fichier image",
+            "avatarUpdated": "Photo de profil mise à jour",
+            "avatarFailed": "Échec du téléchargement"
+        },
+        "appearance": {
+            "title": "Apparence",
+            "theme": "Thème",
+            "themeDescription": "Choisissez votre schéma de couleurs préféré",
+            "light": "Clair",
+            "dark": "Sombre",
+            "language": "Langue",
+            "themeGallery": "Thème de couleurs",
+            "themeGalleryDescription": "Choisissez la palette qui correspond à votre marque et à votre audience",
+            "categoryB2b": "Entreprise (B2B)",
+            "categoryB2c": "Grand public (B2C)",
+            "palettes": {
+                "gold": "Or Exécutif",
+                "sapphire": "Saphir Corporate",
+                "graphite": "Graphite",
+                "teal": "Sarcelle Operatives",
+                "coral": "Corail Couchant",
+                "violet": "Violet Pop",
+                "mint": "Menthe Fraîche"
+            },
+            "paletteDesc": {
+                "gold": "Conseil, finance, outils de direction",
+                "sapphire": "Entreprise, fintech, informatique",
+                "graphite": "Outils développeurs, SaaS minimaliste",
+                "teal": "Opérations, logistique, équipes terrain",
+                "coral": "Commerce, lifestyle, réseaux sociaux",
+                "violet": "Créateurs, médias, divertissement",
+                "mint": "Santé, bien-être, fitness"
+            }
+        },
+        "organization": {
+            "title": "Détails de l'organisation",
+            "name": "Nom de l'organisation",
+            "slug": "Identifiant (URL)",
+            "yourRole": "Votre rôle",
+            "members": "Membres",
+            "saveOrganization": "Enregistrer l'organisation",
+            "saving": "Enregistrement...",
+            "updated": "Organisation mise à jour !",
+            "loading": "Chargement de l'organisation..."
+        },
+        "teamTab": {
+            "inviteTitle": "Inviter un membre",
+            "emailLabel": "Adresse e-mail",
+            "emailPlaceholder": "collegue@example.com",
+            "sendInvite": "Envoyer l'invitation",
+            "sending": "Envoi...",
+            "copied": "Copié !",
+            "copy": "Copier",
+            "membersTitle": "Membres de l'équipe",
+            "noMembers": "Aucun membre trouvé",
+            "pendingTitle": "Invitations en attente",
+            "expired": "Expirée",
+            "expires": "Expire le",
+            "removeMember": "Retirer {{name}} de l'organisation ?",
+            "revokeInvite": "Révoquer l'invitation",
+            "inviteFailed": "Échec de l’invitation"
+        },
+        "subscription": {
+            "title": "Utilisation des ressources",
+            "planActive": "Actif",
+            "free": "Gratuit",
+            "custom": "Personnalisé",
+            "perMonth": "/mois",
+            "upgradeTitle": "Mettre à niveau votre plan",
+            "upgradeDescription": "Besoin de plus de ressources ? Passez à un plan supérieur pour débloquer des limites plus élevées.",
+            "upgradeButton": "Mettre à niveau",
+            "upgradeSoon": "Intégration Stripe bientôt disponible ! Contactez le support pour la mise à niveau.",
+            "loading": "Chargement des informations d'abonnement...",
+            "plan": "Forfait"
+        },
+        "roles": {
+            "owner": "Propriétaire",
+            "admin": "Administrateur",
+            "member": "Membre",
+            "viewer": "Observateur"
+        },
+        "plans": {
+            "free": "Gratuit",
+            "starter": "Débutant",
+            "pro": "Professionnel",
+            "enterprise": "Entreprise"
+        },
+        "usage": {
+            "members": "Membres de l'équipe",
+            "dashboards": "Tableaux de bord",
+            "reports": "Rapports",
+            "storage": "Stockage",
+            "chatMessages": "Messages IA"
+        },
+        "password": {
+            "current": "Mot de passe actuel",
+            "new": "Nouveau mot de passe",
+            "confirm": "Confirmer le nouveau mot de passe",
+            "min": "8 caractères minimum, avec majuscule, minuscule et un chiffre",
+            "tooShort": "Le nouveau mot de passe doit comporter au moins 8 caractères",
+            "mismatch": "Les mots de passe ne correspondent pas",
+            "changed": "Mot de passe modifié avec succès",
+            "failed": "Échec du changement de mot de passe"
+        },
+        "twoFactor": {
+            "enable": "Activer",
+            "disable": "Désactiver",
+            "enabled": "Authentification à deux facteurs activée",
+            "disabled": "Authentification à deux facteurs désactivée",
+            "activeDesc": "Activée — votre compte est protégé",
+            "setupTitle": "Configurer l’authentification à deux facteurs",
+            "scanQr": "Scannez ce QR code avec Google Authenticator, Authy ou une autre application TOTP, puis saisissez le code à 6 chiffres.",
+            "manualKey": "Clé manuelle",
+            "enterCode": "Code de vérification",
+            "verify": "Vérifier et activer",
+            "startFailed": "Échec du démarrage de la configuration 2FA",
+            "invalidCode": "Code invalide",
+            "disableTitle": "Désactiver l’authentification à deux facteurs",
+            "disableHint": "Saisissez votre mot de passe pour confirmer.",
+            "disableFailed": "Échec de la désactivation 2FA"
+        },
+        "userManagement": {
+            "title": "Membres de l’équipe",
+            "addUser": "Ajouter un utilisateur",
+            "searchPlaceholder": "Rechercher par nom ou e-mail...",
+            "allRoles": "Tous les rôles",
+            "allStatus": "Tous les statuts",
+            "active": "Actif",
+            "inactive": "Inactif",
+            "colUser": "Utilisateur",
+            "colRole": "Rôle",
+            "colRegion": "Région",
+            "colContact": "Contact",
+            "col2fa": "2FA",
+            "colStatus": "Statut",
+            "colActions": "Actions",
+            "noPhone": "Aucun téléphone",
+            "lastLogin": "Dernière connexion",
+            "toggle2fa": "Basculer 2FA",
+            "enabled": "Activé",
+            "disabled": "Désactivé",
+            "edit": "Modifier",
+            "resetPassword": "Réinitialiser le mot de passe",
+            "deactivate": "Désactiver",
+            "activate": "Activer",
+            "remove": "Supprimer",
+            "noResults": "Aucun utilisateur ne correspond à vos filtres",
+            "createTitle": "Créer un nouvel utilisateur",
+            "editTitle": "Modifier l’utilisateur",
+            "resetTitle": "Réinitialiser le mot de passe de {{name}}",
+            "createUser": "Créer l’utilisateur",
+            "initialPassword": "Mot de passe initial",
+            "passwordHint": "Laisser vide pour générer automatiquement (min 8 caractères)",
+            "requiredFields": "L’e-mail et le nom sont requis",
+            "created": "Utilisateur créé",
+            "createFailed": "Échec de la création de l’utilisateur",
+            "updated": "Utilisateur mis à jour",
+            "roleFailed": "Échec du changement de rôle",
+            "removed": "Membre supprimé",
+            "confirmActivate": "Réactiver {{name}} ?",
+            "confirmDeactivate": "Désactiver {{name}} ?",
+            "activated": "Utilisateur réactivé",
+            "deactivated": "Utilisateur désactivé",
+            "pwTooShort": "Le mot de passe doit comporter au moins 8 caractères",
+            "pwMin": "Au moins 8 caractères",
+            "pwReset": "Mot de passe réinitialisé"
+        }
+    },
+    "auth": {
+        "signup": {
+            "title": "Créez votre compte",
+            "fullName": "Nom complet",
+            "fullNamePlaceholder": "Entrez votre nom complet",
+            "email": "Adresse e-mail",
+            "emailPlaceholder": "Entrez votre e-mail",
+            "orgName": "Nom de l'organisation",
+            "orgNamePlaceholder": "Nom de votre entreprise ou équipe",
+            "password": "Mot de passe",
+            "passwordPlaceholder": "Créez un mot de passe (8+ caractères)",
+            "confirmPassword": "Confirmer le mot de passe",
+            "confirmPasswordPlaceholder": "Confirmez votre mot de passe",
+            "submit": "Créer le compte",
+            "creating": "Création du compte...",
+            "alreadyHaveAccount": "Vous avez déjà un compte ?",
+            "signIn": "Se connecter",
+            "passwordMismatch": "Les mots de passe ne correspondent pas.",
+            "passwordTooShort": "Le mot de passe doit comporter au moins 8 caractères.",
+            "failed": "L'inscription a échoué. Veuillez réessayer.",
+            "requestAccess": "Demander l'accès",
+            "submittingRequest": "Envoi de la demande...",
+            "companySize": "Taille de l'entreprise",
+            "companySizePlaceholder": "Sélectionnez la taille de l'entreprise",
+            "size1to10": "1–10 employés",
+            "size11to50": "11–50 employés",
+            "size51to200": "51–200 employés",
+            "size201to500": "201–500 employés",
+            "size500plus": "500+ employés",
+            "phone": "Numéro de téléphone",
+            "phonePlaceholder": "Votre numéro de contact",
+            "optional": "(facultatif)",
+            "planTitle": "Forfait {{name}}",
+            "trialNotice": "Votre compte sera créé avec un essai de 14 jours. Notre équipe vous contactera pour finaliser votre abonnement.",
+            "planFree": "Gratuit",
+            "planStarter": "Starter",
+            "planPro": "Professionnel",
+            "planEnterprise": "Entreprise",
+            "planPriceFree": "0 $",
+            "planPricePro": "29,99 $/mois",
+            "planPriceEnterprise": "99,99 $/mois",
+            "badgePopular": "Le plus populaire",
+            "badgeFullPower": "Pleine puissance",
+            "featMembers3": "Jusqu'à 3 membres d'équipe",
+            "featMembers5": "Jusqu'à 5 membres d'équipe",
+            "featMembers25": "Jusqu'à 25 membres d'équipe",
+            "featStorage1": "1 Go de stockage",
+            "featStorage5": "5 Go de stockage",
+            "featStorage50": "50 Go de stockage",
+            "featCopilots1": "1 Co-Pilot IA",
+            "featCopilots2": "2 Co-Pilots IA",
+            "featCopilots10": "10 Co-Pilots IA",
+            "featIntegrations": "Intégrations personnalisées",
+            "featUnlimited": "Tout en illimité",
+            "featManager": "Gestionnaire de compte dédié",
+            "featSla": "SLA et accompagnement au démarrage"
+        },
+        "invite": {
+            "validating": "Validation de l'invitation...",
+            "expired": "Invitation expirée",
+            "expiredDescription": "Ce lien d'invitation a expiré. Demandez à l'administrateur d'envoyer une nouvelle invitation.",
+            "invalid": "Invitation invalide",
+            "invalidDescription": "Ce lien d'invitation n'est pas valide. Vérifiez le lien ou contactez l'administrateur.",
+            "goToLogin": "Aller à la connexion",
+            "joinedTo": "Vous êtes invité(e) à rejoindre",
+            "role": "Rôle",
+            "completeRegistration": "Terminer l'inscription",
+            "createAccount": "Créez votre compte pour rejoindre l'équipe",
+            "joinTeam": "Rejoindre l'équipe",
+            "joining": "Rejoindre l'équipe...",
+            "failed": "Impossible d'accepter l'invitation. Veuillez réessayer."
+        },
+        "signUp": "S'inscrire",
+        "noAccount": "Vous n'avez pas de compte ?",
+        "login": {
+            "welcomeBack": "Bon retour",
+            "username": "Nom d'utilisateur",
+            "usernamePlaceholder": "Saisissez votre nom d'utilisateur",
+            "password": "Mot de passe",
+            "passwordPlaceholder": "Saisissez votre mot de passe",
+            "forgotLink": "Nom d'utilisateur ou mot de passe oublié ?",
+            "twoFactorCode": "Code à deux facteurs",
+            "twoFactorPlaceholder": "123456",
+            "twoFactorHint": "Saisissez le code à 6 chiffres de votre application d'authentification.",
+            "submit": "Se connecter",
+            "verifyCode": "Vérifier le code",
+            "loggingIn": "Connexion...",
+            "invalidCredentials": "Identifiants invalides. Veuillez réessayer.",
+            "invalid2fa": "Code à deux facteurs invalide. Veuillez réessayer.",
+            "version": "Version 1.0.0"
+        },
+        "forgot": {
+            "title": "Mot de passe oublié ?",
+            "description": "Saisissez votre e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+            "checkEmail": "Vérifiez votre e-mail",
+            "sentDescription": "Si un compte existe avec cet e-mail, nous avons envoyé un lien de réinitialisation du mot de passe.",
+            "expiryNote": "Le lien expirera dans <1>1 heure</1>. Vérifiez votre dossier spam si vous ne le voyez pas.",
+            "emailRequired": "Veuillez saisir votre adresse e-mail",
+            "emailInvalid": "Veuillez saisir une adresse e-mail valide",
+            "networkError": "Impossible de se connecter au serveur. Veuillez réessayer.",
+            "submit": "Envoyer le lien de réinitialisation",
+            "sending": "Envoi...",
+            "backToLogin": "Retour à la connexion"
+        },
+        "reset": {
+            "title": "Définir un nouveau mot de passe",
+            "description": "Saisissez votre nouveau mot de passe ci-dessous.",
+            "resettingFor": "Réinitialisation du mot de passe pour {{email}}",
+            "validating": "Validation du lien de réinitialisation...",
+            "invalidTitle": "Lien de réinitialisation invalide",
+            "invalidLink": "Lien de réinitialisation invalide",
+            "invalidOrExpired": "Lien de réinitialisation invalide ou expiré",
+            "noToken": "Aucun jeton de réinitialisation fourni",
+            "requestNew": "Demander un nouveau lien",
+            "newPassword": "Nouveau mot de passe",
+            "newPasswordPlaceholder": "Saisissez le nouveau mot de passe",
+            "confirmPlaceholder": "Confirmez le nouveau mot de passe",
+            "reqLength": "8+ caractères",
+            "reqUppercase": "Majuscule",
+            "reqLowercase": "Minuscule",
+            "reqNumber": "Chiffre",
+            "passwordMismatch": "Les mots de passe ne correspondent pas",
+            "meetRequirements": "Veuillez respecter toutes les exigences du mot de passe",
+            "submit": "Réinitialiser le mot de passe",
+            "resetting": "Réinitialisation...",
+            "successTitle": "Mot de passe réinitialisé !",
+            "successDescription": "Votre mot de passe a été mis à jour. Redirection vers la connexion...",
+            "successNote": "Vous pouvez maintenant vous connecter avec votre nouveau mot de passe.",
+            "failed": "Échec de la réinitialisation du mot de passe. Veuillez réessayer."
+        }
+    },
     "common": {
         "welcome": "Bienvenue",
         "logout": "Déconnexion",
@@ -506,6 +733,46 @@
         "edit": "Modifier",
         "search": "Rechercher",
         "filter": "Filtrer",
-        "add": "Ajouter"
+        "add": "Ajouter",
+        "saving": "Enregistrement...",
+        "failed": "Échec",
+        "confirm": "Confirmer",
+        "pleaseConfirm": "Veuillez confirmer",
+        "loadFailed": "Échec du chargement des données. Veuillez réessayer.",
+        "actionFailed": "Échec de l'action. Veuillez réessayer."
+    },
+    "copilot": {
+        "title": "My Co-Pilot",
+        "subtitle": "Ask a question, and when you're ready the Co-Pilot drafts an action — you confirm before anything is saved.",
+        "agentName": "Co-Pilot",
+        "greeting": "Hi — I'm your Co-Pilot. Ask me anything, or request an action and I'll show you a proposal before anything is saved.",
+        "inputPlaceholder": "Ask a question or request an action…",
+        "send": "Send",
+        "thinking": "Thinking…",
+        "confirming": "Submitting…",
+        "confirmAction": "Confirm",
+        "cancelAction": "Cancel",
+        "actionConfirmed": "Action completed",
+        "actionIdempotent": "Already done (within the last 10 seconds)",
+        "actionCancelled": "Cancelled",
+        "clearChat": "Clear chat",
+        "clearChatTooltip": "Clear this conversation and start a new one",
+        "suggestions": {
+            "a": "What can you help me with?",
+            "b": "Summarize my recent activity",
+            "c": "Show me an overview"
+        },
+        "actions": {
+            "generic": "Proposed action"
+        },
+        "errors": {
+            "unknownIntent": "Unknown action type ({{type}})",
+            "invalidPayload": "Invalid action details",
+            "referenceNotFound": "Referenced {{table}} not found",
+            "unknownReferenceTable": "Unknown reference type ({{table}})",
+            "upstream": "Couldn't complete the action ({{status}}): {{message}}",
+            "bridgeException": "Action failed: {{message}}",
+            "timeout": "Le Co-Pilot a expiré — essayez une question plus précise ou réessayez."
+        }
     }
 }

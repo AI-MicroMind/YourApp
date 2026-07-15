@@ -1,17 +1,30 @@
 /**
- * Email Service
- * 
+ * Email Service (generic SDK variant — NOT wired by default)
+ *
  * Handles sending transactional emails with templates.
  * Supports SendGrid, AWS SES, or SMTP.
- * 
+ *
+ * NOTE: the app's ACTIVE email transport is server/src/services/emailService.js
+ * (Resend / SMTP / console fallback, env: RESEND_API_KEY or SMTP_*). This SDK
+ * variant uses SendGrid (env: SENDGRID_API_KEY, EMAIL_PROVIDER=sendgrid) and is
+ * kept as an alternative implementation — wire it consciously if you prefer it.
+ *
  * @module sdk/services/emailService
  */
 
-// Configure your email provider (SendGrid example)
-const sgMail = process.env.EMAIL_PROVIDER === 'sendgrid' ? require('@sendgrid/mail') : null;
-
-if (sgMail && process.env.SENDGRID_API_KEY) {
-    sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+// Configure your email provider (SendGrid example). The package is optional and
+// only loaded when EMAIL_PROVIDER=sendgrid; a missing package degrades gracefully
+// instead of crashing module load.
+let sgMail = null;
+if (process.env.EMAIL_PROVIDER === 'sendgrid') {
+    try {
+        sgMail = require('@sendgrid/mail');
+        if (process.env.SENDGRID_API_KEY) {
+            sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+        }
+    } catch {
+        console.warn("[Email Service] EMAIL_PROVIDER=sendgrid but '@sendgrid/mail' is not installed. Run: npm i @sendgrid/mail");
+    }
 }
 
 /**
@@ -45,18 +58,16 @@ async function sendEmail({ to, subject, html, text, from }) {
         }
 
         // Fallback: log to console in development
-        if (process.env.NODE_ENV === '
-
-development') {
-        console.log('[Email] Would send:', { to, subject, from: fromEmail });
-        return { messageId: 'dev-' + Date.now(), success: true };
-    }
+        if (process.env.NODE_ENV === 'development') {
+            console.log('[Email] Would send:', { to, subject, from: fromEmail });
+            return { messageId: 'dev-' + Date.now(), success: true };
+        }
 
         throw new Error('Email provider not configured');
-} catch (error) {
-    console.error('[Email Service] Error:', error);
-    throw error;
-}
+    } catch (error) {
+        console.error('[Email Service] Error:', error);
+        throw error;
+    }
 }
 
 /**

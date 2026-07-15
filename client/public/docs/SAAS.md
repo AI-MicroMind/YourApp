@@ -1,6 +1,6 @@
 # 🏢 Multi-Tenant SAAS Guide
 
-Complete guide for understanding and customizing the multi-tenant SAAS features in the **MicroMind Base SAAS Template**.
+Complete guide for understanding and customizing the multi-tenant SAAS features in the **YourApp by MicroMind**.
 
 ---
 
@@ -21,7 +21,7 @@ Complete guide for understanding and customizing the multi-tenant SAAS features 
 
 ## Overview
 
-The MicroMind Base Template is built as a **true multi-tenant SAAS application**, where:
+The YourApp by MicroMind is built as a **true multi-tenant SAAS application**, where:
 
 - Multiple **organizations** (tenants) share one application instance
 - Each organization has **complete data isolation**
@@ -214,30 +214,38 @@ await prisma.dashboard.delete({
 
 ### Plan Tiers
 
-**File:** `server/src/utils/subscriptionPlans.js`
+**Single source of truth:** `server/src/config/planConfig.js` — the usage/quota engine (`server/src/utils/subscriptionPlans.js`) **derives** its table from it. Edit plans in `planConfig.js` only.
 
-| Plan | Price | Members | Dashboards | Reports/Mo | Storage |
-|------|-------|---------|------------|------------|---------|
-| FREE | $0 | 3 | 5 | 10 | 100MB |
-| STARTER | $29 | 10 | 25 | 100 | 10GB |
-| PRO | $99 | 50 | Unlimited | Unlimited | 100GB |
-| ENTERPRISE | Custom | Unlimited | Unlimited | Unlimited | Unlimited |
+| Plan | Price | Members | Storage | Co-Pilots | Documents | Dashboards | Reports/Mo | Chat/Mo |
+|------|-------|---------|---------|-----------|-----------|------------|------------|---------|
+| FREE | $0 | 3 | 1 GB | 1 | 50 | 2 | 10 | 50 |
+| STARTER | $0 (self-service) | 5 | 5 GB | 2 | 200 | 5 | 100 | 500 |
+| PRO | $29.99/mo | 25 | 50 GB | 10 | Unlimited | Unlimited | Unlimited | Unlimited |
+| ENTERPRISE | $99.99/mo | Unlimited | Unlimited | Unlimited | Unlimited | Unlimited | Unlimited | Unlimited |
+
+FREE and STARTER are `selfService: true` (instant activation at signup); PRO and ENTERPRISE use the request-access flow (14-day trial + owner notification). **Adjust limits and pricing in `planConfig.js` before launch** — a value of `-1` means unlimited.
 
 ### Customizing Plans
 
 ```javascript
-// server/src/utils/subscriptionPlans.js
-const SUBSCRIPTION_PLANS = {
+// server/src/config/planConfig.js — edit plans HERE only
+const PLANS = {
   CUSTOM_PLAN: {
     name: 'Custom Plan',
+    description: 'For our special customers',
     price: 49,
+    billingPeriod: 'month',
     limits: {
       members: 20,
+      storageGB: 50,
+      copilots: 5,
+      documents: 500,
       dashboards: 50,
-      reports: 200,
-      storage: 50 * 1024 * 1024 * 1024  // 50GB
+      reports: 200,       // per month
+      chatMessages: 2000  // per month
     },
-    features: ['Feature 1', 'Feature 2']
+    features: ['Feature 1', 'Feature 2'],
+    selfService: false
   }
 };
 ```
@@ -273,10 +281,11 @@ router.post('/dashboards',
 ### Resources with Quotas
 
 - `members` - Team member count
+- `storageGB` - Total file storage
+- `copilots` - AI Co-Pilots
+- `documents` - Total documents
 - `dashboards` - Total dashboards
 - `reports` - Reports created this month
-- `documents` - Total documents
-- `storage` - Total file storage (bytes)
 - `chatMessages` - Chat messages this month
 
 ### Usage Stats API
@@ -418,16 +427,16 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 ### Demo Organizations
 
-After `npm run prisma:seed`:
+After seeding (`npm run db:setup`, or `npm run prisma:seed` from `server/` — re-run-safe):
 
 **Organization 1: Acme Corporation (PRO)**
 
 - Owner: <admin@acme.com> / admin123
 - Member: <user@acme.com> / user123
 
-**Organization 2: MicroMind Labs (FREE)**
+**Organization 2: Demo Labs (FREE)** — slug `demo-labs`
 
-- Owner: <jane@micromind.com> / user123
+- Owner: <jane@example.com> / user123
 
 ### Manual Testing
 
@@ -437,7 +446,7 @@ After `npm run prisma:seed`:
 1. Login as admin@acme.com
 2. Create dashboard "Acme Dashboard"
 3. Logout
-4. Login as jane@micromind.com
+4. Login as jane@example.com
 5. Verify "Acme Dashboard" does NOT appear
 6. Create dashboard "Labs Dashboard"
 7. Logout
@@ -445,12 +454,12 @@ After `npm run prisma:seed`:
 9. Verify only "Acme Dashboard" appears
 ```
 
-#### 2. Test Quote Enforcement
+#### 2. Test Quota Enforcement
 
 ```
-1. Login as jane@micromind.com (FREE plan - 5 dashboard limit)
-2. Create 5 dashboards → should succeed
-3. Try to create 6th dashboard → should fail with quota error
+1. Login as jane@example.com (FREE plan - 2 dashboard limit)
+2. Create 2 dashboards → should succeed
+3. Try to create a 3rd dashboard → should fail with quota error
 ```
 
 #### 3. Test Role Permissions
@@ -501,7 +510,7 @@ describe('Multi-Tenant Isolation', () => {
 ### Add New Quota Type
 
 ```javascript
-// 1. Add to subscription plans
+// 1. Add to every plan's limits in server/src/config/planConfig.js
 limits: {
   customResource: 100
 }

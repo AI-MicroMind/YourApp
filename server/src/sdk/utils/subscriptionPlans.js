@@ -1,4 +1,7 @@
-// Subscription plan definitions with usage limits
+// Subscription plan definitions with usage limits — GENERIC SDK DEFAULTS.
+// The app's source of truth is server/src/config/planConfig.js (the usage
+// engine in server/src/utils/subscriptionPlans.js derives from it). Only the
+// unused SDK quota middleware reads this copy; keep app plan edits in planConfig.
 
 const SUBSCRIPTION_PLANS = {
     FREE: {

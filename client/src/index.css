@@ -2,105 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-/* MicroMind V4 Executive Gold Skin - Dark Mode (Default) */
-:root,
-[data-theme="dark"] {
-  /* Core Colors - Dark Mode */
-  --bg-page: #0F0F0F;
-  /* Deep Night */
-  --bg-surface: #1C1C1C;
-  /* Carbon */
-  --bg-card: #1C1C1C;
-  /* Card background */
-  --bg-input: #0F0F0F;
-  /* Input backgrounds */
-  --bg-hover: #262626;
-  /* Hover state */
-
-  --primary: #E0AA3E;
-  /* Executive Gold */
-  --text-main: #F2F3EC;
-  /* Bone White */
-  --text-muted: #888888;
-  /* Tech Grey */
-  --border: #333333;
-  /* Subtle Grey */
-
-  /* Legacy Map (Mappings to keep existing code working while we refactor) */
-  --primary-color: var(--primary);
-  --secondary-color: var(--bg-surface);
-  --bg-color: var(--bg-page);
-  --card-bg: var(--bg-surface);
-  --text-primary: var(--text-main);
-  --text-secondary: var(--text-muted);
-  --border-color: var(--border);
-
-  --accent-color: #2CA58D;
-  --danger-color: #EF4444;
-  --warning-color: #F59E0B;
-  --success-color: #10B981;
-
-  /* Typography */
-  --font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
-  --heading-font: 'Outfit', sans-serif;
-
-  /* Spacing */
-  --spacing-xs: 0.25rem;
-  --spacing-sm: 0.5rem;
-  --spacing-md: 1rem;
-  --spacing-lg: 1.5rem;
-  --spacing-xl: 2rem;
-
-  --shadow-sm: none;
-  --shadow-md: none;
-  --shadow-lg: none;
-}
-
-/* Light Mode Theme */
-[data-theme="light"] {
-  /* Core Colors - Light Mode */
-  --bg-page: #FFFFFF;
-  /* Pure White */
-  --bg-surface: #FFFFFF;
-  /* White */
-  --bg-card: #FFFFFF;
-  /* Card background */
-  --bg-input: #F9FAFB;
-  /* Light Grey Input */
-  --bg-hover: #F3F4F6;
-  /* Light Hover */
-
-  --primary: #E0AA3E;
-  /* Darker Gold for better contrast */
-  --text-main: #000000;
-  /* Pure Black */
-  --text-muted: #6B7280;
-  /* Grey 500 */
-  --border: #E5E5E5;
-  /* Light Grey Border */
-
-  /* Legacy Map - Light Mode */
-  --primary-color: var(--primary);
-  --secondary-color: var(--bg-surface);
-  --bg-color: var(--bg-page);
-  --card-bg: var(--bg-surface);
-  --text-primary: var(--text-main);
-  --text-secondary: var(--text-muted);
-  --border-color: var(--border);
-
-  --accent-color: #0D9488;
-  /* Teal 600 */
-  --danger-color: #DC2626;
-  /* Red 600 */
-  --warning-color: #D97706;
-  /* Amber 600 */
-  --success-color: #16A34A;
-  /* Green 600 */
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-}
+/*
+ * Theme tokens (CSS variables) live in client/src/sdk/styles/theme.css — the
+ * single source, imported by main.jsx BEFORE this file. This file holds only
+ * global element styles and utility classes that CONSUME those tokens.
+ */
 
 body {
   margin: 0;
@@ -167,14 +73,14 @@ h6,
 .btn-primary,
 .btn-primary-blue {
   background-color: var(--primary);
-  color: #000000;
+  color: var(--on-primary);
   font-weight: bold;
   border-radius: 4px;
 }
 
 .btn-primary:hover,
 .btn-primary-blue:hover {
-  background-color: #e0a800;
+  background-color: var(--primary-light);
   transform: translateY(-1px);
 }
 
@@ -200,24 +106,24 @@ h6,
 }
 
 .btn-danger-outline:hover {
-  background-color: rgba(217, 83, 79, 0.1);
+  background-color: rgba(var(--danger-rgb), 0.1);
 }
 
 /* Tables */
 .table-header {
   background-color: var(--bg-hover) !important;
-  color: #FFC107 !important;
-  border-bottom: 1px solid #FFC107 !important;
+  color: var(--primary) !important;
+  border-bottom: 1px solid var(--primary) !important;
 }
 
 .table-header th,
 .table-header-cell {
-  color: #FFC107 !important;
+  color: var(--primary) !important;
   font-weight: 700 !important;
   text-transform: uppercase !important;
   font-size: 0.75rem !important;
   letter-spacing: 1px !important;
-  border-bottom: 1px solid #FFC107 !important;
+  border-bottom: 1px solid var(--primary) !important;
 }
 
 .table-row {
@@ -253,14 +159,7 @@ h6,
   }
 }
 
-/* EXECUTION GOLD SKINS EXTENSION */
-
-/* Gold Leaflet Marker - V4 Polished */
-.gold-marker-icon {
-  filter: sepia(100%) saturate(2000%) brightness(1) hue-rotate(5deg);
-}
-
-/* Leaflet Attribution - V4 Executive Gold Theme */
+/* Leaflet Attribution - themed via tokens */
 .leaflet-control-attribution {
   background-color: var(--bg-surface) !important;
   color: var(--text-muted) !important;
@@ -277,8 +176,8 @@ h6,
 }
 
 .leaflet-control-attribution a:hover {
-  color: #E0AA3E !important;
-  /* Darker gold on hover */
+  color: var(--primary-light) !important;
+  /* Darker brand shade on hover */
   text-decoration: underline !important;
 }
 
@@ -292,39 +191,39 @@ h6,
 }
 
 .pill-ghost-success {
-  border-color: #10B981 !important;
-  color: #10B981 !important;
+  border-color: var(--success-color) !important;
+  color: var(--success-color) !important;
 }
 
 .pill-ghost-warning {
-  border-color: #64748B !important;
-  color: #64748B !important;
+  border-color: var(--text-muted) !important;
+  color: var(--text-muted) !important;
 }
 
 .pill-ghost-danger {
-  border-color: #EF4444 !important;
-  color: #EF4444 !important;
+  border-color: var(--danger-color) !important;
+  color: var(--danger-color) !important;
 }
 
 /* AI Chat User Bubble */
 .ai-user-bubble-gold {
   background-color: transparent !important;
-  border: 1px solid #FFC107 !important;
+  border: 1px solid var(--primary) !important;
   color: var(--text-primary) !important;
 }
 
 /* Dropdown Selection Fix (Polish Step 309) */
 option:checked {
-  background-color: #FFC107 !important;
-  color: #000000 !important;
+  background-color: var(--primary) !important;
+  color: var(--on-primary) !important;
 }
 
 /* React-Select / Generic Dropdown Active States */
 .dropdown-item.active,
 .dropdown-item:hover,
 .select__option--is-selected {
-  background-color: #FFC107 !important;
-  color: #000000 !important;
+  background-color: var(--primary) !important;
+  color: var(--on-primary) !important;
 }
 
 .select__option--is-focused {
@@ -340,8 +239,8 @@ option:checked {
   height: 100vh;
   width: 600px;
   background-color: var(--bg-surface);
-  border-left: 1px solid #FFC107;
-  box-shadow: -10px 0 25px rgba(0, 0, 0, 0.7);
+  border-left: 1px solid var(--primary);
+  box-shadow: var(--shadow-drawer);
   z-index: 50;
   transform: translateX(100%);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -355,7 +254,7 @@ option:checked {
 .drawer-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: var(--overlay);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
   /* Premium touch */

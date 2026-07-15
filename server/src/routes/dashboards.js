@@ -1,31 +1,31 @@
 /**
- * Dashboards Routes (Stub)
- * Returns empty data so the frontend renders without errors.
+ * Dashboard Routes — AI dashboard builder.
+ *
+ * CRUD + AI card generation (/:id/cards) + execution (/:id/render, read-only SQL
+ * guard) + layout. All routes are tenant-scoped and require a valid JWT.
+ * See controllers/dashboardController.js.
  */
+
 const express = require('express');
 const router = express.Router();
-const jwt = require('jsonwebtoken');
+const { authenticateJWT } = require('../sdk');
+const dashboardController = require('../controllers/dashboardController');
 
-const authCheck = (req, res, next) => {
-    try {
-        const authHeader = req.headers.authorization;
-        if (!authHeader || !authHeader.startsWith('Bearer ')) {
-            return res.status(401).json({ error: 'No token provided' });
-        }
-        req.user = jwt.verify(token = authHeader.substring(7), process.env.JWT_SECRET);
-        next();
-    } catch (error) {
-        return res.status(401).json({ error: 'Invalid token' });
-    }
-};
+router.use(authenticateJWT);
 
-router.use(authCheck);
+// Dashboard CRUD
+router.get('/my-dashboards', dashboardController.getMyDashboards);
+router.get('/built-in/:role', dashboardController.getBuiltInDashboard);
+router.post('/', dashboardController.createDashboard);
+router.get('/:id', dashboardController.getDashboard);
+router.put('/:id', dashboardController.updateDashboard);
+router.delete('/:id', dashboardController.deleteDashboard);
 
-router.get('/', (req, res) => res.json([]));
-router.get('/:id', (req, res) => res.json({ id: req.params.id, title: 'Dashboard', widgets: [] }));
-router.post('/', (req, res) => res.json({ id: 'new', ...req.body }));
-router.put('/:id', (req, res) => res.json({ id: req.params.id, ...req.body }));
-router.delete('/:id', (req, res) => res.json({ message: 'Deleted' }));
-router.post('/:id/execute', (req, res) => res.json({ data: [], columns: [] }));
+// Cards (AI generation + management) and execution
+router.post('/:id/cards', dashboardController.generateQuery);
+router.patch('/:id/cards/:cardId', dashboardController.updateCard);
+router.delete('/:id/cards/:cardId', dashboardController.deleteCard);
+router.post('/:id/render', dashboardController.renderDashboard);
+router.patch('/:id/layout', dashboardController.updateLayout);
 
 module.exports = router;

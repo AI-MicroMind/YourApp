@@ -1,8 +1,10 @@
 /**
  * Subscription Validation Utilities
- * 
+ *
  * Validation functions for subscription plans and billing.
- * 
+ * Plan keys must stay in sync with server/src/config/planConfig.js
+ * (the app's single source of truth for plan definitions).
+ *
  * @module sdk/validators/subscription
  */
 

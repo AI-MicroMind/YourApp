@@ -1,0 +1,54 @@
+/* MMSpinner.css */
+.mm-spinner {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+.mm-spinner__ring {
+    border-style: solid;
+    border-color: var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: mm-spinner-rotate 0.8s linear infinite;
+}
+
+.mm-spinner__ring--sm {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+}
+
+.mm-spinner__ring--md {
+    width: 28px;
+    height: 28px;
+    border-width: 3px;
+}
+
+.mm-spinner__ring--lg {
+    width: 44px;
+    height: 44px;
+    border-width: 3px;
+}
+
+.mm-spinner__label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-family: var(--font-family);
+}
+
+.mm-spinner-fullpage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: var(--bg-page);
+}
+
+@keyframes mm-spinner-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}

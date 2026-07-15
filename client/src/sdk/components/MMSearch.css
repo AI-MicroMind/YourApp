@@ -35,12 +35,12 @@
 
 .mm-search__input:focus {
     outline: none;
-    border-color: #FFD700;
-    box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.1);
+    border-color: var(--primary-bright);
+    box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.1);
 }
 
 .mm-search__input:focus+.mm-search__icon,
 .mm-search:focus-within .mm-search__icon {
-    color: #FFD700;
+    color: var(--primary-bright);
     /* Icon turns gold on focus */
 }

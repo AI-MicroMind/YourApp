@@ -7,7 +7,7 @@
  */
 
 const jwt = require('jsonwebtoken');
-const bcrypt = require('bcryptjs');
+const bcrypt = require('bcrypt'); // declared in package.json; same hash/compare API as bcryptjs
 const crypto = require('crypto');
 
 /**

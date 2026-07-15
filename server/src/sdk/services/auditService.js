@@ -6,9 +6,9 @@
  * @module sdk/services/auditService
  */
 
-const { PrismaClient } = require('@prisma/client');
+const { getPrisma } = require('../database/client');
 
-const prisma = new PrismaClient();
+const prisma = getPrisma();
 
 /**
  * Log user action

@@ -1,4 +1,4 @@
-# 🚀 MicroMind Base Template — Quick Start Guide
+# 🚀 YourApp by MicroMind — Quick Start Guide
 
 > **Build a full SAAS MicroApp in under 10 minutes** using AI-assisted deployment.
 >
@@ -10,7 +10,7 @@
 
 Before starting, ensure you have:
 
-- ✅ **Node.js 18+** — `node --version`
+- ✅ **Node.js 18.18+** — `node --version` (`.nvmrc` pins 20)
 - ✅ **PostgreSQL 14+** — running locally or remote (Render, Railway, Supabase)
 - ✅ **npm** — `npm --version`
 - ✅ **An IDE with AI assistant** — Google Antigravity (recommended), Cursor, or VS Code + Copilot
@@ -34,43 +34,53 @@ Report any missing prerequisites.
 ### Prompt 1 — Initialize Project
 
 ```
-Copy the MicroMind Base Template to D:\<YOUR_APP_NAME>.
-Install all dependencies for both server/ and client/.
+The YourApp by MicroMind template folder was copied to D:\<YOUR_APP_NAME> (folder copy — there is no git repository).
+From the folder root:
+1. Initialize the app: node scripts/init-app.js --name "<YOUR_APP_NAME>"
+   (renames packages/title/banner, removes template-internal files, stamps app.meta.json; idempotent, supports --dry-run)
+2. Install everything: npm run setup
+   (installs server + client dependencies and runs prisma generate)
 Report status.
 ```
 
 ### Prompt 2 — Configure Environment
 
 ```
-Create server/.env from server/.env.example with these values:
+Copy server/.env.example to server/.env and set these values:
 - DATABASE_URL="<your-postgresql-connection-string>"
+- JWT_SECRET=<generate with: node -e "console.log(require('crypto').randomBytes(48).toString('hex'))">
+  (REQUIRED — the server refuses to boot if JWT_SECRET is missing or shorter than 32 chars)
 - AI_API_URL="https://dev.aimicromind.com"
 - AI_API_KEY="<your-micromind-api-key>"
 - AI_CHATFLOW_ID="<your-ai-agent-id>"
-- AWS S3 keys (if using file uploads)
-- Generate a random JWT_SECRET (64 characters)
+- AWS S3 keys (only if using file uploads)
 ```
 
 ### Prompt 3 — Database Setup
 
 ```
-Run Prisma migrations to create all database tables:
-  cd server && npx prisma migrate deploy
-Generate the Prisma client:
-  npx prisma generate
-Seed the database with initial data (organization, admin user, system config):
-  node prisma/seed.js
+From the folder root, run:
+  npm run db:setup
+This applies the committed baseline migration (prisma migrate deploy works on a
+fresh database) and seeds demo data (2 organizations + 3 demo users).
 Verify tables were created successfully.
+
+Note: only if this database was created by a pre-1.2.0 copy of the template
+(with `prisma db push`), first run once:
+  cd server && npx prisma migrate resolve --applied 000000000000_init
 ```
 
 ### Prompt 4 — Launch & Verify
 
 ```
-Start the backend server (port 3000) and frontend dev server (port 5173).
-Test the health endpoint.
+Start both dev servers from the folder root: npm run dev
+(server on port 3000 + client on port 5173 together).
+Test the health endpoint at http://localhost:3000/api/health.
 Open browser to http://localhost:5173.
-Login with default admin credentials.
+Login with the seeded demo credentials: admin@acme.com / admin123.
 Verify: sidebar renders, pages load, authentication works.
+Run `npm run verify` to confirm all six checks pass (preflight, template
+integrity, i18n, .env.example completeness, hygiene, docs sync).
 ```
 
 ---
@@ -96,12 +106,13 @@ Here are my initial design documents: <attach or paste your docs>
 ```
 Based on the approved design, implement the application:
 1. Create Prisma models and run migrations
-2. Create backend API routes in server/src/routes/
-3. Add service methods in client/src/services/managerService.js
+2. Create backend API routes in server/src/routes/app.js (mounted at /api/app)
+3. Add service methods in client/src/services/appService.js
 4. Create page components in client/src/pages/
-5. Add sidebar navigation in client/src/components/Sidebar.jsx
+5. Add sidebar navigation in client/src/config/navigation.js (add core:false items; never remove core:true)
 6. Add translations to ALL 5 locale files (en, ar, fr, de, sw)
 7. Follow the constitution rules: CSS variables, SDK components, i18n, multi-tenancy
+8. Run `npm run verify` — it must pass (no protected SDK/page/core-nav removed, i18n complete)
 
 CRITICAL: Add translations to ALL 5 locale files for every new text string.
 ```
@@ -169,7 +180,7 @@ Create posts for LinkedIn and X (Twitter), with appropriate hashtags.
 
 | Feature | Details |
 |---------|---------|
-| **UI SDK** | 16 Executive Gold components (MMCard, MMButton, MMTable, etc.) |
+| **UI SDK** | 20 Executive Gold components (MMCard, MMButton, MMTable, MMModal, MMToast, etc.) |
 | **Authentication** | JWT-based with role management (Admin, Manager, User, Viewer) |
 | **Multi-Tenancy** | Organization-scoped data isolation |
 | **AI Co-Pilots** | MicroMind Core integration with multi-agent support |

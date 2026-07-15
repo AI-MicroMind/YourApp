@@ -43,21 +43,21 @@
 }
 
 .mm-switch-input:checked+.mm-switch-slider {
-    background: var(--primary, #E0AA3E);
-    border-color: var(--primary, #E0AA3E);
+    background: var(--primary);
+    border-color: var(--primary);
 }
 
 .mm-switch-input:checked+.mm-switch-slider::before {
     transform: translateX(20px);
-    background: #000;
+    background: var(--on-primary);
 }
 
 .mm-switch-input:focus+.mm-switch-slider {
-    box-shadow: 0 0 0 2px rgba(224, 170, 62, 0.2);
+    box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.2);
 }
 
 .mm-switch-wrapper:hover:not(.disabled) .mm-switch-slider {
-    border-color: var(--primary, #E0AA3E);
+    border-color: var(--primary);
 }
 
 .mm-switch-label {

@@ -1,5 +1,5 @@
 import React from 'react';
-import AIAgentChat from '../components/AIAgentChat';
+import CoPilotChat from './CoPilotChat';
 import { useTranslation } from 'react-i18next';
 
 const CoPilotsPage = () => {
@@ -21,9 +21,9 @@ const CoPilotsPage = () => {
                     </p>
                 </div>
 
-                {/* AI Agent Chat Component */}
+                {/* Co-Pilot Chat Component (propose → confirm → execute) */}
                 <div>
-                    <AIAgentChat />
+                    <CoPilotChat />
                 </div>
             </div>
         </div>

@@ -22,12 +22,25 @@
 }
 
 .mm-select-trigger:hover {
-    border-color: #666;
+    border-color: var(--text-muted);
 }
 
 .is-open .mm-select-trigger {
-    border-color: #FFD700;
-    box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.1);
+    border-color: var(--primary-bright);
+    box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.12);
+}
+
+/* Leading group (optional icon + value) */
+.mm-select-lead {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    overflow: hidden;
+}
+
+.mm-select-lead-icon {
+    color: var(--primary);
+    flex-shrink: 0;
 }
 
 /* Value Text */
@@ -51,7 +64,7 @@
 
 .is-open .mm-select-icon {
     transform: rotate(180deg);
-    color: #FFD700;
+    color: var(--primary-bright);
 }
 
 /* Dropdown Menu */
@@ -80,13 +93,13 @@
 }
 
 .mm-select-option:hover {
-    background: rgba(255, 215, 0, 0.1);
-    /* Gold tint on hover */
-    color: #FFD700;
+    background: rgba(var(--primary-rgb), 0.1);
+    /* Brand tint on hover */
+    color: var(--primary-bright);
 }
 
 .mm-select-option.selected {
-    background: rgba(255, 215, 0, 0.2);
-    color: #FFD700;
+    background: rgba(var(--primary-rgb), 0.2);
+    color: var(--primary-bright);
     font-weight: 600;
 }

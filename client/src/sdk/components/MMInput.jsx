@@ -48,6 +48,7 @@ const MMInput = ({
                     onChange={onChange}
                     placeholder={placeholder}
                     disabled={disabled}
+                    required={required}
                     className="mm-input"
                     {...rest}
                 />

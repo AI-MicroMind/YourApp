@@ -7,7 +7,16 @@
  * @module sdk/services/pdfService
  */
 
-const puppeteer = require('puppeteer');
+// Puppeteer is an OPTIONAL dependency (~150MB Chromium) — lazy-required so this
+// module loads without it. It only errors if PDF generation is actually invoked.
+// To enable: `npm i puppeteer`.
+function getPuppeteer() {
+    try {
+        return require('puppeteer');
+    } catch {
+        throw new Error("The 'puppeteer' package is not installed. Run: npm i puppeteer to enable PDF generation.");
+    }
+}
 
 /**
  * Generate PDF from HTML string
@@ -28,6 +37,7 @@ async function generatePDF(html, options = {}) {
     let browser;
 
     try {
+        const puppeteer = getPuppeteer();
         browser = await puppeteer.launch({
             headless: 'new',
             args: ['--no-sandbox', '--disable-setuid-sandbox']

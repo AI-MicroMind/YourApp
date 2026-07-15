@@ -1,5 +1,5 @@
 /**
- * MicroMind Base Template — i18n Completeness Checker
+ * YourApp by MicroMind — i18n Completeness Checker
  * 
  * Validates that all translation keys are present across all 5 locale files.
  * Run: node scripts/check-i18n.js

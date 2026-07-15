@@ -1,8 +1,8 @@
 # Order Cycle Application - Reference Example
 
-**AI-Powered Purchase Order Automation Built with MicroMind Base Template**
+**AI-Powered Purchase Order Automation Built with YourApp by MicroMind**
 
-This document showcases the **Order Cycle (formerly PO Converter)** micro-app as a reference example of AI-driven workflow automation, intelligent data processing, and learning-based systems built using the MicroMind Base SAAS Template.
+This document showcases the **Order Cycle (formerly PO Converter)** micro-app as a reference example of AI-driven workflow automation, intelligent data processing, and learning-based systems built using the YourApp by MicroMind.
 
 ---
 
@@ -1044,4 +1044,4 @@ The **Order Cycle** application demonstrates:
 **Application:** Order Cycle (PO Converter)  
 **Version:** 2.0  
 **Last Updated:** February 2, 2026  
-**Template:** MicroMind Base SAAS Template v1.0
+**Template:** YourApp by MicroMind v1.0

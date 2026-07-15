@@ -1,6 +1,6 @@
 # 📘 Setup Guide
 
-Detailed step-by-step instructions for setting up the **MicroMind Base SAAS Template**.
+Detailed step-by-step instructions for setting up the **YourApp by MicroMind**.
 
 ---
 
@@ -10,10 +10,9 @@ Before you begin, ensure you have:
 
 ### Required Software
 
-- **Node.js** 18.0+ ([Download](https://nodejs.org/))
+- **Node.js** 18.18+ ([Download](https://nodejs.org/)) — `.nvmrc` pins 20; lockfiles are committed, so `npm ci` works
 - **PostgreSQL** 14+ ([Download](https://www.postgresql.org/download/))
 - **npm** 9.0+ (comes with Node.js)
-- **Git** ([Download](https://git-scm.com/))
 
 ### Optional Tools
 
@@ -25,41 +24,36 @@ Before you begin, ensure you have:
 
 ## 🚀 Step-by-Step Setup
 
-### Step 1: Clone the Repository
+### Step 1: Copy the Template Folder
+
+The template is distributed as a **folder copy** — there is no git repository to clone. Copy the entire template folder to your new app's location, then open a terminal in that folder:
 
 ```bash
-git clone <your-repository-url>
-cd MicroMind-Base-Template
+# Windows (PowerShell)
+Copy-Item -Path "<path-to-template>\*" -Destination "D:\my-app" -Recurse
+cd D:\my-app
+
+# macOS/Linux
+cp -R <path-to-template> ~/my-app
+cd ~/my-app
 ```
+
+Then initialize it as **your** app (renames the npm packages, browser title, and server banner; removes template-internal files; stamps `app.meta.json` with the template version; runs verify):
+
+```bash
+node scripts/init-app.js --name "My App"
+```
+
+The initializer is idempotent (re-running is a no-op) and supports `--dry-run` to preview changes.
 
 ---
 
 ### Step 2: Install Dependencies
 
-#### Client (Frontend)
+One command from the folder root installs server + client and runs `prisma generate`:
 
 ```bash
-cd client
-npm install
-```
-
-**Expected output:**
-
-```
-added 159 packages
-```
-
-#### Server (Backend)
-
-```bash
-cd ../server
-npm install
-```
-
-**Expected output:**
-
-```
-added 149 packages
+npm run setup
 ```
 
 ---
@@ -111,16 +105,23 @@ cp .env.example .env
 # Database - UPDATE THIS
 DATABASE_URL="postgresql://username:password@localhost:5432/micromind_base"
 
-# JWT - CHANGE IN PRODUCTION
-JWT_SECRET="your-super-secret-jwt-key-change-this-in-production"
+# JWT - REQUIRED: the server REFUSES TO BOOT if JWT_SECRET is missing
+# or shorter than 32 characters
+JWT_SECRET="<paste-generated-secret>"
 JWT_EXPIRES_IN="7d"
 
 # Server
 PORT=3000
 NODE_ENV="development"
 
-# CORS
+# CORS (comma-separated list, or * for any origin)
 CORS_ORIGIN="http://localhost:5173"
+```
+
+**Generate a strong JWT_SECRET:**
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
 **Replace:**
@@ -147,63 +148,43 @@ VITE_ENV=development
 
 ### Step 5: Initialize Database
 
-```bash
-cd server
-```
-
-#### Generate Prisma Client
+One command from the folder root applies the committed migrations **and** seeds demo data:
 
 ```bash
-npx prisma generate
+npm run db:setup
 ```
 
-**Expected output:**
+This runs `prisma migrate deploy` + the seed script. A baseline migration (`server/prisma/migrations/000000000000_init/`) ships with the template, so `migrate deploy` works on a completely fresh database. The seed is re-run-safe.
 
-```
-✔ Generated Prisma Client
-```
-
-#### Run Database Migrations
-
-```bash
-npx prisma migrate dev --name init
-```
-
-**Expected output:**
-
-```
-✔ Your database is now in sync with your schema
-✔ Generated Prisma Client
-```
+> **Upgrading a pre-1.2.0 app?** If your database was originally created with
+> `prisma db push` (the pre-1.2.0 flow), tell Prisma the baseline is already
+> applied — once, before ever running `migrate deploy`:
+>
+> ```bash
+> cd server
+> npx prisma migrate resolve --applied 000000000000_init
+> ```
 
 **Verify in Database:**
 
 ```bash
 psql -U postgres -d micromind_base
-\dt  # Should show: users, sessions, dashboards, reports, documents, chat_history
+\dt  # Shows 12 tables: organizations, organization_members, subscriptions,
+     # invitations, users, sessions, password_reset_tokens, dashboards,
+     # cards, reports, documents, chat_history
 \q
 ```
 
-#### Seed Demo Data
-
-```bash
-npm run prisma:seed
-```
-
-**Expected output:**
+**Seeded demo data:**
 
 ```
-🌱 Starting database seed...
-✅ Created admin user: admin@micromind.com
-✅ Created demo user: user@micromind.com
-✅ Created sample dashboard: System Overview
-✅ Created sample document: Getting Started Guide
-
-🎉 Database seeded successfully!
-
 📝 Demo Credentials:
-   Admin: admin@micromind.com / admin123
-   User:  user@micromind.com / user123
+   Organization 1: Acme Corporation (PRO plan)
+   - Owner:   admin@acme.com / admin123
+   - Member:  user@acme.com / user123
+
+   Organization 2: Demo Labs (FREE plan)
+   - Owner:   jane@example.com / user123
 ```
 
 ---
@@ -213,6 +194,7 @@ npm run prisma:seed
 Open **Prisma Studio**:
 
 ```bash
+cd server
 npx prisma studio
 ```
 
@@ -220,13 +202,21 @@ npx prisma studio
 
 **Verify:**
 
-- ✅ `users` table has 2 records
-- ✅ `dashboards` table has 1 record
-- ✅ `documents` table has 1 record
+- ✅ `users` table has 3 records
+- ✅ `organizations` table has 2 records
+- ✅ `dashboards` and `documents` tables have sample records
 
 ---
 
 ### Step 7: Start Development Servers
+
+One command from the folder root starts both (via `scripts/dev.js`; Ctrl+C stops both):
+
+```bash
+npm run dev
+```
+
+You can also run them separately:
 
 #### Terminal 1: Start Backend
 
@@ -238,7 +228,7 @@ npm run dev
 **Expected output:**
 
 ```
-🚀 MicroMind Base Template Server
+🚀 YourApp by MicroMind Server
 📡 Server running on port 3000
 🌍 Environment: development
 ✅ Health check: http://localhost:3000/api/health
@@ -256,7 +246,7 @@ curl http://localhost:3000/api/health
 {
   "status": "ok",
   "timestamp": "2026-02-01T14:56:00.000Z",
-  "service": "MicroMind Base Template API",
+  "service": "YourApp by MicroMind API",
   "version": "1.0.0"
 }
 ```
@@ -286,14 +276,19 @@ Open browser: **<http://localhost:5173>**
 
 #### Login with Demo Credentials
 
-**Admin User:**
+**Admin User (OWNER of Acme Corporation, PRO plan):**
 
-- Email: `admin@micromind.com`
+- Email: `admin@acme.com`
 - Password: `admin123`
 
-**Regular User:**
+**Regular User (MEMBER of Acme Corporation):**
 
-- Email: `user@micromind.com`
+- Email: `user@acme.com`
+- Password: `user123`
+
+**Second organization (OWNER of Demo Labs, FREE plan):**
+
+- Email: `jane@example.com`
 - Password: `user123`
 
 ---
@@ -491,6 +486,17 @@ After successful setup:
 
 ## 📚 Useful Commands
 
+### Root (folder root)
+
+```bash
+npm run setup               # Install server + client, prisma generate
+npm run dev                 # Start server (:3000) + client (:5173) together
+npm run db:setup            # migrate deploy + seed
+npm run verify              # Six-check integrity gate (run after structural changes)
+npm run lint                # Advisory ESLint
+npm run release-check       # Fresh-copy install/build/boot gate
+```
+
 ### Development
 
 ```bash
@@ -504,14 +510,15 @@ npm run dev                 # Start with nodemon
 npm start                   # Start production server
 ```
 
-### Database
+### Database (from server/)
 
 ```bash
 npx prisma studio           # Open Prisma Studio
 npx prisma generate         # Generate Prisma Client
-npx prisma migrate dev      # Run migrations
+npx prisma migrate dev      # Create + run a new migration (development)
+npx prisma migrate deploy   # Apply committed migrations (production-safe)
 npx prisma migrate reset    # Reset database (⚠️ deletes data)
-npm run prisma:seed         # Seed demo data
+npm run prisma:seed         # Seed demo data (re-run-safe)
 ```
 
 ### Debugging

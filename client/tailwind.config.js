@@ -5,36 +5,39 @@ module.exports = {
     ],
     theme: {
         extend: {
+            // NOTE: the app themes via CSS variables (client/src/index.css), not these
+            // classes. These are pointed at the same vars so any future Tailwind brand
+            // class is theme-aware (gold in dark, teal in light) instead of a static gold.
             colors: {
-                // Brand Colors - Executive Gold Palette
+                // Brand Colors (theme-aware via CSS vars)
                 brand: {
-                    primary: '#FFC107',  // Executive Gold
-                    hover: '#FFB300',    // Hover state
-                    bone: '#F2F3EC',     // Brand bone/cream
+                    primary: 'var(--primary)',
+                    hover: 'var(--primary-light)',
+                    bone: '#F2F3EC',
                 },
-                // Backgrounds - Dark theme
+                // Backgrounds (theme-aware)
                 bg: {
-                    page: '#0F0F0F',     // Darkest background
-                    surface: '#1C1C1C',  // Card/drawer background
-                    input: '#262626',    // Input fields
-                    hover: '#333333',    // Hover states
+                    page: 'var(--bg-page)',
+                    surface: 'var(--bg-surface)',
+                    input: 'var(--bg-input)',
+                    hover: 'var(--bg-hover)',
                 },
-                // Typography
+                // Typography (theme-aware)
                 text: {
-                    main: '#F2F3EC',     // Primary text
-                    muted: '#888888',    // Secondary text
-                    onBrand: '#000000',  //Text on gold backgrounds
+                    main: 'var(--text-main)',
+                    muted: 'var(--text-muted)',
+                    onBrand: 'var(--on-primary)',
                 },
-                // Borders
+                // Borders (theme-aware)
                 border: {
-                    subtle: '#333333',   // Default borders
-                    active: '#FFC107',   // Active/focused borders
+                    subtle: 'var(--border)',
+                    active: 'var(--primary)',
                 },
-                // Status colors
+                // Status colors (match the semantic CSS vars)
                 status: {
-                    success: '#22C55E',
-                    warning: '#F0AD4E',
-                    danger: '#D9534F',
+                    success: 'var(--success-color)',
+                    warning: 'var(--warning-color)',
+                    danger: 'var(--danger-color)',
                 },
             },
             // Border Radius - V4 Softer/Friendlier

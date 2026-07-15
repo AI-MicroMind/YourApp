@@ -14,6 +14,19 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src')
     }
   },
+  build: {
+    chunkSizeWarningLimit: 800,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-icons': ['lucide-react'],
+          'vendor-utils': ['axios', 'i18next', 'react-i18next'],
+          'vendor-docs': ['react-markdown', 'react-syntax-highlighter', 'remark-gfm'],
+        },
+      },
+    },
+  },
   server: {
     proxy: {
       '/api': {

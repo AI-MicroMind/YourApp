@@ -41,7 +41,7 @@
 
 /* Hover Effect */
 .mm-table tr:hover td {
-    background: rgba(255, 215, 0, 0.03);
+    background: rgba(var(--primary-rgb), 0.03);
     /* Subtle Gold Tint */
 }
 

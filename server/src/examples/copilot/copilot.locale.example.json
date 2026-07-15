@@ -1,0 +1,22 @@
+{
+    "_comment": "REFERENCE ONLY — Credit Control copilot.* strings. Merge the keys you need into client/src/locales/*.json (all 5) when you register the matching intents. The template ships a generic copilot.* block already.",
+    "copilot": {
+        "subtitle": "Ask about a customer, then schedule a visit when you're ready — the Co-Pilot drafts the action; you confirm before anything saves.",
+        "greeting": "Hi — ask me about a customer (by number), or tell me to schedule a visit. I'll show you a proposal before anything is saved.",
+        "inputPlaceholder": "Ask about a customer or request a visit…",
+        "actionConfirmed": "Visit scheduled — review in Planned Visits",
+        "suggestions": {
+            "a": "Tell me about customer ",
+            "b": "Top 10 customers by overdue",
+            "c": "Schedule a visit for customer "
+        },
+        "actions": {
+            "createTask": "Schedule visit",
+            "updateTaskDate": "Reschedule visit",
+            "addManagerNote": "Add manager note"
+        },
+        "errors": {
+            "notACollector": "That user is not a collector (role: {{role}})"
+        }
+    }
+}

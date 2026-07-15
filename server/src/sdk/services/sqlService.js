@@ -6,9 +6,9 @@
  * @module sdk/services/sqlService
  */
 
-const { PrismaClient } = require('@prisma/client');
+const { getPrisma } = require('../database/client');
 
-const prisma = new PrismaClient();
+const prisma = getPrisma();
 
 /**
  * Execute raw SELECT query with tenant scoping

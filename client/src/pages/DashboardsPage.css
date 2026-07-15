@@ -26,7 +26,7 @@
     align-items: center;
     gap: 6px;
     margin-bottom: 4px;
-    color: #E0AA3E;
+    color: var(--primary);
     font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
@@ -53,10 +53,10 @@
     align-items: center;
     gap: 8px;
     padding: 10px 20px;
-    background: linear-gradient(135deg, #E0AA3E 0%, #F5C451 100%);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
     border: none;
     border-radius: 8px;
-    color: #000;
+    color: var(--on-primary);
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
@@ -66,8 +66,8 @@
 }
 
 .create-btn:hover {
-    background: linear-gradient(135deg, #F5C451 0%, #FFD700 100%);
-    box-shadow: 0 4px 12px rgba(224, 170, 62, 0.3);
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-bright) 100%);
+    box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.3);
     transform: translateY(-1px);
 }
 
@@ -90,7 +90,7 @@
     left: 12px;
     top: 50%;
     transform: translateY(-50%);
-    color: #E0AA3E;
+    color: var(--primary);
     pointer-events: none;
 }
 
@@ -121,8 +121,8 @@
 }
 
 .dash-search-input:focus {
-    border-color: #E0AA3E;
-    box-shadow: 0 0 0 2px rgba(224, 170, 62, 0.15);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.15);
 }
 
 /* =============== LOADING STATE =============== */
@@ -137,7 +137,7 @@
 }
 
 .dashboards-loading .spinner {
-    color: #E0AA3E;
+    color: var(--primary);
     animation: spin 1s linear infinite;
 }
 
@@ -191,7 +191,7 @@
     background: var(--bg-secondary, #262626);
     border-radius: 16px;
     border: 1px solid var(--border-subtle, #333);
-    color: #E0AA3E;
+    color: var(--primary);
     margin-bottom: 8px;
 }
 
@@ -216,9 +216,9 @@
     gap: 8px;
     padding: 10px 24px;
     background: transparent;
-    border: 1px solid #E0AA3E;
+    border: 1px solid var(--primary);
     border-radius: 8px;
-    color: #E0AA3E;
+    color: var(--primary);
     font-size: 0.85rem;
     font-weight: 600;
     cursor: pointer;
@@ -227,9 +227,9 @@
 }
 
 .empty-create-btn:hover {
-    background: rgba(224, 170, 62, 0.1);
-    border-color: #F5C451;
-    color: #F5C451;
+    background: rgba(var(--primary-rgb), 0.1);
+    border-color: var(--primary-light);
+    color: var(--primary-light);
 }
 
 /* =============== RTL SUPPORT =============== */

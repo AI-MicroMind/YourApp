@@ -1,0 +1,53 @@
+---
+description: YourApp by MicroMind — base template standards, SDK usage, and protected core sections
+globs:
+alwaysApply: true
+---
+
+# YourApp by MicroMind — Cursor Rules
+
+Full-stack SAAS base template (React + Vite client, Node/Express + Prisma server).
+Authoritative standards: `.ai/constitution.md`. Same rules for all agents: `AGENTS.md`.
+
+## 🚫 NON-NEGOTIABLE
+
+1. **Use the bundled SDKs; never hand-roll primitives.**
+   - Frontend UI → `import { MMCard, MMButton, MMTable } from '../sdk'`.
+   - Backend → `const { success } = require('../sdk')` (responses, middleware, services).
+2. **Never delete `client/src/sdk/` or `server/src/sdk/`.** Extend only.
+3. **Never remove core nav sections or pages**: **My Co-Pilots**, **Documents**, and the
+   **Analytics** group (**Dashboards**, **Report Bot**, **Reports Explorer**), plus
+   **Documentation** and **Campus**. They are `core: true` in
+   `client/src/config/navigation.js`. See `TEMPLATE.lock.md`.
+4. **Run `npm run verify` after structural changes** — six checks: preflight →
+   template integrity → i18n → `.env.example` completeness → hygiene (no contacts
+   outside `branding.js`, no theme tokens outside `theme.css`, no hex in JSX,
+   theme palette contract) → docs sync. Must pass before finishing.
+
+## ✅ Core rules
+
+- CSS variables only — no hardcoded colors; tokens live ONLY in
+  `client/src/sdk/styles/theme.css` (all 7 palettes included; dark/light via
+  `data-theme`, brand palette via `data-palette`).
+- `useTranslation()` for all text; add new keys to all 5 locales (`en, ar, fr, de, sw`).
+- Scope every DB query by `organizationId` (multi-tenant).
+- API calls via the services layer (`client/src/services/` — `appService.js` for your
+  app's endpoints) — no inline fetch/axios.
+- Backend endpoints in `server/src/routes/app.js` (mounted `/api/app`) — replace stubs
+  with Prisma via `getPrisma()` (`require('../sdk/database/client')`), never
+  `new PrismaClient()`. Auth via the SDK `authenticateJWT` only.
+- App identity & contacts live in `client/src/config/branding.js` — never hardcode
+  contacts elsewhere.
+- Headings `var(--heading-font)`, body `var(--font-family)`; match the Executive Gold
+  design (the default palette); test dark AND light mode (and ideally a second palette).
+
+## Add a feature
+Page (`client/src/pages`) → route (`App.jsx`) → nav item (`core:false` in
+`config/navigation.js`) → translations (5 locales) → backend route + `appService.js`
+→ `npm run verify`.
+
+Blueprint: the app's spec lives in `.ai/blueprint/` (start at its README; each stage
+file is self-guiding) — interview to fill stages, then build features from `approved`
+stages through the path above.
+
+Root scripts: `npm run setup` / `dev` / `db:setup` / `verify` / `sync-docs` / `release-check`.

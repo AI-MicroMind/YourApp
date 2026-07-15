@@ -18,7 +18,8 @@ const MMButton = ({
     disabled = false,
     icon = null,
     className = '',
-    type = 'button'
+    type = 'button',
+    ...props
 }) => {
     return (
         <button
@@ -26,6 +27,7 @@ const MMButton = ({
             className={`mm-btn mm-btn--${variant} mm-btn--${size} ${className}`}
             onClick={onClick}
             disabled={disabled || isLoading}
+            {...props}
         >
             {isLoading && <div className="mm-btn__loader" />}
             {!isLoading && icon && <span className="mm-btn__icon">{icon}</span>}

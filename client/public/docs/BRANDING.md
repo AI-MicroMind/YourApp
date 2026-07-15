@@ -1,73 +1,69 @@
 # 🎨 Branding Customization Guide
 
-This guide explains how to customize the **MicroMind Base SAAS Template** with your own branding, including logos, colors, fonts, and theme preferences.
+This guide explains how to customize the **YourApp by MicroMind** with your own branding, including your app identity, logos, colors, fonts, and theme preferences.
 
 ---
 
 ## 📋 Table of Contents
 
-1. [Changing Logos](#1-changing-logos)
-2. [Updating Color Scheme](#2-updating-color-scheme)
-3. [Customizing Typography](#3-customizing-typography)
-4. [Theme Configuration](#4-theme-configuration)
+1. [The Branding Config — Start Here](#1-the-branding-config--start-here)
+2. [Changing Logos](#2-changing-logos)
+3. [Updating Color Scheme](#3-updating-color-scheme)
+4. [Customizing Typography](#4-customizing-typography)
 5. [Application Name & Metadata](#5-application-name--metadata)
 6. [Favicon & Browser Tab](#6-favicon--browser-tab)
 7. [Quick Checklist](#7-quick-checklist)
 
 ---
 
-## 1. Changing Logos
+## 1. The Branding Config — Start Here
 
-### 📍 Locations to Update
+**File:** `client/src/config/branding.js` — the **single source of truth** for app identity and contacts.
 
-#### A. Sidebar Logo
+Everything user-facing that identifies YOUR company lives here. The sidebar brand, auth-page headers (Login/Signup/etc.), the loading screen, and the Campus page contact cards all **read from this file** — you don't edit those components.
 
-**File:** `client/src/components/Sidebar.jsx`
+```js
+export const branding = {
+    appName: 'YourApp',          // set automatically by `node scripts/init-app.js`
+    tagline: 'Business Suite',
+    logoPath: '/assets/logo.png',
 
-**Current Implementation:**
+    // Contact block (Campus page). Empty string hides the row.
+    supportEmail: '',
+    websiteUrl: '',
+    websiteLabel: '',
+    communityUrl: '',            // e.g. your Discord/Slack invite link
 
-```jsx
-<div className="sidebar-logo">
-  <img src="/assets/logo.png" alt="MicroMind Logo" 
-       style={{ width: '40px', height: '40px', objectFit: 'contain' }} />
-</div>
-<div className="sidebar-branding">
-  <div className="brand-name">MicroMind</div>
-  <div className="product-name">Base Template</div>
-</div>
+    // Social links (Campus page). Empty string shows "coming soon".
+    socials: { linkedin: '', facebook: '', youtube: '', x: '' },
+};
 ```
 
-**How to Change:**
+> ⚠️ **Do not hardcode contact info anywhere else.** The hygiene step of
+> `npm run verify` fails if emails/URLs are hardcoded outside `branding.js`.
 
-```jsx
-<div className="sidebar-logo">
-  <img src="/assets/YOUR-LOGO.png" alt="Your Company Logo" 
-       style={{ width: '40px', height: '40px', objectFit: 'contain' }} />
-</div>
-<div className="sidebar-branding">
-  <div className="brand-name">Your Company</div>
-  <div className="product-name">Your Product</div>
-</div>
-```
+`node scripts/init-app.js --name "My App"` sets `appName` for you when you start a new app; the contact fields are yours to complete.
+
+---
+
+## 2. Changing Logos
+
+### 📍 One Config, One File
+
+The sidebar, auth pages, loading screen, and Campus page all render the logo from `branding.logoPath` (default `/assets/logo.png`). To change your logo:
+
+1. Drop your logo at `client/public/assets/logo.png` (or another path)
+2. If you used a different path/name, update `logoPath` in `client/src/config/branding.js`
 
 **Logo Requirements:**
 
 - **Format:** PNG or SVG
 - **Size:** 40x40px (or square aspect ratio)
 - **Background:** Transparent recommended
-- **Location:** Place in `client/public/assets/logo.png`
 
 ---
 
-#### B. Login Screen Logo (If Applicable)
-
-**File:** `client/src/pages/LoginScreen.jsx`
-
-Search for logo references and update similarly.
-
----
-
-#### C. Email/Print Headers (Future Use)
+#### Email/Print Headers (Future Use)
 
 When you add email templates or PDF reports, use:
 
@@ -91,39 +87,50 @@ client/public/assets/
 
 ---
 
-## 2. Updating Color Scheme
+## 3. Updating Color Scheme
 
 ### 🎨 Theme Color Variables
 
-**File:** `client/src/index.css`
+**File:** `client/src/sdk/styles/theme.css` — the **single source** of CSS tokens (all 7 built-in palettes included). It is imported by `main.jsx` **before** `index.css`; do not define theme variables anywhere else (the hygiene step of `npm run verify` fails otherwise).
 
-**Current Executive Gold Theme:**
+Theming runs on **two independent attributes** on `<html>` (owned by `client/src/contexts/ThemeContext.jsx`):
+
+| Attribute | Meaning | Values |
+|-----------|---------|--------|
+| `data-theme` | Mode (day/night) | `dark` (default) \| `light` |
+| `data-palette` | Brand family | `gold` (default) \| `sapphire` \| `graphite` \| `teal` \| `coral` \| `violet` \| `mint` |
+
+**Executive Gold IS the base:** the two base blocks in `theme.css` double as the `gold` palette — **Dark = Executive Gold** and **Light = gold-on-ivory** (deep gold + warm stone). Every other palette is a pair of `[data-theme="dark|light"][data-palette="<id>"]` override blocks placed **below** the base blocks (equal specificity — order matters).
+
+**Current Executive Gold Theme (dark base block):**
 
 ```css
-:root[data-theme="dark"] {
-  /* Primary Gold */
-  --primary: #E0AA3E;
-  --primary-hover: #F4C34B;
-  --primary-dark: #C89533;
-  
-  /* Background */
-  --bg-primary: #0F0F0F;
-  --bg-surface: #1A1A1A;
-  --bg-hover: #242424;
-  
+:root,
+[data-theme="dark"] {
+  /* Brand ramp */
+  --primary: #E0AA3E;          /* Executive Gold */
+  --primary-light: #F5C451;    /* Gradient companion + solid hover */
+  --primary-bright: #FFD700;   /* Brightest gradient stop */
+  --on-primary: #000000;       /* Text/icon ON a --primary background */
+  --primary-rgb: 224, 170, 62; /* rgba(var(--primary-rgb), α) tints */
+
+  /* Backgrounds */
+  --bg-page: #0F0F0F;
+  --bg-surface: #1C1C1C;
+  --bg-card: #1C1C1C;
+  --bg-hover: #262626;
+  --bg-sidebar: var(--bg-page);
+
   /* Text */
-  --text-primary: #FFFFFF;
-  --text-secondary: #A0A0A0;
-  
-  /* Borders */
-  --border: #2A2A2A;
-  --border-hover: #3A3A3A;
-  
-  /* Status Colors */
-  --success: #16a34a;
-  --warning: #f59e0b;
-  --error: #dc2626;
-  --info: #3b82f6;
+  --text-main: #F2F3EC;        /* aliased as --text-primary */
+  --text-muted: #888888;
+
+  /* Borders & semantic */
+  --border: #333333;
+  --success-color: #10B981;
+  --warning-color: #F59E0B;
+  --danger-color: #EF4444;
+  --info-color: #3B82F6;
 }
 ```
 
@@ -131,59 +138,101 @@ client/public/assets/
 
 ### 🔄 Change to Your Brand Colors
 
-**Example: Blue Tech Theme**
+Three supported paths, from cheapest to most custom:
+
+1. **Pick a built-in palette** — set `DEFAULT_PALETTE` in `client/src/config/themes.js` (see the **Built-in Palettes** table below). Users can still switch palettes in **Settings → Appearance**.
+2. **Add your own palette** — follow the **Add Your Own Palette** recipe below; the base blocks stay untouched.
+3. **Edit the base (gold) blocks directly** — change the **brand ramp** in both base blocks of `theme.css`; every SDK component and page follows automatically.
+
+**Example for path 3: Blue Tech Theme (dark block)**
 
 ```css
-:root[data-theme="dark"] {
-  /* Primary Blue */
+:root,
+[data-theme="dark"] {
   --primary: #3B82F6;           /* Your brand blue */
-  --primary-hover: #60A5FA;
-  --primary-dark: #2563EB;
-  
-  /* Keep backgrounds or customize */
-  --bg-primary: #0F1419;        /* Darker blue-tinted */
+  --primary-light: #60A5FA;
+  --primary-bright: #93C5FD;
+  --on-primary: #FFFFFF;        /* white text reads better on blue */
+  --primary-rgb: 59, 130, 246;
+
+  /* Keep backgrounds or tint them */
+  --bg-page: #0F1419;
   --bg-surface: #1A202C;
   --bg-hover: #2D3748;
-  
-  /* Text (usually keep as-is) */
-  --text-primary: #FFFFFF;
-  --text-secondary: #A0AEC0;
-  
-  /* Borders */
   --border: #2D3748;
-  --border-hover: #4A5568;
-  
-  /* Status Colors (optional to change) */
-  --success: #10B981;
-  --warning: #F59E0B;
-  --error: #EF4444;
-  --info: #06B6D4;
 }
 ```
 
 ---
 
-### 🌞 Light Mode Colors
+### 🌞 Light Mode Colors (gold-on-ivory)
 
-**Update light mode** in the same file:
+The light base block is **gold-on-ivory** — the same brand as dark mode, adapted for white surfaces. **Update the `[data-theme="light"]` block** in the same file:
 
 ```css
-:root[data-theme="light"] {
-  --primary: #3B82F6;           /* Same as dark */
-  --primary-hover: #2563EB;
-  --primary-dark: #1D4ED8;
-  
-  --bg-primary: #FFFFFF;
-  --bg-surface: #F9FAFB;
-  --bg-hover: #F3F4F6;
-  
-  --text-primary: #111827;
-  --text-secondary: #6B7280;
-  
-  --border: #E5E7EB;
-  --border-hover: #D1D5DB;
+[data-theme="light"] {
+  /* Backgrounds (warm ivory) */
+  --bg-page: #FAF7F0;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-input: #F5F0E6;
+  --bg-hover: #F5F0E6;
+
+  /* Brand ramp (deep gold — readable on white) */
+  --primary: #A16207;
+  --primary-light: #854D0E;
+  --primary-bright: #CA8A04;
+  --primary-disabled: #C5A05C;
+  --on-primary: #FFFFFF;
+  --primary-rgb: 161, 98, 7;
+
+  /* Text & border (warm stone) */
+  --text-main: #1C1917;
+  --text-secondary: #44403C;
+  --text-muted: #7A7368;
+  --border: #E7E0D2;
+
+  /* Accent (teal — gold is the primary) */
+  --accent-color: #0F766E;
 }
 ```
+
+> ℹ️ The pre-1.3.0 teal light theme is preserved **verbatim** as the `teal` palette's light variant. Users with a stored `theme=light` preference and no stored palette are auto-migrated to `teal` — identical look.
+
+---
+
+### 🗂️ Built-in Palettes
+
+7 palettes ship in `theme.css`, each defining both modes. Users pick one in **Settings → Appearance** (the sidebar day/night button only flips the mode within the active palette); builders set the app default via `DEFAULT_PALETTE` in `client/src/config/themes.js`.
+
+| Id | Name | Category | Primary (dark / light) | Use case |
+|----|------|----------|------------------------|----------|
+| `gold` | Executive Gold *(default)* | B2B | `#E0AA3E` / `#A16207` | Consulting, finance, executive tools |
+| `sapphire` | Corporate Sapphire | B2B | `#5B9BFF` / `#2563EB` | Enterprise, fintech, IT |
+| `graphite` | Graphite | B2B | `#7B86E2` / `#5A65C9` | Developer tools, minimal SaaS |
+| `teal` | Operatives Teal | B2B | `#22D3EE` / `#0891B2` | Operations, logistics, field teams |
+| `coral` | Coral Sunset | B2C | `#FF7A64` / `#F4573F` | Commerce, lifestyle, social |
+| `violet` | Violet Pop | B2C | `#A78BFA` / `#7C3AED` | Creators, media, entertainment |
+| `mint` | Mint Fresh | B2C | `#34D399` / `#059669` | Health, wellness, fitness |
+
+Every palette defines a **16-token contract** per mode:
+
+```
+--bg-page --bg-surface --bg-card --bg-input --bg-hover --bg-sidebar
+--primary --primary-light --primary-bright --primary-disabled
+--on-primary --primary-rgb --text-main --text-muted --border --accent-color
+```
+
+Status colors, decorative accents, typography, spacing, and z-index stay mode-level in the base blocks (palettes inherit them). B2C palettes (`coral`/`violet`/`mint`) additionally soften the shape tokens: `--radius-sm/md/lg` become 8/12/16px, plus soft shadows.
+
+---
+
+### ➕ Add Your Own Palette
+
+1. In `client/src/sdk/styles/theme.css`, copy an existing `[data-theme="dark"][data-palette="x"]` + `[data-theme="light"][data-palette="x"]` block pair, rename the id, and adjust the 16 tokens. Keep palette blocks **below** the base blocks — order matters (equal specificity).
+2. Register the id in `client/src/config/themes.js` (keep ids as **literal strings** — the hygiene check regex-parses this file).
+3. Add the name/description i18n keys (`settings.appearance.palettes.<id>` + `settings.appearance.paletteDesc.<id>`) to **all 5 locale files**.
+4. Run `npm run verify` — the theme palette contract check catches anything missing.
 
 ---
 
@@ -192,143 +241,66 @@ client/public/assets/
 | Variable | Usage |
 |----------|-------|
 | `--primary` | Buttons, links, active states, accents |
-| `--primary-hover` | Hover states for primary elements |
-| `--bg-primary` | Page background |
-| `--bg-surface` | Cards, panels, modals |
+| `--primary-light` | Hover states / gradient companion |
+| `--on-primary` | Text/icon color ON a primary background |
+| `--bg-page` | Page background |
+| `--bg-surface` / `--bg-card` | Cards, panels, modals |
+| `--bg-sidebar` | Sidebar chrome |
 | `--bg-hover` | Hover background for rows/items |
-| `--text-primary` | Main text color |
-| `--text-secondary` | Labels, subtitles, placeholders |
+| `--text-primary` (alias of `--text-main`) | Main text color |
+| `--text-secondary` / `--text-muted` | Labels, subtitles, placeholders |
 | `--border` | Borders, dividers |
-| `--success` | Success messages, positive actions |
-| `--warning` | Warnings, pending states |
-| `--error` | Errors, destructive actions |
-| `--info` | Info messages, neutral alerts |
+| `--success-color` | Success messages, positive actions |
+| `--warning-color` | Warnings, pending states |
+| `--danger-color` | Errors, destructive actions |
+| `--info-color` | Info messages, neutral alerts |
+| `--radius-sm/md/lg`, `--overlay`, `--z-modal`… | Radii, overlays, layering (see theme.css) |
 
 ---
 
-## 3. Customizing Typography
+## 4. Customizing Typography
 
 ### 🔤 Font Family
 
-**File:** `client/src/index.css`
+**File:** `client/src/sdk/styles/theme.css` (the font tokens) + `client/src/index.css` (the `@import` of the font)
 
-**Current Font:**
+**Current Fonts:**
 
 ```css
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-}
+--font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;  /* body */
+--heading-font: 'Outfit', sans-serif;                                     /* headings */
+--font-mono: 'Fira Code', 'Courier New', monospace;                       /* code */
 ```
 
 **Change to Your Font:**
 
 ```css
-/* 1. Import Google Font */
+/* 1. Import your Google Font in client/src/index.css */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
-/* 2. Apply to body */
-body {
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-}
+/* 2. Update the tokens in client/src/sdk/styles/theme.css */
+--font-family: 'Poppins', system-ui, sans-serif;
+--heading-font: 'Poppins', sans-serif;
 ```
+
+Always use `var(--heading-font)` for headings and `var(--font-family)` for body text.
 
 ---
 
-### 📊 Font Sizes
+### 🌗 Default Theme (Mode & Palette)
 
-**File:** `client/tailwind.config.js`
-
-```javascript
-module.exports = {
-  theme: {
-    extend: {
-      fontSize: {
-        'xs': '0.75rem',      // 12px
-        'sm': '0.875rem',     // 14px
-        'base': '1rem',       // 16px (default)
-        'lg': '1.125rem',     // 18px
-        'xl': '1.25rem',      // 20px
-        '2xl': '1.5rem',      // 24px
-        '3xl': '1.875rem',    // 30px
-        '4xl': '2.25rem',     // 36px
-      }
-    }
-  }
-}
-```
-
-**Customize as needed!**
-
----
-
-## 4. Theme Configuration
-
-### ⚙️ Tailwind Theme Customization
-
-**File:** `client/tailwind.config.js`
-
-**Example Customization:**
-
-```javascript
-module.exports = {
-  content: ['./index.html', './src/**/*.{js,jsx}'],
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        // Your custom color palette
-        brand: {
-          50: '#EFF6FF',
-          100: '#DBEAFE',
-          500: '#3B82F6',  // Primary
-          600: '#2563EB',
-          700: '#1D4ED8',
-          900: '#1E3A8A',
-        }
-      },
-      borderRadius: {
-        'DEFAULT': '12px',    // Default card radius
-        'lg': '16px',
-        'xl': '20px',
-      },
-      spacing: {
-        '18': '4.5rem',
-        '88': '22rem',
-      }
-    }
-  },
-  plugins: []
-}
-```
-
----
-
-### 🌗 Default Theme (Dark/Light)
-
-**File:** `client/src/index.css` (bottom of file)
-
-**Set default:**
-
-```css
-/* Force dark mode as default */
-:root {
-  color-scheme: dark;
-}
-
-/* Or force light mode */
-:root {
-  color-scheme: light;
-}
-```
+Two attributes on `<html>` control the look: `data-theme` = mode (dark is the default — `:root` carries the dark tokens) and `data-palette` = brand family (default set by `DEFAULT_PALETTE` in `client/src/config/themes.js`).
 
 **In localStorage:**
-Users' theme preference is saved in `localStorage.getItem('theme')`.
+Users' preferences persist under the keys `theme` (mode) and `palette`. The mode flips via the Settings toggle or the sidebar day/night button; the palette is chosen in **Settings → Appearance**. A pre-paint script in `client/index.html` applies both attributes before first paint (no flash).
 
 ---
 
 ## 5. Application Name & Metadata
 
 ### 📝 Browser Tab Title
+
+`node scripts/init-app.js --name "My App"` sets this for you. To adjust manually:
 
 **File:** `client/index.html`
 
@@ -350,22 +322,23 @@ Users' theme preference is saved in `localStorage.getItem('theme')`.
 
 ### 🏷️ Application Name in Code
 
-**File:** `client/src/components/Sidebar.jsx`
+**File:** `client/src/config/branding.js` — the sidebar, auth pages, and loading screen all read from it (set automatically by `init-app.js`):
 
-```jsx
-<div className="sidebar-branding">
-  <div className="brand-name">Your Company</div>
-  <div className="product-name">Your Product</div>
-</div>
+```js
+export const branding = {
+  appName: 'Your Product',
+  tagline: 'Your Tagline',
+  // ...
+};
 ```
 
-**File:** `server/src/index.js`
+**File:** `server/src/index.js` (boot banner + health text — also handled by `init-app.js`):
 
 ```javascript
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
-    service: 'Your Application API',  // Update here
+    service: 'Your Application API',  // Update here if needed
     version: '1.0.0'
   });
 });
@@ -432,48 +405,34 @@ If you want Progressive Web App support:
 
 ### ✅ Branding Checklist
 
-- [ ] **Replace logos** in `client/public/assets/`
-- [ ] **Update Sidebar branding** in `Sidebar.jsx`
-- [ ] **Change color scheme** in `index.css`
-- [ ] **Update application name** in `index.html`
+- [ ] **Run `node scripts/init-app.js --name "My App"`** (sets appName, title, banner)
+- [ ] **Fill in contacts & socials** in `client/src/config/branding.js`
+- [ ] **Replace logos** in `client/public/assets/` (and `logoPath` if renamed)
+- [ ] **Pick a built-in palette** (set `DEFAULT_PALETTE` in `client/src/config/themes.js`) or add your own palette blocks in `client/src/sdk/styles/theme.css`
+- [ ] **Verify application name** in `client/index.html`
 - [ ] **Replace favicon** in `client/public/`
-- [ ] **Customize font** (optional) in `index.css`
-- [ ] **Update Tailwind config** (optional) in `tailwind.config.js`
-- [ ] **Set default theme** (dark/light) in `index.css`
-- [ ] **Update API service name** in `server/src/index.js`
+- [ ] **Customize fonts** (optional) — tokens in `theme.css`, `@import` in `index.css`
 - [ ] **Test both dark and light modes**
+- [ ] **Run `npm run verify`** — hygiene check confirms no stray contacts/tokens/hex colors
 
 ---
 
-## 🎨 Color Scheme Examples
+## 🎨 The 7 Shipped Palettes
 
-### Example 1: Green Nature
+No hypothetical examples needed — these are real palettes in `theme.css`. Switch instantly in **Settings → Appearance**, or make one the default via `DEFAULT_PALETTE` in `client/src/config/themes.js`:
 
-```css
---primary: #10B981;      /* Emerald green */
---bg-primary: #0A1F1A;   /* Dark green-tinted */
-```
+### Business (B2B)
 
-### Example 2: Purple Creative
+- **`gold` — Executive Gold** *(default)*: `#E0AA3E` dark / `#A16207` light — consulting, finance, executive tools
+- **`sapphire` — Corporate Sapphire**: `#5B9BFF` / `#2563EB` — enterprise, fintech, IT
+- **`graphite` — Graphite**: `#7B86E2` / `#5A65C9` — developer tools, minimal SaaS
+- **`teal` — Operatives Teal**: `#22D3EE` / `#0891B2` — operations, logistics, field teams
 
-```css
---primary: #8B5CF6;      /* Purple */
---bg-primary: #1A1625;   /* Dark purple-tinted */
-```
+### Consumer (B2C — rounder radii + soft shadows)
 
-### Example 3: Orange Energy
-
-```css
---primary: #F97316;      /* Orange */
---bg-primary: #1F1309;   /* Dark orange-tinted */
-```
-
-### Example 4: Teal Modern
-
-```css
---primary: #14B8A6;      /* Teal */
---bg-primary: #0A1F1D;   /* Dark teal-tinted */
-```
+- **`coral` — Coral Sunset**: `#FF7A64` / `#F4573F` — commerce, lifestyle, social
+- **`violet` — Violet Pop**: `#A78BFA` / `#7C3AED` — creators, media, entertainment
+- **`mint` — Mint Fresh**: `#34D399` / `#059669` — health, wellness, fitness
 
 ---
 
@@ -492,9 +451,10 @@ If you want Progressive Web App support:
    - Sidebar
    - All navigation items
 
-3. **Test both themes:**
-   - Toggle dark/light mode via settings
-   - Verify colors look good in both
+3. **Test both modes (and your palette):**
+   - Toggle dark/light mode via Settings or the sidebar day/night button
+   - Switch palettes in Settings → Appearance (applies instantly)
+   - Verify colors look good in both modes
 
 4. **Check responsiveness:**
    - Desktop view
@@ -521,6 +481,6 @@ After customizing, take screenshots of:
 
 ## 🎉 You're Done
 
-Your MicroMind Base SAAS Template is now branded with your company's identity!
+Your YourApp by MicroMind is now branded with your company's identity!
 
 **Need help?** Review the main [README.md](./README.md) or [SETUP.md](./SETUP.md).

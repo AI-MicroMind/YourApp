@@ -27,11 +27,11 @@ async function main() {
     console.log('✅ Created organization:', org1.name);
 
     const org2 = await prisma.organization.upsert({
-        where: { slug: 'micro mind-labs' },
+        where: { slug: 'demo-labs' },
         update: {},
         create: {
-            name: 'MicroMind Labs',
-            slug: 'micromind-labs',
+            name: 'Demo Labs',
+            slug: 'demo-labs',
             settings: {
                 timezone: 'UTC',
                 dateFormat: 'YYYY-MM-DD'
@@ -78,10 +78,10 @@ async function main() {
 
     const user2Password = await bcrypt.hash('user123', 10);
     const user2 = await prisma.user.upsert({
-        where: { email: 'jane@micromind.com' },
+        where: { email: 'jane@example.com' },
         update: {},
         create: {
-            email: 'jane@micromind.com',
+            email: 'jane@example.com',
             passwordHash: user2Password,
             displayName: 'Jane Smith',
             role: 'USER',
@@ -172,51 +172,63 @@ async function main() {
 
     console.log('\n📊 Creating sample data...');
 
-    // Dashboard for Org 1
-    await prisma.dashboard.create({
-        data: {
-            organizationId: org1.id,
-            userId: admin.id,
-            title: 'System Overview',
-            description: 'Main dashboard for Acme Corp',
-            sqlQuery: 'SELECT COUNT(*) as total_users FROM users;',
-            chartConfig: {
-                type: 'bar',
-                xAxis: 'category',
-                yAxis: 'value'
-            },
-            isPublic: true
-        }
+    // Dashboard for Org 1 (AI dashboard builder — cards are generated via the
+    // AI command bar at runtime, so the seed just creates the empty dashboard).
+    // find-or-create so re-running the seed doesn't duplicate sample data.
+    const existingDash1 = await prisma.dashboard.findFirst({
+        where: { organizationId: org1.id, title: 'System Overview' }
     });
+    if (!existingDash1) {
+        await prisma.dashboard.create({
+            data: {
+                organizationId: org1.id,
+                userId: admin.id,
+                title: 'System Overview',
+                description: 'Main dashboard for Acme Corp',
+                scope: 'default',
+                isPublic: true
+            }
+        });
+    }
     console.log('✅ Created dashboard for', org1.name);
 
     // Document for Org 1
-    await prisma.document.create({
-        data: {
-            organizationId: org1.id,
-            title: 'Getting Started Guide',
-            description: 'Introduction to the platform',
-            fileType: 'PDF',
-            s3Path: '/demo/getting-started.pdf',
-            size: 1024000,
-            uploadedBy: admin.id,
-            tags: ['guide', 'tutorial'],
-            metadata: { category: 'documentation' }
-        }
+    const existingDoc1 = await prisma.document.findFirst({
+        where: { organizationId: org1.id, title: 'Getting Started Guide' }
     });
+    if (!existingDoc1) {
+        await prisma.document.create({
+            data: {
+                organizationId: org1.id,
+                title: 'Getting Started Guide',
+                description: 'Introduction to the platform',
+                fileType: 'PDF',
+                s3Path: '/demo/getting-started.pdf',
+                size: 1024000,
+                uploadedBy: admin.id,
+                tags: ['guide', 'tutorial'],
+                metadata: { category: 'documentation' }
+            }
+        });
+    }
     console.log('✅ Created document for', org1.name);
 
     // Dashboard for Org 2
-    await prisma.dashboard.create({
-        data: {
-            organizationId: org2.id,
-            userId: user2.id,
-            title: 'Team Analytics',
-            description: 'Analytics for MicroMind Labs',
-            sqlQuery: 'SELECT * FROM dashboards LIMIT 10;',
-            isPublic: false
-        }
+    const existingDash2 = await prisma.dashboard.findFirst({
+        where: { organizationId: org2.id, title: 'Team Analytics' }
     });
+    if (!existingDash2) {
+        await prisma.dashboard.create({
+            data: {
+                organizationId: org2.id,
+                userId: user2.id,
+                title: 'Team Analytics',
+                description: 'Analytics for Demo Labs',
+                scope: 'default',
+                isPublic: false
+            }
+        });
+    }
     console.log('✅ Created dashboard for', org2.name);
 
     console.log('');
@@ -228,8 +240,8 @@ async function main() {
     console.log('   - Owner:   admin@acme.com / admin123');
     console.log('   - Member:  user@acme.com / user123');
     console.log('');
-    console.log('   Organization 2: MicroMind Labs (FREE plan)');
-    console.log('   - Owner:   jane@micromind.com / user123');
+    console.log('   Organization 2: Demo Labs (FREE plan)');
+    console.log('   - Owner:   jane@example.com / user123');
     console.log('');
 }
 

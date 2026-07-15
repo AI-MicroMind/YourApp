@@ -1,6 +1,6 @@
 # 🚀 Extending Your App — AI-Assisted Prompt Guide
 
-> **From idea to production in one session.** This guide gives you the exact prompt sequences to paste into your AI coding assistant (Google Antigravity, Cursor, Copilot, etc.) to build your full MicroApp on the MicroMind Base SAAS Template — from initial planning through MVP, polishing, and ongoing feature extension.
+> **From idea to production in one session.** This guide gives you the exact prompt sequences to paste into your AI coding assistant (Google Antigravity, Cursor, Copilot, etc.) to build your full MicroApp on the YourApp by MicroMind — from initial planning through MVP, polishing, and ongoing feature extension.
 
 ---
 

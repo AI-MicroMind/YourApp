@@ -1,0 +1,23 @@
+{
+    "description": "What must NOT ship when this template is copied to start a new app. Consumed by scripts/init-app.js (strips leftovers) and scripts/release-check.js (excludes when staging a fresh copy).",
+    "exclude": [
+        "_internal/**",
+        "**/node_modules/**",
+        "client/dist/**",
+        "**/.env",
+        ".claude/settings.local.json",
+        "app.meta.json",
+        "website/**",
+        "**/*.rar",
+        "**/*.zip",
+        "**/logs/**"
+    ],
+    "internalFiles": [
+        "_internal",
+        "SESSION_HANDOFF.md",
+        "TEMPLATE_FIXES_NEEDED.md",
+        "YOUR STARTING COMMANDS",
+        "docs/business-context",
+        "docs/technical-context"
+    ]
+}

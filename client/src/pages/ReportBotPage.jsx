@@ -1,5 +1,5 @@
 import React from 'react';
-import ReportBotChat from './manager/ReportBotChat';
+import ReportBotChat from './ReportBotChat';
 import { useTranslation } from 'react-i18next';
 
 const ReportBotPage = () => {

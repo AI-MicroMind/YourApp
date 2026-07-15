@@ -1,8 +1,8 @@
 # Credit Control Application - Reference Example
 
-**Enterprise-Grade Application Built with MicroMind Base Template**
+**Enterprise-Grade Application Built with YourApp by MicroMind**
 
-This document showcases the **Yasra Credit Control** application as a reference example of the sophistication, features, and capabilities that can be built using the MicroMind Base SAAS Template.
+This document showcases the **Credit Control** application as a reference example of the sophistication, features, and capabilities that can be built using the YourApp by MicroMind.
 
 ---
 
@@ -22,7 +22,7 @@ This document serves as a **reference example for AI agents** to understand:
 
 ### What is Credit Control?
 
-**Yasra Credit Control** is a comprehensive **enterprise credit management system** for B2B businesses. It manages customer credit limits, tracks payment collections, automates field operations, and provides AI-powered risk assessments.
+**Credit Control** is a comprehensive **enterprise credit management system** for B2B businesses. It manages customer credit limits, tracks payment collections, automates field operations, and provides AI-powered risk assessments.
 
 ### Business Domain
 
@@ -705,7 +705,7 @@ When building similar applications:
 
 ## 📝 Conclusion
 
-The **Yasra Credit Control** application demonstrates the full power and versatility of the MicroMind Base SAAS Template. It showcases:
+The **Credit Control** application demonstrates the full power and versatility of the YourApp by MicroMind. It showcases:
 
 - Enterprise-grade features and complexity
 - Real-world business domain modeling
@@ -720,7 +720,7 @@ The **Yasra Credit Control** application demonstrates the full power and versati
 
 ---
 
-**Application:** Yasra Credit Control  
+**Application:** Credit Control  
 **Version:** 2.0  
 **Last Updated:** February 2, 2026  
-**Template:** MicroMind Base SAAS Template v1.0
+**Template:** YourApp by MicroMind v1.0

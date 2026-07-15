@@ -1,8 +1,8 @@
 # OTax Application - Reference Example
 
-**Government Compliance & Tax Automation Built with MicroMind Base Template**
+**Government Compliance & Tax Automation Built with YourApp by MicroMind**
 
-This document showcases the **OTax (Egyptian Tax Authority Integration)** micro-app as a reference example of government API integration, compliance automation, digital signatures, and regulatory reporting built using the MicroMind Base SAAS Template.
+This document showcases the **OTax (Egyptian Tax Authority Integration)** micro-app as a reference example of government API integration, compliance automation, digital signatures, and regulatory reporting built using the YourApp by MicroMind.
 
 ---
 
@@ -1095,5 +1095,5 @@ The **OTax** application demonstrates:
 **Application:** OTax (Egyptian Tax Authority Integration)  
 **Version:** 2.0  
 **Last Updated:** February 2, 2026  
-**Template:** MicroMind Base SAAS Template v1.0  
+**Template:** YourApp by MicroMind v1.0  
 **Compliance:** ETA e-Invoicing API v1.0 (100% coverage)

@@ -1,0 +1,731 @@
+/* SettingsPage.css — Executive Gold Settings Tabs */
+
+.settings-page {
+    padding: 2rem;
+    max-width: 960px;
+}
+
+.settings-page h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.settings-page .settings-subtitle {
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+/* ─── Tab Bar ─── */
+.settings-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.settings-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.settings-tab {
+    padding: 0.75rem 1.25rem;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 150ms, border-color 150ms;
+}
+
+.settings-tab:hover {
+    color: var(--text-primary);
+}
+
+.settings-tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+}
+
+/* ─── Section Card ─── */
+.settings-section {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.settings-section h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* ─── Form Fields ─── */
+.settings-field {
+    margin-bottom: 1rem;
+}
+
+.settings-field:last-child {
+    margin-bottom: 0;
+}
+
+.settings-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.settings-input {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-input, var(--bg-surface));
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 150ms;
+}
+
+.settings-input:focus {
+    border-color: var(--primary);
+}
+
+.settings-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ─── Toggle Switch ─── */
+.settings-toggle-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+}
+
+.settings-toggle-info h3 {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 0.25rem 0;
+    font-size: 0.9375rem;
+}
+
+.settings-toggle-info p {
+    font-size: 0.825rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* ─── Gold Button ─── */
+.settings-btn-gold {
+    padding: 0.625rem 1.25rem;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--primary);
+    color: var(--on-primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 150ms;
+}
+
+.settings-btn-gold:hover {
+    background-color: var(--primary-light);
+}
+
+.settings-btn-gold:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.settings-btn-outline {
+    padding: 0.625rem 1.25rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: border-color 150ms, background-color 150ms;
+}
+
+.settings-btn-outline:hover {
+    border-color: var(--text-muted);
+}
+
+.settings-btn-danger {
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid rgba(var(--danger-rgb), 0.3);
+    background: rgba(var(--danger-rgb), 0.1);
+    color: var(--danger-color);
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 150ms;
+}
+
+.settings-btn-danger:hover {
+    background: rgba(var(--danger-rgb), 0.2);
+}
+
+/* ─── Member Card ─── */
+.member-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    transition: border-color 150ms;
+}
+
+.member-card:hover {
+    border-color: var(--text-muted);
+}
+
+.member-card:last-child {
+    margin-bottom: 0;
+}
+
+.member-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.member-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--on-primary);
+    flex-shrink: 0;
+}
+
+.member-details {
+    min-width: 0;
+}
+
+.member-details .name {
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.9rem;
+}
+
+.member-details .email {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.member-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+/* ─── Role Badge ─── */
+.role-badge {
+    padding: 0.25rem 0.625rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.role-badge.owner {
+    background: rgba(var(--primary-rgb), 0.15);
+    color: var(--primary);
+}
+
+.role-badge.admin {
+    background: rgba(var(--info-rgb), 0.15);
+    color: var(--info-color);
+}
+
+.role-badge.member {
+    background: rgba(var(--success-rgb), 0.15);
+    color: var(--success-color);
+}
+
+.role-badge.viewer {
+    background: rgba(156, 163, 175, 0.15);
+    color: var(--text-muted);
+}
+
+/* ─── Plan Card ─── */
+.plan-card {
+    padding: 1.5rem;
+    border: 2px solid var(--primary);
+    border-radius: 12px;
+    background: rgba(var(--primary-rgb), 0.04);
+    margin-bottom: 1.5rem;
+}
+
+.plan-card .plan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.plan-card .plan-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.plan-card .plan-price {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.plan-card .plan-price span {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+/* ─── Usage Bar ─── */
+.usage-item {
+    margin-bottom: 1rem;
+}
+
+.usage-item:last-child {
+    margin-bottom: 0;
+}
+
+.usage-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.825rem;
+    font-weight: 600;
+    margin-bottom: 0.375rem;
+}
+
+.usage-label .label {
+    color: var(--text-secondary);
+}
+
+.usage-label .value {
+    color: var(--text-primary);
+}
+
+.usage-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.usage-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    background: var(--primary);
+}
+
+.usage-bar-fill.warning {
+    background: var(--warning-color);
+}
+
+.usage-bar-fill.danger {
+    background: var(--danger-color);
+}
+
+/* ─── Invite Form Row ─── */
+.invite-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.invite-row .settings-field {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 0;
+}
+
+.invite-row select {
+    width: 120px;
+    padding: 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-input, var(--bg-surface));
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+/* ─── Invite Link Banner ─── */
+.invite-link-banner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: rgba(var(--success-rgb), 0.08);
+    border: 1px solid rgba(var(--success-rgb), 0.2);
+    border-radius: 8px;
+    margin-top: 0.75rem;
+    font-size: 0.825rem;
+}
+
+.invite-link-banner code {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--text-primary);
+    background: rgba(0, 0, 0, 0.15);
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+}
+
+/* ─── Features List ─── */
+.features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.features-list li {
+    font-size: 0.825rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.features-list li::before {
+    content: '✓';
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 0.75rem;
+}
+
+/* ─── Save Footer ─── */
+.settings-footer {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: flex-end;
+    margin-top: 0.5rem;
+}
+
+/* ─── Avatar (Profile) ─── */
+.avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.avatar-preview {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--on-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.avatar-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-preview .avatar-cam {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--on-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--bg-surface);
+}
+
+/* ─── User Management filters ─── */
+.um-filters {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.um-search {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--bg-input, var(--bg-surface));
+    color: var(--text-muted);
+}
+
+.um-search input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 0.625rem 0;
+    color: var(--text-primary);
+    outline: none;
+    font-size: 0.875rem;
+}
+
+.um-filters > select {
+    padding: 0.625rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background-color: var(--bg-input, var(--bg-surface));
+    color: var(--text-primary);
+    font-size: 0.875rem;
+}
+
+/* ─── User Management table ─── */
+.um-table-wrap {
+    overflow-x: auto;
+}
+
+.um-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.um-table th {
+    text-align: left;
+    padding: 0.625rem 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+.um-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.um-user {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.um-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 0.8rem;
+    overflow: hidden;
+}
+
+.um-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.um-role-select {
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.um-pill {
+    padding: 0.2rem 0.55rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: default;
+}
+
+button.um-pill {
+    cursor: pointer;
+}
+
+.um-pill.on {
+    background: rgba(var(--success-rgb), 0.15);
+    color: var(--success-color);
+}
+
+.um-pill.off {
+    background: rgba(156, 163, 175, 0.12);
+    color: var(--text-muted);
+}
+
+.um-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.um-status .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.um-status.active {
+    color: var(--success-color);
+}
+
+.um-status.active .dot {
+    background: var(--success-color);
+}
+
+.um-status.inactive {
+    color: var(--text-muted);
+}
+
+.um-status.inactive .dot {
+    background: var(--text-muted);
+}
+
+.um-actions {
+    display: flex;
+    gap: 0.35rem;
+}
+
+.um-icon {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: border-color 150ms, color 150ms, background-color 150ms;
+}
+
+.um-icon:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.um-icon.danger:hover {
+    border-color: rgba(var(--danger-rgb), 0.5);
+    color: var(--danger-color);
+    background: rgba(var(--danger-rgb), 0.08);
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.modal-grid .settings-field {
+    margin-bottom: 0;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 640px) {
+    .settings-page {
+        padding: 1rem;
+    }
+
+    .invite-row {
+        flex-direction: column;
+    }
+
+    .invite-row select {
+        width: 100%;
+    }
+
+    .features-list {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .member-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .member-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}

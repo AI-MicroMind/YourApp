@@ -40,7 +40,7 @@
 
 .mm-textarea:focus {
     outline: none;
-    border-color: var(--primary, #E0AA3E);
+    border-color: var(--primary);
     background: var(--bg-surface, #1C1C1C);
 }
 

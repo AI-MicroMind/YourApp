@@ -10,12 +10,7 @@
         "reportsExplorer": "مستكشف التقارير",
         "settings": "الإعدادات",
         "documentation": "التوثيق",
-        "campus": "الأكاديمية",
-        "teamSync": "تيم سينك",
-        "projects": "المشاريع",
-        "tasks": "المهام",
-        "team": "الفريق",
-        "customers": "العملاء"
+        "campus": "الأكاديمية"
     },
     "copilots": {
         "title": "المساعدون",
@@ -48,131 +43,6 @@
             "newProject": "مشروع جديد",
             "viewTasks": "عرض المهام",
             "askCopilot": "سؤال المساعد"
-        }
-    },
-    "projects": {
-        "title": "المشاريع",
-        "subtitle": "إدارة مشاريع فريقك ومتابعة التقدم",
-        "create": "مشروع جديد",
-        "searchPlaceholder": "البحث في المشاريع...",
-        "allStatuses": "جميع الحالات",
-        "noProjects": "لا توجد مشاريع بعد. أنشئ مشروعك الأول للبدء.",
-        "confirmArchive": "هل أنت متأكد أنك تريد أرشفة هذا المشروع؟",
-        "archive": "أرشفة",
-        "progress": "التقدم",
-        "kanban": "اللوحة",
-        "list": "قائمة",
-        "notFound": "المشروع غير موجود",
-        "status": {
-            "active": "نشط",
-            "onHold": "معلّق",
-            "completed": "مكتمل",
-            "archived": "مؤرشف"
-        },
-        "form": {
-            "name": "اسم المشروع",
-            "namePlaceholder": "مثال: إعادة تصميم الموقع",
-            "description": "الوصف",
-            "descriptionPlaceholder": "وصف مختصر للمشروع...",
-            "color": "اللون"
-        }
-    },
-    "tasks": {
-        "title": "المهام",
-        "subtitle": "{{count}} مهمة إجمالاً",
-        "create": "مهمة جديدة",
-        "searchPlaceholder": "البحث في المهام...",
-        "myTasks": "مهامي",
-        "allTasks": "جميع المهام",
-        "allStatuses": "جميع الحالات",
-        "allPriorities": "جميع الأولويات",
-        "allTypes": "جميع الأنواع",
-        "noTasks": "لا توجد مهام",
-        "noDescription": "لا يوجد وصف",
-        "confirmDelete": "هل أنت متأكد أنك تريد حذف هذه المهمة؟",
-        "delete": "حذف المهمة",
-        "fields": {
-            "title": "العنوان",
-            "description": "الوصف",
-            "status": "الحالة",
-            "priority": "الأولوية",
-            "type": "النوع",
-            "assignee": "المسؤول",
-            "dueDate": "تاريخ الاستحقاق",
-            "project": "المشروع",
-            "column": "عمود اللوحة"
-        },
-        "form": {
-            "titlePlaceholder": "ما الذي يجب القيام به؟",
-            "unassigned": "غير مُعيّن"
-        },
-        "priority": {
-            "critical": "حرج",
-            "high": "عالي",
-            "medium": "متوسط",
-            "low": "منخفض"
-        },
-        "type": {
-            "internal": "داخلي",
-            "customer": "عميل"
-        },
-        "drawer": {
-            "details": "التفاصيل",
-            "comments": "التعليقات",
-            "activity": "النشاط",
-            "properties": "الخصائص",
-            "subtasks": "المهام الفرعية",
-            "labels": "التصنيفات",
-            "addComment": "اكتب تعليقاً...",
-            "noComments": "لا توجد تعليقات بعد",
-            "noActivity": "لا يوجد نشاط مسجل"
-        }
-    },
-    "team": {
-        "title": "الفريق",
-        "subtitle": "إدارة الفرق والأعضاء وعبء العمل",
-        "createTeam": "فريق جديد",
-        "deleteTeam": "حذف الفريق",
-        "addMember": "إضافة عضو",
-        "selectMember": "اختر عضواً...",
-        "members": "الأعضاء",
-        "noMembers": "لا يوجد أعضاء بعد",
-        "noTeams": "لم يتم إنشاء فرق بعد",
-        "confirmDelete": "هل أنت متأكد أنك تريد حذف هذا الفريق؟",
-        "tabs": {
-            "teams": "الفرق",
-            "workload": "عبء العمل"
-        },
-        "form": {
-            "name": "اسم الفريق",
-            "description": "الوصف",
-            "color": "اللون"
-        },
-        "workload": {
-            "teamSize": "حجم الفريق",
-            "activeTasks": "المهام النشطة",
-            "avgLoad": "متوسط الحِمل",
-            "distribution": "توزيع عبء العمل",
-            "overloaded": "مُثقل",
-            "balanced": "متوازن",
-            "underloaded": "خفيف الحمل"
-        }
-    },
-    "customers": {
-        "title": "العملاء",
-        "subtitle": "{{count}} عملاء مسجلين",
-        "create": "عميل جديد",
-        "edit": "تعديل العميل",
-        "searchPlaceholder": "البحث في العملاء...",
-        "noCustomers": "لا يوجد عملاء بعد. أضف أول عميل.",
-        "confirmDeactivate": "هل أنت متأكد أنك تريد إلغاء تنشيط هذا العميل؟",
-        "tasks": "مهام",
-        "form": {
-            "name": "الاسم",
-            "company": "الشركة",
-            "email": "البريد الإلكتروني",
-            "phone": "الهاتف",
-            "notes": "ملاحظات"
         }
     },
     "notifications": {
@@ -218,154 +88,181 @@
             "errors": {
                 "titleRequired": "العنوان مطلوب",
                 "createFailed": "فشل إنشاء اللوحة"
-            }
+            },
+            "scopeLabel": "AI Agent (Scope)",
+            "scopeHelp": "The MicroMind agent that generates chart queries from your questions.",
+            "scopeDefault": "Default"
+        },
+        "chartsCount": "{{count}} charts",
+        "detail": {
+            "initializing": "Initializing dashboard…",
+            "notFound": "Dashboard not found",
+            "back": "Back to Dashboards",
+            "intelligenceLayer": "Intelligence Layer",
+            "enterprise": "Shared",
+            "commandPlaceholder": "Describe the data you need (e.g., 'Total sales by month')",
+            "execute": "Generate insight",
+            "emptyTitle": "Your insights await",
+            "emptySubtitle": "This dashboard is empty. Type a natural-language request above to generate your first chart.",
+            "newSegment": "New insight",
+            "deleteCardConfirm": "Delete this chart? This cannot be undone.",
+            "cardDeleted": "Chart deleted.",
+            "cardDeleteFailed": "Failed to delete the chart. Please try again.",
+            "renameCard": "Rename chart",
+            "cardRenamed": "Chart renamed.",
+            "cardRenameFailed": "Failed to rename the chart. Please try again.",
+            "generateFailed": "Could not generate the insight. Check your AI configuration and try again."
+        },
+        "chart": {
+            "typeTag": "{{type}} visualization",
+            "downloadImage": "Download as image",
+            "maximize": "Maximize",
+            "exportImage": "Export as image",
+            "exportCsv": "Export as CSV",
+            "copyClipboard": "Copy to clipboard",
+            "rename": "Rename chart",
+            "delete": "Delete chart",
+            "noData": "No data available",
+            "formatMismatch": "Data format mismatch"
         }
     },
     "reportsExplorer": {
-        "title": "مستكشف التقارير",
-        "subtitle": "الوصول وإنشاء التقارير الشاملة للزيارات والتحصيلات وتسجيل العملاء والمصالحات المالية",
-        "selectReport": "اختر التقرير",
-        "chooseReport": "-- اختر تقريراً --",
-        "parameters": "معلمات التقرير",
-        "execute": "تنفيذ التقرير",
-        "executing": "جارٍ التنفيذ...",
-        "results": "نتائج التقرير",
-        "recordsFound": "سجل(ات) تم العثور عليها",
-        "exportCsv": "تصدير CSV",
-        "noData": "لا توجد بيانات متاحة للمعلمات المحددة.",
-        "summaryView": "عرض ملخص",
-        "detailedView": "عرض تفصيلي",
-        "recentlyGenerated": "المُنشأ مؤخراً",
-        "columns": {
-            "reportName": "اسم التقرير",
-            "date": "التاريخ",
-            "generatedBy": "أنشأه",
-            "action": "إجراء"
+        "title": "Reports Explorer",
+        "subtitle": "Browse, configure, and generate reports for your application",
+        "selectReport": "Select Report",
+        "chooseReport": "-- Choose a Report --",
+        "parameters": "Report Parameters",
+        "execute": "Execute Report",
+        "executing": "Executing...",
+        "results": "Report Results",
+        "recordsFound": "record(s) found",
+        "exportCsv": "Export CSV",
+        "noData": "No data available for the selected parameters.",
+        "noReports": "No reports configured yet. Define reports in ReportsExplorer.jsx to get started.",
+        "summaryView": "Summary View",
+        "detailedView": "Detailed View",
+        "missingFields": "Please fill in required fields",
+        "executeFailed": "Failed to execute report. Please try again.",
+        "dateLabel": "Date",
+        "recentlyGenerated": "Recently Generated",
+        "clearHistory": "Clear History",
+        "noHistory": "No reports generated yet. Select a report above and run it to get started.",
+        "download": "Download",
+        "historyColumns": {
+            "reportName": "Report Name",
+            "date": "Date",
+            "rows": "Rows",
+            "action": "Action"
+        },
+        "examples": {
+            "documentsByType": {
+                "name": "Documents by Type",
+                "description": "Counts your organization's documents grouped by file type. An example report — see server/src/reports/registry.js."
+            }
         }
     },
     "reportBot": {
-        "title": "روبوت التقارير",
-        "subtitle": "إنشاء وتحليل التقارير بالذكاء الاصطناعي"
-    },
-    "aiChat": {
-        "title": "المساعد الذكي",
-        "newChat": "محادثة جديدة",
+        "title": "Report Bot",
+        "subtitle": "AI-powered reporting assistant",
         "context": {
-            "title": "إعدادات السياق",
-            "scope": "النطاق",
-            "mode": "الوضع",
             "scopes": {
-                "visitAudit": "تدقيق الزيارات",
-                "collections": "التحصيلات",
-                "weeklyPlanning": "التخطيط الأسبوعي",
-                "dailyActions": "الإجراءات اليومية",
-                "general": "استفسار عام"
-            },
-            "modes": {
-                "conversation": "محادثة",
-                "reports": "تقارير",
-                "analysis": "تحليل"
+                "general": "General"
             }
         },
-        "welcome": {
-            "title": "مرحباً بك في المساعد الذكي",
-            "startBlank": "بدء محادثة فارغة"
-        },
-        "history": {
-            "title": "سجل المحادثات",
-            "untitled": "محادثة بدون عنوان",
-            "delete": "حذف",
-            "rename": "إعادة تسمية",
-            "confirmDelete": "هل أنت متأكد من حذف هذه المحادثة؟"
-        },
-        "input": {
-            "placeholder": "اكتب رسالتك...",
-            "send": "إرسال"
-        },
-        "messages": {
-            "greeting": "أنا جاهز للمساعدة في {{context}} بوضع {{mode}}. اختر سؤالاً أدناه للبدء فوراً.",
-            "welcomeBack": "مرحباً بعودتك! لنكمل مع {{context}}.",
-            "thinking": "جارٍ التفكير...",
-            "error": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
-            "serverError": "الخادم غير متاح مؤقتاً. يرجى المحاولة لاحقاً.",
-            "networkError": "خطأ في الشبكة. يرجى التحقق من اتصالك.",
-            "visualization": "إليك الرسم البياني بناءً على بياناتك.",
-            "loadingImage": "جارٍ تحميل الصورة...",
-            "imageError": "فشل تحميل الصورة: {{error}}"
-        },
         "prompts": {
-            "conversation": {
-                "recent": "النشاط الأخير",
-                "team": "نظرة عامة على الفريق",
-                "risk": "تقييم المخاطر"
-            },
-            "reports": {
-                "visits": "تقارير الزيارات"
-            },
-            "analysis": {
-                "trends": "تحليل الاتجاهات"
-            },
-            "weeklyPlanning": {
-                "aging": "تحليل التقادم",
-                "balance": "نظرة عامة على الأرصدة",
-                "efficiency": "تقرير الكفاءة",
-                "gap": "تحليل الفجوات",
-                "location": "ملخص المواقع"
-            },
-            "dailyActions": {
-                "progress": "التقدم اليومي",
-                "cash": "تحصيلات نقدية",
-                "closed": "حسابات مغلقة",
-                "compliance": "فحص الامتثال",
-                "efficiency": "مقاييس الكفاءة",
-                "reschedule": "زيارات مُعاد جدولتها",
-                "risk": "تنبيهات المخاطر",
-                "stalled": "إجراءات متوقفة"
+            "general": {
+                "reports": {
+                    "a": "Summarize this month's key metrics as a table",
+                    "b": "Top 10 records by value",
+                    "c": "Breakdown by category"
+                },
+                "conversation": {
+                    "a": "What are the highlights this week?",
+                    "b": "Where should I focus my attention?",
+                    "c": "Any anomalies I should know about?"
+                }
             }
         }
     },
+    "aiChat": {
+        "title": "AI Assistant",
+        "newChat": "New Chat",
+        "context": {
+            "title": "Context",
+            "scope": "Scope",
+            "mode": "Mode",
+            "modes": {
+                "conversation": "Conversation",
+                "reports": "Reports"
+            }
+        },
+        "welcome": {
+            "title": "Welcome to the AI Assistant",
+            "subtitle": "I'm ready to help with <1>{{context}}</1> in <3>{{mode}}</3> mode.\nSelect a prompt below to start immediately.",
+            "startBlank": "Start Blank Chat"
+        },
+        "history": {
+            "title": "Recent Chats",
+            "untitled": "Untitled Chat",
+            "rename": "Rename",
+            "delete": "Delete",
+            "confirmDelete": "Are you sure you want to delete this chat?"
+        },
+        "input": {
+            "placeholder": "Type your message…",
+            "send": "Send"
+        },
+        "messages": {
+            "greeting": "Hello! I'm ready to help with **{{context}}** in **{{mode}}** mode. Ask me anything!",
+            "welcomeBack": "Welcome back! I'm ready to help with **{{context}}**. Ask me anything!",
+            "thinking": "Thinking...",
+            "error": "Sorry, I encountered an error processing your request.",
+            "serverError": "Server error (500): The AI service is temporarily unavailable. Please try again shortly.",
+            "networkError": "Network error: Unable to reach the AI service. Check your connection.",
+            "emptyResponse": "The AI returned an empty result — likely no related data exists. Please rephrase and try again.",
+            "gatewayTimeout": "انتهت مهلة البوابة — جرّب سؤالاً أكثر تحديداً أو أعد المحاولة."
+        },
+        "actions": {
+            "exportExcel": "Export to Excel"
+        },
+        "toggle": {
+            "collapseSidebar": "Hide sidebar for full reading width",
+            "expandSidebar": "Show sidebar"
+        }
+    },
     "documents": {
-        "title": "مكتبة المستندات",
-        "subtitle": "تصفح وإدارة مستندات الزيارات والصور والوسائط",
+        "title": "Documents",
+        "subtitle": "Browse and manage your files and documents",
         "filters": {
-            "collector": "المحصّل",
-            "allCollectors": "جميع المحصّلين",
-            "startDate": "تاريخ البداية",
-            "endDate": "تاريخ النهاية",
-            "mediaType": "نوع الوسائط",
-            "allTypes": "جميع الأنواع",
-            "search": "بحث",
-            "searchPlaceholder": "البحث بإسم العميل..."
+            "type": "Type",
+            "allTypes": "All Types",
+            "startDate": "Start Date",
+            "endDate": "End Date",
+            "search": "Search",
+            "searchPlaceholder": "Search by name..."
         },
         "stats": {
-            "found": "مستندات تم العثور عليها"
+            "found": "documents found"
         },
         "empty": {
-            "title": "لا توجد مستندات",
-            "subtitle": "حاول تعديل الفلاتر أو نطاق التاريخ."
+            "title": "No Documents Found",
+            "subtitle": "Try adjusting your filters or upload a new document."
         },
-        "mediaTypes": {
-            "photo": "صورة",
-            "sitePhoto": "صورة الموقع",
-            "voiceNote": "ملاحظة صوتية",
-            "siteEvaluation": "تقييم الموقع"
-        },
-        "outcomes": {
-            "SUCCESS_PAYMENT": "تم الدفع",
-            "PTP": "وعد بالدفع",
-            "CLIENT_UNAVAILABLE": "العميل غير متاح",
-            "FAILURE_NO_CONTACT": "لم يتم التواصل",
-            "REJECTED": "مرفوض"
+        "types": {
+            "pdf": "PDF",
+            "image": "Image",
+            "spreadsheet": "Spreadsheet",
+            "document": "Document",
+            "other": "Other"
         },
         "table": {
-            "dateTime": "التاريخ والوقت",
-            "customer": "العميل",
-            "collector": "المحصّل",
-            "mediaType": "نوع الوسائط",
-            "outcome": "النتيجة",
-            "gpsStatus": "حالة GPS",
-            "actions": "الإجراءات",
-            "download": "تحميل"
+            "name": "Name",
+            "type": "Type",
+            "uploadedBy": "Uploaded By",
+            "date": "Date",
+            "size": "Size",
+            "actions": "Actions",
+            "download": "Download"
         }
     },
     "campus": {
@@ -410,11 +307,12 @@
                 "bullet3": "أطلق بسرعة — حسّن عمليات شركتك الناشئة",
                 "bullet4": "لكل من المؤسسين التقنيين وغير التقنيين"
             }
-        }
+        },
+        "contactPlaceholder": "أضف بيانات التواصل الخاصة بك في client/src/config/branding.js."
     },
     "docs": {
         "heroTitle": "التوثيق",
-        "heroSubtitle": "كل ما تحتاجه لنشر وتوسيع وإتقان قالب MicroMind Base SAAS.",
+        "heroSubtitle": "كل ما تحتاجه لنشر وتوسيع وإتقان YourApp by MicroMind.",
         "searchPlaceholder": "البحث في التوثيق...",
         "backToHub": "جميع المستندات",
         "breadcrumbHub": "التوثيق",
@@ -489,6 +387,335 @@
             "salesFlyersDesc": "صمم مطويات A4 جاهزة للطباعة بتصميم Executive Gold."
         }
     },
+    "settings": {
+        "title": "الإعدادات",
+        "subtitle": "إدارة حسابك ومؤسستك واشتراكك",
+        "tabs": {
+            "profile": "الملف الشخصي",
+            "appearance": "المظهر",
+            "organization": "المؤسسة",
+            "team": "الفريق",
+            "subscription": "الاشتراك"
+        },
+        "profile": {
+            "title": "معلومات الملف الشخصي",
+            "displayName": "الاسم المعروض",
+            "email": "البريد الإلكتروني",
+            "notifications": "الإشعارات",
+            "pushNotifications": "إشعارات الدفع",
+            "pushDescription": "تلقي إشعارات حول التحديثات المهمة",
+            "security": "الأمان",
+            "twoFactor": "المصادقة الثنائية",
+            "twoFactorDescription": "إضافة طبقة أمان إضافية لحسابك",
+            "changePassword": "تغيير كلمة المرور",
+            "saveChanges": "حفظ التغييرات",
+            "saved": "تم حفظ الإعدادات بنجاح!",
+            "phone": "رقم الهاتف",
+            "picture": "صورة الملف الشخصي",
+            "pictureHint": "حمّل صورة جديدة للملف الشخصي (بحد أقصى 2 ميجابايت)",
+            "region": "المنطقة",
+            "readOnly": "للقراءة فقط",
+            "saveFailed": "فشل حفظ الملف الشخصي",
+            "avatarTooLarge": "يجب أن تكون الصورة أقل من 2 ميجابايت",
+            "avatarInvalid": "يرجى اختيار ملف صورة",
+            "avatarUpdated": "تم تحديث صورة الملف الشخصي",
+            "avatarFailed": "فشل الرفع"
+        },
+        "appearance": {
+            "title": "المظهر",
+            "theme": "السمة",
+            "themeDescription": "اختر نظام الألوان المفضل لديك",
+            "light": "فاتح",
+            "dark": "داكن",
+            "language": "اللغة",
+            "themeGallery": "سمة الألوان",
+            "themeGalleryDescription": "اختر لوحة الألوان التي تناسب علامتك التجارية وجمهورك",
+            "categoryB2b": "الأعمال (B2B)",
+            "categoryB2c": "المستهلكون (B2C)",
+            "palettes": {
+                "gold": "الذهبي التنفيذي",
+                "sapphire": "الياقوت المؤسسي",
+                "graphite": "الجرافيت",
+                "teal": "التركوازي العملياتي",
+                "coral": "غروب المرجان",
+                "violet": "البنفسجي النابض",
+                "mint": "النعناع المنعش"
+            },
+            "paletteDesc": {
+                "gold": "الاستشارات والمالية وأدوات الإدارة",
+                "sapphire": "المؤسسات والتقنية المالية وتقنية المعلومات",
+                "graphite": "أدوات المطورين وتطبيقات SaaS البسيطة",
+                "teal": "العمليات واللوجستيات والفرق الميدانية",
+                "coral": "التجارة ونمط الحياة والتواصل الاجتماعي",
+                "violet": "المبدعون والإعلام والترفيه",
+                "mint": "الصحة والعافية واللياقة"
+            }
+        },
+        "organization": {
+            "title": "تفاصيل المؤسسة",
+            "name": "اسم المؤسسة",
+            "slug": "المعرّف (رابط URL)",
+            "yourRole": "دورك",
+            "members": "الأعضاء",
+            "saveOrganization": "حفظ المؤسسة",
+            "saving": "جاري الحفظ...",
+            "updated": "تم تحديث المؤسسة!",
+            "loading": "جاري تحميل المؤسسة..."
+        },
+        "teamTab": {
+            "inviteTitle": "دعوة عضو",
+            "emailLabel": "عنوان البريد الإلكتروني",
+            "emailPlaceholder": "زميل@example.com",
+            "sendInvite": "إرسال الدعوة",
+            "sending": "جاري الإرسال...",
+            "copied": "تم النسخ!",
+            "copy": "نسخ",
+            "membersTitle": "أعضاء الفريق",
+            "noMembers": "لا يوجد أعضاء في الفريق",
+            "pendingTitle": "الدعوات المعلقة",
+            "expired": "منتهية الصلاحية",
+            "expires": "ينتهي في",
+            "removeMember": "إزالة {{name}} من المؤسسة؟",
+            "revokeInvite": "إلغاء الدعوة",
+            "inviteFailed": "فشل الدعوة"
+        },
+        "subscription": {
+            "title": "استخدام الموارد",
+            "planActive": "نشط",
+            "free": "مجاني",
+            "custom": "مخصص",
+            "perMonth": "/شهر",
+            "upgradeTitle": "ترقية خطتك",
+            "upgradeDescription": "تحتاج المزيد من الموارد؟ قم بالترقية لفتح حدود أعلى وميزات متقدمة.",
+            "upgradeButton": "ترقية الخطة",
+            "upgradeSoon": "تكامل Stripe قريبًا! تواصل مع الدعم للترقية.",
+            "loading": "جاري تحميل معلومات الاشتراك...",
+            "plan": "الخطة"
+        },
+        "roles": {
+            "owner": "مالك",
+            "admin": "مدير",
+            "member": "عضو",
+            "viewer": "مشاهد"
+        },
+        "plans": {
+            "free": "مجاني",
+            "starter": "المبتدئ",
+            "pro": "المحترف",
+            "enterprise": "المؤسسات"
+        },
+        "usage": {
+            "members": "أعضاء الفريق",
+            "dashboards": "لوحات المعلومات",
+            "reports": "التقارير",
+            "storage": "التخزين",
+            "chatMessages": "رسائل الذكاء الاصطناعي"
+        },
+        "password": {
+            "current": "كلمة المرور الحالية",
+            "new": "كلمة المرور الجديدة",
+            "confirm": "تأكيد كلمة المرور الجديدة",
+            "min": "8 أحرف على الأقل، مع حرف كبير وحرف صغير ورقم",
+            "tooShort": "يجب أن تتكون كلمة المرور الجديدة من 8 أحرف على الأقل",
+            "mismatch": "كلمتا المرور غير متطابقتين",
+            "changed": "تم تغيير كلمة المرور بنجاح",
+            "failed": "فشل تغيير كلمة المرور"
+        },
+        "twoFactor": {
+            "enable": "تفعيل",
+            "disable": "تعطيل",
+            "enabled": "تم تفعيل المصادقة الثنائية",
+            "disabled": "تم تعطيل المصادقة الثنائية",
+            "activeDesc": "مُفعّلة — حسابك محمي",
+            "setupTitle": "إعداد المصادقة الثنائية",
+            "scanQr": "امسح رمز QR هذا باستخدام Google Authenticator أو Authy أو أي تطبيق TOTP آخر، ثم أدخل الرمز المكوّن من 6 أرقام.",
+            "manualKey": "المفتاح اليدوي",
+            "enterCode": "رمز التحقق",
+            "verify": "تحقق وتفعيل",
+            "startFailed": "فشل بدء إعداد المصادقة الثنائية",
+            "invalidCode": "رمز غير صالح",
+            "disableTitle": "تعطيل المصادقة الثنائية",
+            "disableHint": "أدخل كلمة المرور للتأكيد.",
+            "disableFailed": "فشل تعطيل المصادقة الثنائية"
+        },
+        "userManagement": {
+            "title": "أعضاء الفريق",
+            "addUser": "إضافة مستخدم",
+            "searchPlaceholder": "ابحث بالاسم أو البريد الإلكتروني...",
+            "allRoles": "كل الأدوار",
+            "allStatus": "كل الحالات",
+            "active": "نشط",
+            "inactive": "غير نشط",
+            "colUser": "المستخدم",
+            "colRole": "الدور",
+            "colRegion": "المنطقة",
+            "colContact": "التواصل",
+            "col2fa": "المصادقة الثنائية",
+            "colStatus": "الحالة",
+            "colActions": "الإجراءات",
+            "noPhone": "لا يوجد هاتف",
+            "lastLogin": "آخر دخول",
+            "toggle2fa": "تبديل المصادقة الثنائية",
+            "enabled": "مفعّل",
+            "disabled": "معطّل",
+            "edit": "تعديل",
+            "resetPassword": "إعادة تعيين كلمة المرور",
+            "deactivate": "إلغاء التنشيط",
+            "activate": "تنشيط",
+            "remove": "إزالة",
+            "noResults": "لا يوجد مستخدمون مطابقون للمرشحات",
+            "createTitle": "إنشاء مستخدم جديد",
+            "editTitle": "تعديل المستخدم",
+            "resetTitle": "إعادة تعيين كلمة المرور لـ {{name}}",
+            "createUser": "إنشاء مستخدم",
+            "initialPassword": "كلمة المرور الأولية",
+            "passwordHint": "اتركه فارغًا للإنشاء التلقائي (8 أحرف على الأقل)",
+            "requiredFields": "البريد الإلكتروني والاسم مطلوبان",
+            "created": "تم إنشاء المستخدم",
+            "createFailed": "فشل إنشاء المستخدم",
+            "updated": "تم تحديث المستخدم",
+            "roleFailed": "فشل تغيير الدور",
+            "removed": "تمت إزالة العضو",
+            "confirmActivate": "إعادة تنشيط {{name}}؟",
+            "confirmDeactivate": "إلغاء تنشيط {{name}}؟",
+            "activated": "تمت إعادة تنشيط المستخدم",
+            "deactivated": "تم إلغاء تنشيط المستخدم",
+            "pwTooShort": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+            "pwMin": "8 أحرف على الأقل",
+            "pwReset": "تمت إعادة تعيين كلمة المرور"
+        }
+    },
+    "auth": {
+        "signup": {
+            "title": "إنشاء حسابك",
+            "fullName": "الاسم الكامل",
+            "fullNamePlaceholder": "أدخل اسمك الكامل",
+            "email": "عنوان البريد الإلكتروني",
+            "emailPlaceholder": "أدخل بريدك الإلكتروني",
+            "orgName": "اسم المؤسسة",
+            "orgNamePlaceholder": "اسم شركتك أو فريقك",
+            "password": "كلمة المرور",
+            "passwordPlaceholder": "أنشئ كلمة مرور (8 أحرف أو أكثر)",
+            "confirmPassword": "تأكيد كلمة المرور",
+            "confirmPasswordPlaceholder": "أكد كلمة المرور",
+            "submit": "إنشاء الحساب",
+            "creating": "جاري إنشاء الحساب...",
+            "alreadyHaveAccount": "لديك حساب بالفعل؟",
+            "signIn": "تسجيل الدخول",
+            "passwordMismatch": "كلمتا المرور غير متطابقتين.",
+            "passwordTooShort": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
+            "failed": "فشل التسجيل. يرجى المحاولة مرة أخرى.",
+            "requestAccess": "طلب وصول",
+            "submittingRequest": "جارٍ إرسال الطلب...",
+            "companySize": "حجم الشركة",
+            "companySizePlaceholder": "اختر حجم الشركة",
+            "size1to10": "1–10 موظفين",
+            "size11to50": "11–50 موظفاً",
+            "size51to200": "51–200 موظف",
+            "size201to500": "201–500 موظف",
+            "size500plus": "أكثر من 500 موظف",
+            "phone": "رقم الهاتف",
+            "phonePlaceholder": "رقم التواصل الخاص بك",
+            "optional": "(اختياري)",
+            "planTitle": "خطة {{name}}",
+            "trialNotice": "سيتم إنشاء حسابك بفترة تجريبية مدتها 14 يوماً. سيتواصل معك فريقنا لإتمام اشتراكك.",
+            "planFree": "مجانية",
+            "planStarter": "المبتدئة",
+            "planPro": "الاحترافية",
+            "planEnterprise": "المؤسسات",
+            "planPriceFree": "0$",
+            "planPricePro": "29.99$ شهرياً",
+            "planPriceEnterprise": "99.99$ شهرياً",
+            "badgePopular": "الأكثر شيوعاً",
+            "badgeFullPower": "القوة الكاملة",
+            "featMembers3": "حتى 3 أعضاء فريق",
+            "featMembers5": "حتى 5 أعضاء فريق",
+            "featMembers25": "حتى 25 عضو فريق",
+            "featStorage1": "1 جيجابايت تخزين",
+            "featStorage5": "5 جيجابايت تخزين",
+            "featStorage50": "50 جيجابايت تخزين",
+            "featCopilots1": "مساعد Co-Pilot واحد",
+            "featCopilots2": "مساعدا Co-Pilot اثنان",
+            "featCopilots10": "10 مساعدي Co-Pilot",
+            "featIntegrations": "تكاملات مخصصة",
+            "featUnlimited": "كل شيء غير محدود",
+            "featManager": "مدير حساب مخصص",
+            "featSla": "اتفاقية مستوى خدمة ودعم تأهيل"
+        },
+        "invite": {
+            "validating": "جاري التحقق من الدعوة...",
+            "expired": "انتهت صلاحية الدعوة",
+            "expiredDescription": "انتهت صلاحية رابط الدعوة. يرجى مطالبة مدير المؤسسة بإرسال دعوة جديدة.",
+            "invalid": "دعوة غير صالحة",
+            "invalidDescription": "رابط الدعوة غير صالح. يرجى التحقق من الرابط أو الاتصال بمدير المؤسسة.",
+            "goToLogin": "الذهاب لتسجيل الدخول",
+            "joinedTo": "تمت دعوتك للانضمام إلى",
+            "role": "الدور",
+            "completeRegistration": "إكمال التسجيل",
+            "createAccount": "أنشئ حسابك للانضمام إلى الفريق",
+            "joinTeam": "انضم للفريق",
+            "joining": "جاري الانضمام للفريق...",
+            "failed": "فشل قبول الدعوة. يرجى المحاولة مرة أخرى."
+        },
+        "signUp": "إنشاء حساب",
+        "noAccount": "ليس لديك حساب؟",
+        "login": {
+            "welcomeBack": "مرحباً بعودتك",
+            "username": "اسم المستخدم",
+            "usernamePlaceholder": "أدخل اسم المستخدم",
+            "password": "كلمة المرور",
+            "passwordPlaceholder": "أدخل كلمة المرور",
+            "forgotLink": "نسيت اسم المستخدم أو كلمة المرور؟",
+            "twoFactorCode": "رمز التحقق الثنائي",
+            "twoFactorPlaceholder": "123456",
+            "twoFactorHint": "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة.",
+            "submit": "تسجيل الدخول",
+            "verifyCode": "تحقق من الرمز",
+            "loggingIn": "جارٍ تسجيل الدخول...",
+            "invalidCredentials": "بيانات اعتماد غير صحيحة. حاول مرة أخرى.",
+            "invalid2fa": "رمز التحقق الثنائي غير صحيح. حاول مرة أخرى.",
+            "version": "الإصدار 1.0.0"
+        },
+        "forgot": {
+            "title": "نسيت كلمة المرور؟",
+            "description": "أدخل بريدك الإلكتروني وسنرسل لك رابطاً لإعادة تعيين كلمة المرور.",
+            "checkEmail": "تحقق من بريدك الإلكتروني",
+            "sentDescription": "إذا كان هناك حساب بهذا البريد الإلكتروني، فقد أرسلنا رابط إعادة تعيين كلمة المرور.",
+            "expiryNote": "ستنتهي صلاحية الرابط خلال <1>ساعة واحدة</1>. تحقق من مجلد الرسائل غير المرغوب فيها إذا لم تجده.",
+            "emailRequired": "يرجى إدخال بريدك الإلكتروني",
+            "emailInvalid": "يرجى إدخال بريد إلكتروني صحيح",
+            "networkError": "تعذر الاتصال بالخادم. حاول مرة أخرى.",
+            "submit": "إرسال رابط إعادة التعيين",
+            "sending": "جارٍ الإرسال...",
+            "backToLogin": "العودة إلى تسجيل الدخول"
+        },
+        "reset": {
+            "title": "تعيين كلمة مرور جديدة",
+            "description": "أدخل كلمة المرور الجديدة أدناه.",
+            "resettingFor": "إعادة تعيين كلمة المرور لـ {{email}}",
+            "validating": "جارٍ التحقق من رابط إعادة التعيين...",
+            "invalidTitle": "رابط إعادة تعيين غير صالح",
+            "invalidLink": "رابط إعادة التعيين غير صالح",
+            "invalidOrExpired": "رابط إعادة التعيين غير صالح أو منتهي الصلاحية",
+            "noToken": "لم يتم توفير رمز إعادة تعيين",
+            "requestNew": "طلب رابط جديد",
+            "newPassword": "كلمة المرور الجديدة",
+            "newPasswordPlaceholder": "أدخل كلمة المرور الجديدة",
+            "confirmPlaceholder": "أكد كلمة المرور الجديدة",
+            "reqLength": "8 أحرف أو أكثر",
+            "reqUppercase": "حرف كبير",
+            "reqLowercase": "حرف صغير",
+            "reqNumber": "رقم",
+            "passwordMismatch": "كلمتا المرور غير متطابقتين",
+            "meetRequirements": "يرجى استيفاء جميع متطلبات كلمة المرور",
+            "submit": "إعادة تعيين كلمة المرور",
+            "resetting": "جارٍ إعادة التعيين...",
+            "successTitle": "تمت إعادة تعيين كلمة المرور!",
+            "successDescription": "تم تحديث كلمة المرور. جارٍ التحويل إلى تسجيل الدخول...",
+            "successNote": "يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة.",
+            "failed": "فشلت إعادة تعيين كلمة المرور. حاول مرة أخرى."
+        }
+    },
     "common": {
         "welcome": "مرحباً",
         "logout": "تسجيل الخروج",
@@ -506,6 +733,46 @@
         "edit": "تعديل",
         "search": "بحث",
         "filter": "تصفية",
-        "add": "إضافة"
+        "add": "إضافة",
+        "saving": "جارٍ الحفظ...",
+        "failed": "فشل",
+        "confirm": "تأكيد",
+        "pleaseConfirm": "يرجى التأكيد",
+        "loadFailed": "فشل تحميل البيانات. يرجى المحاولة مرة أخرى.",
+        "actionFailed": "فشل تنفيذ الإجراء. يرجى المحاولة مرة أخرى."
+    },
+    "copilot": {
+        "title": "My Co-Pilot",
+        "subtitle": "Ask a question, and when you're ready the Co-Pilot drafts an action — you confirm before anything is saved.",
+        "agentName": "Co-Pilot",
+        "greeting": "Hi — I'm your Co-Pilot. Ask me anything, or request an action and I'll show you a proposal before anything is saved.",
+        "inputPlaceholder": "Ask a question or request an action…",
+        "send": "Send",
+        "thinking": "Thinking…",
+        "confirming": "Submitting…",
+        "confirmAction": "Confirm",
+        "cancelAction": "Cancel",
+        "actionConfirmed": "Action completed",
+        "actionIdempotent": "Already done (within the last 10 seconds)",
+        "actionCancelled": "Cancelled",
+        "clearChat": "Clear chat",
+        "clearChatTooltip": "Clear this conversation and start a new one",
+        "suggestions": {
+            "a": "What can you help me with?",
+            "b": "Summarize my recent activity",
+            "c": "Show me an overview"
+        },
+        "actions": {
+            "generic": "Proposed action"
+        },
+        "errors": {
+            "unknownIntent": "Unknown action type ({{type}})",
+            "invalidPayload": "Invalid action details",
+            "referenceNotFound": "Referenced {{table}} not found",
+            "unknownReferenceTable": "Unknown reference type ({{table}})",
+            "upstream": "Couldn't complete the action ({{status}}): {{message}}",
+            "bridgeException": "Action failed: {{message}}",
+            "timeout": "انتهت مهلة المساعد الآلي — جرّب سؤالاً أكثر تحديداً أو أعد المحاولة."
+        }
     }
 }

@@ -1,0 +1,110 @@
+/* MMModal.css */
+.mm-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--overlay);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-md);
+    z-index: var(--z-modal);
+    animation: mm-modal-fade 0.15s ease-out;
+}
+
+.mm-modal {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-height: calc(100vh - 2 * var(--spacing-xl));
+    display: flex;
+    flex-direction: column;
+    animation: mm-modal-rise 0.15s ease-out;
+}
+
+.mm-modal--sm {
+    max-width: 400px;
+}
+
+.mm-modal--md {
+    max-width: 560px;
+}
+
+.mm-modal--lg {
+    max-width: 760px;
+}
+
+.mm-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-bottom: 1px solid var(--border);
+}
+
+.mm-modal__title {
+    font-family: var(--heading-font);
+    font-size: 1.1rem;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.mm-modal__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    flex-shrink: 0;
+}
+
+.mm-modal__close:hover {
+    background: var(--bg-hover);
+    color: var(--text-main);
+}
+
+.mm-modal__body {
+    padding: var(--spacing-lg);
+    overflow-y: auto;
+    color: var(--text-main);
+}
+
+.mm-modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-top: 1px solid var(--border);
+}
+
+@keyframes mm-modal-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes mm-modal-rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

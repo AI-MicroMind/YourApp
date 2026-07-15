@@ -7,9 +7,9 @@
  */
 
 const { success, created, updated, deleted, notFound } = require('../responses');
-const { PrismaClient } = require('@prisma/client');
+const { getPrisma } = require('../database/client');
 
-const prisma = new PrismaClient();
+const prisma = getPrisma();
 
 /**
  * Base controller with generic CRUD operations

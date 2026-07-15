@@ -1,156 +1,439 @@
 /**
- * MicroMind V4 Executive Gold Theme
- * Central CSS variables for SDK components
- * 
- * This file consolidates all theme variables used by SDK components.
- * Import this in your main app CSS or entry point.
+ * MicroMind V4 Theme — the SINGLE SOURCE of CSS variables.
+ *
+ * Imported by client/src/main.jsx BEFORE index.css. Do not define theme tokens
+ * anywhere else (index.css holds only Tailwind directives + global element
+ * styles that CONSUME these tokens).
+ *
+ * TWO INDEPENDENT AXES on <html> (owned by contexts/ThemeContext.jsx):
+ *   data-theme   = mode:  "dark" | "light"   (day/night)
+ *   data-palette = brand: "gold" (default) | "sapphire" | "graphite" | "teal"
+ *                         | "coral" | "violet" | "mint"
+ *
+ * Gold IS the base — the two base blocks below double as the gold palette.
+ * Every other palette overrides the 16-token brand contract per mode:
+ *   --bg-page --bg-surface --bg-card --bg-input --bg-hover --bg-sidebar
+ *   --primary --primary-light --primary-bright --primary-disabled
+ *   --on-primary --primary-rgb --text-main --text-muted --border --accent-color
+ * Status colors, decorative accents, typography, spacing, z-index stay
+ * mode-level in the base blocks (palettes inherit them). B2C palettes
+ * (coral/violet/mint) additionally soften shape tokens (radius/shadows).
+ *
+ * ADDING A PALETTE: copy a [data-theme="dark"][data-palette="x"] +
+ * [data-theme="light"][data-palette="x"] pair, rename the id, adjust values,
+ * and register the id in client/src/config/themes.js (+ i18n name keys).
+ * `npm run verify` enforces the contract (scripts/check-hygiene.js).
+ *
+ * ORDER IS LOAD-BEARING: `:root`, `[data-theme]` and `[data-palette]` all have
+ * equal specificity — palette blocks must stay BELOW both base blocks.
  */
 
 /* ========================================
-   DARK MODE (Default)
+   BASE / GOLD — DARK (default) — Executive Gold
    ======================================== */
 :root,
 [data-theme="dark"] {
-    /* Background Colors */
-    --bg-page: #0F0F0F;
-    /* Deep Night */
-    --bg-surface: #1C1C1C;
-    /* Carbon */
+    /* Backgrounds */
+    --bg-page: #0F0F0F;          /* Deep Night */
+    --bg-surface: #1C1C1C;       /* Carbon */
     --bg-card: #1C1C1C;
-    /* Card background */
     --bg-input: #0F0F0F;
-    /* Input backgrounds */
     --bg-hover: #262626;
-    /* Hover state */
+    --bg-sidebar: var(--bg-page);   /* sidebar chrome (light mode uses surface) */
 
-    /* Text Colors */
-    --text-primary: #F2F3EC;
-    /* Bone White - Primary text */
-    --text-secondary: #CCCCCC;
-    /* Light Grey - Secondary text */
-    --text-muted: #888888;
-    /* Tech Grey - Muted text */
-    --text-main: #F2F3EC;
-    /* Alias for primary */
+    /* Brand ramp */
+    --primary: #E0AA3E;          /* Executive Gold */
+    --primary-light: #F5C451;    /* Gradient companion + solid hover */
+    --primary-bright: #FFD700;   /* Brightest gradient stop */
+    --primary-disabled: #ccaa44; /* Loading / disabled */
+    --on-primary: #000000;       /* Text/icon color on a primary background */
+    --primary-rgb: 224, 170, 62; /* For rgba(var(--primary-rgb), α) tints */
 
-    /* Border Colors */
-    --border: #333333;
-    /* Subtle Grey */
-    --border-color: #333333;
-    /* Alias */
+    /* Text */
+    --text-main: #F2F3EC;        /* Bone White */
+    --text-muted: #888888;       /* Tech Grey */
 
-    /* Brand Colors */
-    --primary: #E0AA3E;
-    /* Executive Gold */
-    --primary-color: #E0AA3E;
-    /* Alias */
+    /* Border */
+    --border: #333333;           /* Subtle Grey */
 
-    /* Semantic Colors */
-    --success-color: #10B981;
-    /* Green for success states */
-    --warning-color: #F59E0B;
-    /* Amber for warnings */
-    --danger-color: #EF4444;
-    /* Red for errors/danger */
-    --info-color: #3B82F6;
-    /* Blue for info */
+    /* Legacy map — aliases that keep older class names working */
+    --primary-color: var(--primary);
+    --secondary-color: var(--bg-surface);
+    --bg-color: var(--bg-page);
+    --card-bg: var(--bg-surface);
+    --text-primary: var(--text-main);
+    --text-secondary: var(--text-muted);
+    --border-color: var(--border);
+
+    /* Semantic */
     --accent-color: #2CA58D;
-    /* Teal accent */
+    --danger-color: #EF4444;
+    --danger-rgb: 239, 68, 68;
+    --warning-color: #F59E0B;
+    --warning-rgb: 245, 158, 11;
+    --success-color: #10B981;
+    --success-rgb: 16, 185, 129;
+    --info-color: #3B82F6;
+    --info-rgb: 59, 130, 246;
 
-    /* Border Radius */
+    /* Decorative accents (feature-card highlights etc.) */
+    --accent-emerald: #34D399;
+    --accent-emerald-rgb: 52, 211, 153;
+    --accent-rose: #FB7185;
+    --accent-rose-rgb: 251, 113, 133;
+
+    /* Typography */
+    --font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+    --heading-font: 'Outfit', sans-serif;
+    --font-primary: var(--font-family);
+    --font-heading: var(--heading-font);
+    --font-mono: 'Fira Code', 'Courier New', monospace;
+
+    /* Radius / Spacing */
     --radius-sm: 4px;
     --radius-md: 8px;
     --radius-lg: 12px;
-
-    /* Spacing */
     --spacing-xs: 0.25rem;
-    /* 4px */
     --spacing-sm: 0.5rem;
-    /* 8px */
     --spacing-md: 1rem;
-    /* 16px */
     --spacing-lg: 1.5rem;
-    /* 24px */
     --spacing-xl: 2rem;
-    /* 32px */
 
-    /* Typography */
-    --font-primary: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-heading: 'Outfit', sans-serif;
-    --font-mono: 'Fira Code', 'Courier New', monospace;
-
-    /* Shadows */
+    /* Shadows & overlays */
     --shadow-sm: none;
     --shadow-md: none;
     --shadow-lg: none;
+    --shadow-drawer: -10px 0 25px rgba(0, 0, 0, 0.7);
+    --overlay: rgba(0, 0, 0, 0.6);
 
-    /* Z-Index Layers */
+    /* Z-Index */
     --z-dropdown: 1000;
     --z-modal: 2000;
     --z-toast: 3000;
 }
 
 /* ========================================
-   LIGHT MODE
+   BASE / GOLD — LIGHT (ivory + deep gold)
+   The former teal light theme lives on as [data-palette="teal"].
    ======================================== */
 [data-theme="light"] {
-    /* Background Colors */
-    --bg-page: #FFFFFF;
-    /* Pure White */
+    /* Backgrounds (warm ivory) */
+    --bg-page: #FAF7F0;          /* Ivory — subtle warm tint so white cards pop */
     --bg-surface: #FFFFFF;
-    /* White */
     --bg-card: #FFFFFF;
-    /* Card background */
-    --bg-input: #F9FAFB;
-    /* Light Grey Input */
-    --bg-hover: #F3F4F6;
-    /* Light Hover */
+    --bg-input: #F5F0E6;         /* Warm sand */
+    --bg-hover: #F5F0E6;
+    --bg-sidebar: var(--bg-surface);
 
-    /* Text Colors */
-    --text-primary: #000000;
-    /* Pure Black */
-    --text-secondary: #374151;
-    /* Grey 700 */
-    --text-muted: #6B7280;
-    /* Grey 500 */
-    --text-main: #000000;
-    /* Alias for primary */
+    /* Brand ramp (deep gold — readable on white) */
+    --primary: #A16207;          /* Deep Gold (amber 700) */
+    --primary-light: #854D0E;    /* Darker gold — gradient depth + solid hover */
+    --primary-bright: #CA8A04;   /* Vivid gold — brightest gradient stop */
+    --primary-disabled: #C5A05C; /* Muted gold — loading/disabled */
+    --on-primary: #FFFFFF;
+    --primary-rgb: 161, 98, 7;
 
-    /* Border Colors */
-    --border: #E5E5E5;
-    /* Light Grey Border */
-    --border-color: #E5E5E5;
-    /* Alias */
+    /* Text (warm stone) */
+    --text-main: #1C1917;        /* Stone 900 */
+    --text-muted: #7A7368;       /* Warm grey */
 
-    /* Brand Colors */
-    --primary: #E0AA3E;
-    /* Executive Gold (darker for contrast) */
-    --primary-color: #E0AA3E;
-    /* Alias */
+    /* Border */
+    --border: #E7E0D2;           /* Sand 200 */
 
-    /* Semantic Colors */
-    --success-color: #16A34A;
-    /* Green 600 */
-    --warning-color: #D97706;
-    /* Amber 600 */
-    --danger-color: #DC2626;
-    /* Red 600 */
-    --info-color: #2563EB;
-    /* Blue 600 */
-    --accent-color: #0D9488;
-    /* Teal 600 */
+    /* Legacy map — light overrides */
+    --text-secondary: #44403C;   /* Stone 700 — richer hierarchy than muted */
 
-    /* Shadows - Light mode has shadows */
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    /* Semantic */
+    --accent-color: #0F766E;     /* Teal 700 — accent (gold is the primary) */
+    --danger-color: #DC2626;     /* Red 600 */
+    --danger-rgb: 220, 38, 38;
+    --warning-color: #D97706;    /* Amber 600 */
+    --warning-rgb: 217, 119, 6;
+    --success-color: #16A34A;    /* Green 600 */
+    --success-rgb: 22, 163, 74;
+    --info-color: #2563EB;       /* Blue 600 */
+    --info-rgb: 37, 99, 235;
+
+    /* Decorative accents — darker shades for light backgrounds */
+    --accent-emerald: #059669;   /* Emerald 600 */
+    --accent-emerald-rgb: 5, 150, 105;
+    --accent-rose: #E11D48;      /* Rose 600 */
+    --accent-rose-rgb: 225, 29, 72;
+
+    /* Shadows & overlays (soft, warm-tinted) */
+    --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(28, 25, 23, 0.07), 0 2px 4px -2px rgba(28, 25, 23, 0.05);
+    --shadow-lg: 0 10px 15px -3px rgba(28, 25, 23, 0.08), 0 4px 6px -4px rgba(28, 25, 23, 0.04);
+    --shadow-drawer: -10px 0 25px rgba(28, 25, 23, 0.15);
+    --overlay: rgba(28, 25, 23, 0.45);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   PALETTES — each defines the 16-token brand contract for both modes.
+   Keep these BELOW the base blocks (equal specificity; order decides).
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ───────── SAPPHIRE (B2B — enterprise, fintech, IT) ───────── */
+[data-theme="dark"][data-palette="sapphire"] {
+    --bg-page: #0A1017;
+    --bg-surface: #141D2B;
+    --bg-card: #141D2B;
+    --bg-input: #0A1017;
+    --bg-hover: #1B2637;
+    --bg-sidebar: var(--bg-page);
+    --primary: #5B9BFF;
+    --primary-light: #7DB0FF;
+    --primary-bright: #9CC3FF;
+    --primary-disabled: #4A6FA8;
+    --on-primary: #071022;
+    --primary-rgb: 91, 155, 255;
+    --text-main: #E8EDF4;
+    --text-muted: #7D8B9D;
+    --border: #253347;
+    --accent-color: #22D3EE;
+}
+
+[data-theme="light"][data-palette="sapphire"] {
+    --bg-page: #F7F9FC;
+    --bg-surface: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-input: #EEF3F9;
+    --bg-hover: #EEF3F9;
+    --bg-sidebar: var(--bg-surface);
+    --primary: #2563EB;
+    --primary-light: #1D4ED8;
+    --primary-bright: #3B82F6;
+    --primary-disabled: #93B4E8;
+    --on-primary: #FFFFFF;
+    --primary-rgb: 37, 99, 235;
+    --text-main: #0F1B2D;
+    --text-muted: #5D6B7E;
+    --border: #DFE6EF;
+    --accent-color: #0891B2;
+    --text-secondary: #334155;
+}
+
+/* ───────── GRAPHITE (B2B — dev tools, minimal SaaS) ───────── */
+[data-theme="dark"][data-palette="graphite"] {
+    --bg-page: #121214;
+    --bg-surface: #1C1C21;
+    --bg-card: #1C1C21;
+    --bg-input: #121214;
+    --bg-hover: #26262C;
+    --bg-sidebar: var(--bg-page);
+    --primary: #7B86E2;
+    --primary-light: #939CE9;
+    --primary-bright: #ABB3F0;
+    --primary-disabled: #5A6299;
+    --on-primary: #101019;
+    --primary-rgb: 123, 134, 226;
+    --text-main: #EDEDEF;
+    --text-muted: #82828B;
+    --border: #2C2C33;
+    --accent-color: #34D399;
+}
+
+[data-theme="light"][data-palette="graphite"] {
+    --bg-page: #FAFAFB;
+    --bg-surface: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-input: #F1F1F3;
+    --bg-hover: #F1F1F3;
+    --bg-sidebar: var(--bg-surface);
+    --primary: #5A65C9;
+    --primary-light: #4753B8;
+    --primary-bright: #6E79DD;
+    --primary-disabled: #A9AFDE;
+    --on-primary: #FFFFFF;
+    --primary-rgb: 90, 101, 201;
+    --text-main: #18181B;
+    --text-muted: #6E6E76;
+    --border: #E4E4E7;
+    --accent-color: #059669;
+    --text-secondary: #3F3F46;
+}
+
+/* ───────── TEAL "Operatives" (B2B — ops, logistics, field teams)
+   Light = the v1.2 default light theme, preserved verbatim. ───────── */
+[data-theme="dark"][data-palette="teal"] {
+    --bg-page: #0B1416;
+    --bg-surface: #132326;
+    --bg-card: #132326;
+    --bg-input: #0B1416;
+    --bg-hover: #1A2F33;
+    --bg-sidebar: var(--bg-page);
+    --primary: #22D3EE;
+    --primary-light: #67E8F9;
+    --primary-bright: #A5F3FC;
+    --primary-disabled: #1A8FA3;
+    --on-primary: #062E33;
+    --primary-rgb: 34, 211, 238;
+    --text-main: #ECF6F7;
+    --text-muted: #7C9DA3;
+    --border: #1F3A3F;
+    --accent-color: #F59E0B;
+}
+
+[data-theme="light"][data-palette="teal"] {
+    --bg-page: #F8FAFC;          /* Slate 50 */
+    --bg-surface: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-input: #F1F5F9;         /* Slate 100 */
+    --bg-hover: #F1F5F9;
+    --bg-sidebar: var(--bg-surface);
+    --primary: #0891B2;          /* Operatives Teal (Cyan 600) */
+    --primary-light: #0E7490;    /* Darker teal — gradient depth + solid hover */
+    --primary-bright: #22D3EE;   /* Bright cyan — brightest gradient stop */
+    --primary-disabled: #6BA9B8; /* Muted teal — loading/disabled */
+    --on-primary: #FFFFFF;
+    --primary-rgb: 8, 145, 178;
+    --text-main: #0F172A;        /* Slate 900 */
+    --text-muted: #64748B;       /* Slate 500 */
+    --border: #E2E8F0;           /* Slate 200 */
+    --accent-color: #D97706;     /* Amber 600 */
+    --text-secondary: #334155;   /* Slate 700 */
+}
+
+/* ───────── CORAL SUNSET (B2C — commerce, lifestyle, social) ───────── */
+[data-theme="dark"][data-palette="coral"] {
+    --bg-page: #1D1412;
+    --bg-surface: #2A1B17;
+    --bg-card: #2A1B17;
+    --bg-input: #1D1412;
+    --bg-hover: #35231E;
+    --bg-sidebar: var(--bg-page);
+    --primary: #FF7A64;
+    --primary-light: #FF937F;
+    --primary-bright: #FFAD9C;
+    --primary-disabled: #B25A4C;
+    --on-primary: #2A120C;
+    --primary-rgb: 255, 122, 100;
+    --text-main: #FCEEE9;
+    --text-muted: #A08B84;
+    --border: #402923;
+    --accent-color: #FFB020;
+}
+
+[data-theme="light"][data-palette="coral"] {
+    --bg-page: #FFF7F4;
+    --bg-surface: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-input: #FBEEE8;
+    --bg-hover: #FBEEE8;
+    --bg-sidebar: var(--bg-surface);
+    --primary: #F4573F;
+    --primary-light: #D83E28;
+    --primary-bright: #FF7A64;
+    --primary-disabled: #F0A79A;
+    --on-primary: #FFFFFF;
+    --primary-rgb: 244, 87, 63;
+    --text-main: #29201C;
+    --text-muted: #8C7F79;
+    --border: #F3E2DA;
+    --accent-color: #F59E0B;
+    --text-secondary: #57534E;
+}
+
+/* ───────── VIOLET POP (B2C — creator, media, entertainment) ───────── */
+[data-theme="dark"][data-palette="violet"] {
+    --bg-page: #140F1E;
+    --bg-surface: #1F1731;
+    --bg-card: #1F1731;
+    --bg-input: #140F1E;
+    --bg-hover: #292040;
+    --bg-sidebar: var(--bg-page);
+    --primary: #A78BFA;
+    --primary-light: #BBA4FB;
+    --primary-bright: #D0BFFD;
+    --primary-disabled: #7A66B8;
+    --on-primary: #1D1040;
+    --primary-rgb: 167, 139, 250;
+    --text-main: #F1ECFA;
+    --text-muted: #9187A6;
+    --border: #322847;
+    --accent-color: #F472B6;
+}
+
+[data-theme="light"][data-palette="violet"] {
+    --bg-page: #FBFAFF;
+    --bg-surface: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-input: #F3F0FB;
+    --bg-hover: #F3F0FB;
+    --bg-sidebar: var(--bg-surface);
+    --primary: #7C3AED;
+    --primary-light: #6D28D9;
+    --primary-bright: #8B5CF6;
+    --primary-disabled: #BBA6E8;
+    --on-primary: #FFFFFF;
+    --primary-rgb: 124, 58, 237;
+    --text-main: #211A33;
+    --text-muted: #6F6785;
+    --border: #E9E5F5;
+    --accent-color: #DB2777;
+    --text-secondary: #4C4368;
+}
+
+/* ───────── MINT FRESH (B2C — health, wellness, fitness) ───────── */
+[data-theme="dark"][data-palette="mint"] {
+    --bg-page: #0D1512;
+    --bg-surface: #16241D;
+    --bg-card: #16241D;
+    --bg-input: #0D1512;
+    --bg-hover: #1E2F27;
+    --bg-sidebar: var(--bg-page);
+    --primary: #34D399;
+    --primary-light: #5EE0AF;
+    --primary-bright: #8CEBC6;
+    --primary-disabled: #2A9770;
+    --on-primary: #062D1F;
+    --primary-rgb: 52, 211, 153;
+    --text-main: #E9F5EE;
+    --text-muted: #7E9689;
+    --border: #23392E;
+    --accent-color: #38BDF8;
+}
+
+[data-theme="light"][data-palette="mint"] {
+    --bg-page: #F4FBF7;
+    --bg-surface: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-input: #E9F4EE;
+    --bg-hover: #E9F4EE;
+    --bg-sidebar: var(--bg-surface);
+    --primary: #059669;
+    --primary-light: #047857;
+    --primary-bright: #10B981;
+    --primary-disabled: #8CC7B2;
+    --on-primary: #FFFFFF;
+    --primary-rgb: 5, 150, 105;
+    --text-main: #14211B;
+    --text-muted: #66796E;
+    --border: #DCEDE3;
+    --accent-color: #0284C7;
+    --text-secondary: #3F5249;
 }
 
 /* ========================================
-   UTILITY: Gold Gradient (For Buttons)
+   B2C SHAPE LANGUAGE — rounder, softer
+   (applies in both modes; sits after the light base on purpose)
+   ======================================== */
+[data-palette="coral"],
+[data-palette="violet"],
+[data-palette="mint"] {
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.10);
+}
+
+/* ========================================
+   UTILITY: Brand Gradient (theme-aware)
    ======================================== */
 .gold-gradient {
-    background: linear-gradient(135deg, #FFD700 0%, #E0AA3E 100%);
+    background: linear-gradient(135deg, var(--primary-bright) 0%, var(--primary) 100%);
 }
 
 /* ========================================

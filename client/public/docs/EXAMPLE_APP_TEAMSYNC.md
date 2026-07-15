@@ -1,6 +1,6 @@
 # 🔗 TeamSync — Example App
 
-> **Built with:** MicroMind Base SAAS Template v1.0  
+> **Built with:** YourApp by MicroMind v1.0  
 > **Build time:** ~4 hours using AI-assisted development  
 > **Theme:** Executive Gold (Dark Mode)
 
@@ -8,7 +8,7 @@
 
 ## Overview
 
-TeamSync is a full-featured **Project & Task Management** application built entirely on the MicroMind Base Template. It demonstrates how every core module can be extended into a production-ready SAAS product.
+TeamSync is a full-featured **Project & Task Management** application built entirely on the YourApp by MicroMind. It demonstrates how every core module can be extended into a production-ready SAAS product.
 
 ## Features Used
 

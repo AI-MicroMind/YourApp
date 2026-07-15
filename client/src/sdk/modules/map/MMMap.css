@@ -18,11 +18,11 @@
 /* Cleanup Leaflet Links */
 .leaflet-control-attribution {
     background: rgba(0, 0, 0, 0.5) !important;
-    color: #aaa !important;
+    color: var(--text-muted) !important;
 }
 
 .leaflet-control-attribution a {
-    color: #ccc !important;
+    color: var(--text-secondary) !important;
 }
 
 /* Popup Customization */

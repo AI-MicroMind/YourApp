@@ -1,13 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/assets/logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MicroMind Base Template</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/assets/logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YourApp by MicroMind</title>
+
+  <!-- Apply the saved theme BEFORE first paint to avoid a flash of the wrong theme (FOUC).
+       Two axes: data-theme = dark/light mode, data-palette = brand family.
+       A legacy 'light' theme without a stored palette means the v1.2 teal look. -->
+  <script>
+    try {
+      var mode = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+      var palette = localStorage.getItem('palette') || (mode === 'light' ? 'teal' : 'gold');
+      document.documentElement.setAttribute('data-theme', mode);
+      document.documentElement.setAttribute('data-palette', palette);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.documentElement.setAttribute('data-palette', 'gold');
+    }
+  </script>
+
+  <!-- Brand typography: Inter (body) + Outfit (headings). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
 </html>

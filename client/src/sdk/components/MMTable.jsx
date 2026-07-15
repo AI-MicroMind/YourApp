@@ -15,7 +15,8 @@ const MMTable = ({
     renderRow,
     isLoading = false,
     emptyMessage = "No data available",
-    className = ''
+    className = '',
+    ...props
 }) => {
 
     if (isLoading) {
@@ -27,7 +28,7 @@ const MMTable = ({
     }
 
     return (
-        <div className={`mm-table-container ${className}`}>
+        <div className={`mm-table-container ${className}`} {...props}>
             <table className="mm-table">
                 <thead>
                     <tr>

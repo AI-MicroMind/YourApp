@@ -1,4 +1,4 @@
-# Contributing to MicroMind Base SAAS Template
+# Contributing to YourApp by MicroMind
 
 Thank you for your interest in contributing! This guide will help you get started.
 
@@ -6,31 +6,28 @@ Thank you for your interest in contributing! This guide will help you get starte
 
 ## 🏗️ Development Setup
 
-1. **Fork** the repository on GitHub
-2. **Clone** your fork:
+The template is distributed as a **folder copy** — there is no public git repository. To work on template improvements:
+
+1. **Copy** the template folder to a fresh working directory (keep it pristine — do **not** run `init-app.js` on a copy you intend to contribute from; that script strips template-internal files)
+
+2. **Install dependencies** (from the folder root):
 
    ```bash
-   git clone https://github.com/YOUR-USERNAME/base-template.git
-   cd MicroMind-Base-Template
+   npm run setup
    ```
 
-3. **Install dependencies:**
+3. **Set up environment:** Copy `server/.env.example` to `server/.env` and configure `DATABASE_URL` and a 32+ character `JWT_SECRET`
+
+4. **Initialize the database:**
 
    ```bash
-   cd client && npm install
-   cd ../server && npm install
+   npm run db:setup
    ```
 
-4. **Set up environment:** Copy `server/.env.example` to `server/.env` and configure
-
-5. **Run the app:**
+5. **Run the app** (server :3000 + client :5173 together):
 
    ```bash
-   # Terminal 1
-   cd server && npm run dev
-
-   # Terminal 2
-   cd client && npm run dev
+   npm run dev
    ```
 
 ---
@@ -39,39 +36,29 @@ Thank you for your interest in contributing! This guide will help you get starte
 
 ### Reporting Bugs
 
-- Search [existing issues](https://github.com/aimicromind/base-template/issues) first
+- Report on [Discord](https://discord.gg/aimicromind) or to the MicroMind support email
 - Include steps to reproduce, expected vs actual behavior
-- Include browser/Node.js/OS version info
+- Include browser/Node.js/OS version info and the template version from `template.manifest.json` (or `app.meta.json` in an initialized app)
 
 ### Suggesting Features
 
-- Open a [GitHub Discussion](https://github.com/aimicromind/base-template/discussions) first
+- Raise it on [Discord](https://discord.gg/aimicromind) first
 - Explain the use case and why it belongs in the base template
 - Feature requests that are app-specific (not template-generic) may be declined
 
-### Submitting Pull Requests
+### Submitting Changes
 
-1. Create a branch from `main`:
-
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-
-2. Make your changes following the code style guidelines below
-3. Test your changes:
+1. Make your changes in your working copy following the code style guidelines below
+2. Test your changes:
 
    ```bash
-   # Ensure both client and server start without errors
+   npm run verify               # Six-check integrity gate — must exit 0
+   npm run release-check        # Fresh-copy install/build/boot gate
    cd client && npm run build   # Verify production build
    ```
 
-4. Commit with a clear message:
-
-   ```bash
-   git commit -m "feat: add widget component to SDK"
-   ```
-
-5. Push and open a PR against `main`
+3. If you edited root documentation, run `npm run sync-docs` so `client/public/docs/` stays in sync
+4. Share the change set (patch/zip + a clear description) with the MicroMind team via Discord or the support email
 
 ---
 
@@ -133,17 +120,19 @@ Thank you for your interest in contributing! This guide will help you get starte
 
 ---
 
-## 🔍 Pull Request Checklist
+## 🔍 Submission Checklist
 
 Before submitting, verify:
 
 - [ ] App starts without console errors (both client and server)
+- [ ] `npm run verify` exits 0 (preflight, template integrity, i18n, .env.example completeness, hygiene, docs sync)
 - [ ] `npm run build` succeeds in the client directory
 - [ ] All 5 locale files are updated if you added user-facing text
 - [ ] RTL layout is not broken (test with Arabic locale)
 - [ ] No hardcoded strings — all text uses `t('key')` translation
 - [ ] No secrets or credentials in the code
-- [ ] CSS follows the Executive Gold design system
+- [ ] New environment variables are documented in `server/.env.example`
+- [ ] CSS follows the Executive Gold design system (tokens from `client/src/sdk/styles/theme.css` only)
 
 ---
 
@@ -155,7 +144,6 @@ By contributing, you agree that your contributions will be licensed under the **
 
 ## 💬 Questions?
 
-- 💬 **[Discord](https://discord.gg/aimicromind)** — Chat with the team
-- 💡 **[GitHub Discussions](https://github.com/aimicromind/base-template/discussions)** — Ask questions
+- 💬 **[Discord](https://discord.gg/aimicromind)** — Chat with the team, ask questions
 
 Thank you for helping improve MicroMind! 🚀

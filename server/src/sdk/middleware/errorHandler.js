@@ -6,7 +6,7 @@
  * @module sdk/middleware/errorHandler
  */
 
-const { APIError } = require('../responses/error');
+const { APIError, statusLabel } = require('../responses/error');
 
 /**
  * Central error handling middleware
@@ -26,6 +26,7 @@ function errorHandler(err, req, res, next) {
     if (err instanceof APIError) {
         return res.status(err.statusCode).json({
             success: false,
+            error: statusLabel(err.statusCode),
             message: err.message,
             errors: err.errors,
             timestamp: new Date().toISOString(),
@@ -42,6 +43,7 @@ function errorHandler(err, req, res, next) {
     if (err.name === 'ValidationError') {
         return res.status(422).json({
             success: false,
+            error: statusLabel(422),
             message: 'Validation failed',
             errors: err.errors || err.message,
             timestamp: new Date().toISOString()
@@ -52,6 +54,7 @@ function errorHandler(err, req, res, next) {
     if (err.name === 'JsonWebTokenError') {
         return res.status(401).json({
             success: false,
+            error: statusLabel(401),
             message: 'Invalid token',
             timestamp: new Date().toISOString()
         });
@@ -60,6 +63,7 @@ function errorHandler(err, req, res, next) {
     if (err.name === 'TokenExpiredError') {
         return res.status(401).json({
             success: false,
+            error: statusLabel(401),
             message: 'Token expired',
             timestamp: new Date().toISOString()
         });
@@ -68,6 +72,7 @@ function errorHandler(err, req, res, next) {
     // Handle unknown errors (500)
     return res.status(500).json({
         success: false,
+        error: statusLabel(500),
         message: process.env.NODE_ENV === 'production'
             ? 'Internal server error'
             : err.message,
@@ -95,6 +100,7 @@ function handlePrismaError(err, res) {
 
     return res.status(error.status).json({
         success: false,
+        error: statusLabel(error.status),
         message: error.message,
         timestamp: new Date().toISOString(),
         ...(process.env.NODE_ENV === 'development' && {
@@ -111,6 +117,7 @@ function handlePrismaError(err, res) {
 function notFoundHandler(req, res) {
     return res.status(404).json({
         success: false,
+        error: statusLabel(404),
         message: `Route ${req.method} ${req.path} not found`,
         timestamp: new Date().toISOString()
     });

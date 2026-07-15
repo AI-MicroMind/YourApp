@@ -1,0 +1,273 @@
+/* SmartChart styling — uses theme CSS variables (dark + light). */
+
+.smart-chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+    box-shadow: var(--shadow-md, 0 10px 30px rgba(0, 0, 0, 0.3));
+}
+
+.smart-chart-card:hover {
+    border-color: rgba(var(--primary-rgb), 0.5);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    transform: translateY(-4px);
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+}
+
+.chart-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.chart-type-tag {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--primary);
+    letter-spacing: 0.2em;
+    opacity: 0.9;
+}
+
+.chart-main-title {
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin: 0;
+    text-transform: capitalize;
+    letter-spacing: -0.01em;
+}
+
+.chart-actions-hud {
+    display: flex;
+    gap: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.smart-chart-card:hover .chart-actions-hud {
+    opacity: 1;
+}
+
+.chart-action-btn {
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-page);
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.chart-action-btn:hover {
+    color: var(--primary);
+    border-color: var(--primary);
+    background-color: rgba(var(--primary-rgb), 0.08);
+}
+
+.chart-body-canvas {
+    flex-grow: 1;
+    min-height: 0;
+    position: relative;
+}
+
+/* Recharts overrides */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+    stroke: var(--border);
+    stroke-opacity: 0.4;
+}
+
+.recharts-text {
+    fill: var(--text-muted);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.recharts-legend-item-text {
+    color: var(--text-muted) !important;
+    font-size: 11px !important;
+}
+
+.table-visualization-container {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    border-radius: 0.75rem;
+    border: 1px solid var(--border);
+    background-color: var(--bg-page);
+}
+
+.viz-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.75rem;
+}
+
+.viz-table th {
+    background-color: var(--bg-hover);
+    color: var(--primary);
+    text-align: left;
+    padding: 1rem;
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    position: sticky;
+    top: 0;
+    border-bottom: 2px solid rgba(var(--primary-rgb), 0.3);
+    z-index: 10;
+}
+
+.viz-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    transition: all 0.2s;
+}
+
+.viz-table tr:hover td {
+    background-color: rgba(var(--primary-rgb), 0.05);
+    color: var(--text-main);
+}
+
+.viz-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Fullscreen modal */
+.chart-fullscreen-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: var(--overlay);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    animation: scModalFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fullscreen-modal-content {
+    width: 95%;
+    height: 90%;
+    max-width: 1600px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 3rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+    animation: scModalSlide 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-close-fullscreen {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1.25rem;
+    background: var(--bg-hover);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+.btn-close-fullscreen:hover {
+    background: var(--primary);
+    color: var(--on-primary);
+    transform: rotate(90deg) scale(1.1);
+    border-color: var(--primary);
+}
+
+@keyframes scModalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scModalSlide {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Kebab menu */
+.chart-kebab-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 180px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 4px;
+    z-index: 100;
+    box-shadow: var(--shadow-lg, 0 12px 40px rgba(0, 0, 0, 0.4));
+    animation: scMenuSlideIn 0.15s ease-out;
+}
+
+.chart-kebab-menu button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.chart-kebab-menu button:hover {
+    background: rgba(var(--primary-rgb), 0.1);
+    color: var(--primary);
+}
+
+.chart-kebab-divider {
+    height: 1px;
+    margin: 4px 6px;
+    background: var(--border);
+}
+
+.chart-kebab-menu button.chart-kebab-destructive:hover {
+    background: rgba(var(--danger-rgb), 0.12);
+    color: var(--danger-color, #ef4444);
+}
+
+@keyframes scMenuSlideIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}

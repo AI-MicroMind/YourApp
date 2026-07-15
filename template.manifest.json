@@ -1,0 +1,75 @@
+{
+    "name": "YourApp by MicroMind — Base Template",
+    "version": "1.4.0",
+    "description": "Machine-readable manifest of PROTECTED template assets. `npm run verify` (scripts/verify-template.js) fails if any of these are missing. When building a new app on this template, DO NOT delete protected paths, pages, SDKs, or core navigation items.",
+    "protectedPaths": [
+        "client/src/sdk",
+        "server/src/sdk",
+        "client/src/config/navigation.js",
+        "client/src/services/api.js",
+        "client/src/services/appService.js",
+        "server/src/routes/app.js",
+        "server/src/routes/ai.js",
+        "server/src/routes/auth.js",
+        "server/src/routes/organization.js",
+        "server/src/routes/dashboards.js",
+        "server/src/routes/copilot.js",
+        "server/src/controllers/copilotController.js",
+        "server/src/services/copilotBridge.js",
+        "server/src/services/copilotIntentRegistry.js",
+        "server/src/services/micromindService.js",
+        "server/src/config/micromind.js",
+        "server/src/controllers/aiController.js",
+        "server/src/controllers/dashboardController.js",
+        "server/src/reports/registry.js",
+        "client/src/contexts/ToastContext.jsx",
+        "client/src/utils/exportMarkdownToExcel.js",
+        "client/src/utils/numberCoercion.js",
+        "client/src/services/dashboardService.js",
+        "client/src/services/authService.js",
+        "client/src/services/organizationService.js",
+        ".ai/constitution.md",
+        ".ai/blueprint",
+        ".ai/blueprint/README.md",
+        ".claude/skills"
+    ],
+    "protectedPages": [
+        "client/src/pages/CoPilotsPage.jsx",
+        "client/src/pages/CoPilotChat.jsx",
+        "client/src/pages/DocumentsLibrary.jsx",
+        "client/src/pages/DashboardsPage.jsx",
+        "client/src/pages/DashboardDetailPage.jsx",
+        "client/src/components/analytics/SmartChart.jsx",
+        "client/src/pages/ReportBotPage.jsx",
+        "client/src/pages/ReportBotChat.jsx",
+        "client/src/pages/ReportsPage.jsx",
+        "client/src/components/ReportsExplorer.jsx",
+        "client/src/pages/SettingsPage.jsx",
+        "client/src/components/Sidebar.jsx"
+    ],
+    "sdkBarrels": [
+        "client/src/sdk/index.js",
+        "server/src/sdk/index.js"
+    ],
+    "coreNavIds": [
+        "home",
+        "copilots",
+        "documents",
+        "dashboards",
+        "report-bot",
+        "reports-explorer",
+        "documentation",
+        "campus"
+    ],
+    "navConfig": "client/src/config/navigation.js",
+    "locales": {
+        "dir": "client/src/locales",
+        "files": [
+            "en.json",
+            "ar.json",
+            "fr.json",
+            "de.json",
+            "sw.json"
+        ]
+    }
+}

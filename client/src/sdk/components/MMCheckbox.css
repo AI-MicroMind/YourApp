@@ -30,20 +30,20 @@
     align-items: center;
     justify-content: center;
     transition: all 0.2s;
-    color: #000;
+    color: var(--on-primary);
 }
 
 .mm-checkbox-input:checked+.mm-checkbox-box {
-    background: var(--primary, #E0AA3E);
-    border-color: var(--primary, #E0AA3E);
+    background: var(--primary);
+    border-color: var(--primary);
 }
 
 .mm-checkbox-input:focus+.mm-checkbox-box {
-    box-shadow: 0 0 0 2px rgba(224, 170, 62, 0.2);
+    box-shadow: 0 0 0 2px rgba(var(--primary-rgb), 0.2);
 }
 
 .mm-checkbox-wrapper:hover:not(.disabled) .mm-checkbox-box {
-    border-color: var(--primary, #E0AA3E);
+    border-color: var(--primary);
 }
 
 .mm-checkbox-label {

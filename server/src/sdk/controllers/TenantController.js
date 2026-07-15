@@ -8,9 +8,9 @@
  */
 
 const { success, created, updated, deleted, notFound, serverError } = require('../responses');
-const { PrismaClient } = require('@prisma/client');
+const { getPrisma } = require('../database/client');
 
-const prisma = new PrismaClient();
+const prisma = getPrisma();
 
 /**
  * Base controller for tenant-scoped resources

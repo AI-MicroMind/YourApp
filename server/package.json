@@ -1,13 +1,17 @@
 {
-    "name": "micromind-base-template-server",
-    "version": "1.0.0",
-    "description": "MicroMind Base SAAS Template - Backend",
+    "name": "yourapp-by-micromind-server",
+    "version": "1.4.0",
+    "description": "YourApp by MicroMind - Backend",
     "main": "src/index.js",
+    "engines": {
+        "node": ">=18.18"
+    },
     "scripts": {
         "start": "node src/index.js",
         "dev": "nodemon src/index.js",
         "prisma:generate": "prisma generate",
         "prisma:migrate": "prisma migrate dev",
+        "prisma:deploy": "prisma migrate deploy",
         "prisma:seed": "node prisma/seed.js",
         "prisma:studio": "prisma studio"
     },
@@ -15,12 +19,24 @@
         "seed": "node prisma/seed.js"
     },
     "dependencies": {
-        "express": "^4.18.2",
+        "@aws-sdk/client-s3": "^3.700.0",
+        "@aws-sdk/s3-request-presigner": "^3.700.0",
+        "@prisma/client": "^5.7.0",
+        "axios": "^1.7.9",
+        "bcrypt": "^5.1.1",
         "cors": "^2.8.5",
         "dotenv": "^16.3.1",
-        "bcrypt": "^5.1.1",
+        "exceljs": "^4.4.0",
+        "express": "^4.18.2",
+        "helmet": "^7.2.0",
         "jsonwebtoken": "^9.0.2",
-        "@prisma/client": "^5.7.0"
+        "multer": "^1.4.5-lts.1",
+        "nodemailer": "^6.9.16",
+        "qrcode": "^1.5.4",
+        "resend": "^6.9.2",
+        "sharp": "^0.33.5",
+        "speakeasy": "^2.0.0",
+        "xlsx": "^0.18.5"
     },
     "devDependencies": {
         "nodemon": "^3.0.2",

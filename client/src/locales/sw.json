@@ -10,12 +10,7 @@
         "reportsExplorer": "Kichunguzi cha Ripoti",
         "settings": "Mipangilio",
         "documentation": "Nyaraka",
-        "campus": "Kampasi",
-        "teamSync": "TeamSync",
-        "projects": "Miradi",
-        "tasks": "Kazi",
-        "team": "Timu",
-        "customers": "Wateja"
+        "campus": "Kampasi"
     },
     "copilots": {
         "title": "Wasaidizi",
@@ -48,131 +43,6 @@
             "newProject": "Mradi Mpya",
             "viewTasks": "Tazama Kazi",
             "askCopilot": "Uliza Msaidizi"
-        }
-    },
-    "projects": {
-        "title": "Miradi",
-        "subtitle": "Simamia miradi ya timu yako na ufuatilie maendeleo",
-        "create": "Mradi Mpya",
-        "searchPlaceholder": "Tafuta miradi...",
-        "allStatuses": "Hali Zote",
-        "noProjects": "Hakuna miradi bado. Unda mradi wako wa kwanza.",
-        "confirmArchive": "Una uhakika unataka kuhifadhi mradi huu?",
-        "archive": "Hifadhi",
-        "progress": "Maendeleo",
-        "kanban": "Bodi",
-        "list": "Orodha",
-        "notFound": "Mradi haujapatikana",
-        "status": {
-            "active": "Hai",
-            "onHold": "Imesimamishwa",
-            "completed": "Imekamilika",
-            "archived": "Imehifadhiwa"
-        },
-        "form": {
-            "name": "Jina la Mradi",
-            "namePlaceholder": "mfano: Upya wa Tovuti",
-            "description": "Maelezo",
-            "descriptionPlaceholder": "Maelezo mafupi ya mradi...",
-            "color": "Rangi"
-        }
-    },
-    "tasks": {
-        "title": "Kazi",
-        "subtitle": "Kazi {{count}} kwa jumla",
-        "create": "Kazi Mpya",
-        "searchPlaceholder": "Tafuta kazi...",
-        "myTasks": "Kazi Zangu",
-        "allTasks": "Kazi Zote",
-        "allStatuses": "Hali Zote",
-        "allPriorities": "Vipaumbele Vyote",
-        "allTypes": "Aina Zote",
-        "noTasks": "Hakuna kazi zilizopatikana",
-        "noDescription": "Hakuna maelezo yaliyotolewa",
-        "confirmDelete": "Una uhakika unataka kufuta kazi hii?",
-        "delete": "Futa Kazi",
-        "fields": {
-            "title": "Kichwa",
-            "description": "Maelezo",
-            "status": "Hali",
-            "priority": "Kipaumbele",
-            "type": "Aina",
-            "assignee": "Mtekelezaji",
-            "dueDate": "Tarehe ya Mwisho",
-            "project": "Mradi",
-            "column": "Safu ya Bodi"
-        },
-        "form": {
-            "titlePlaceholder": "Nini kinahitaji kufanywa?",
-            "unassigned": "Haijapangiwa"
-        },
-        "priority": {
-            "critical": "Muhimu Sana",
-            "high": "Juu",
-            "medium": "Wastani",
-            "low": "Chini"
-        },
-        "type": {
-            "internal": "Ndani",
-            "customer": "Mteja"
-        },
-        "drawer": {
-            "details": "Maelezo",
-            "comments": "Maoni",
-            "activity": "Shughuli",
-            "properties": "Sifa",
-            "subtasks": "Kazi Ndogo",
-            "labels": "Lebo",
-            "addComment": "Andika maoni...",
-            "noComments": "Hakuna maoni bado",
-            "noActivity": "Hakuna shughuli zilizorekodiwa"
-        }
-    },
-    "team": {
-        "title": "Timu",
-        "subtitle": "Simamia timu, wanachama, na mzigo wa kazi",
-        "createTeam": "Timu Mpya",
-        "deleteTeam": "Futa Timu",
-        "addMember": "Ongeza Mwanachama",
-        "selectMember": "Chagua mwanachama...",
-        "members": "Wanachama",
-        "noMembers": "Hakuna wanachama bado",
-        "noTeams": "Hakuna timu zilizoundwa bado",
-        "confirmDelete": "Una uhakika unataka kufuta timu hii?",
-        "tabs": {
-            "teams": "Timu",
-            "workload": "Mzigo wa Kazi"
-        },
-        "form": {
-            "name": "Jina la Timu",
-            "description": "Maelezo",
-            "color": "Rangi"
-        },
-        "workload": {
-            "teamSize": "Ukubwa wa Timu",
-            "activeTasks": "Kazi Hai",
-            "avgLoad": "Mzigo wa Wastani",
-            "distribution": "Ugawaji wa Mzigo",
-            "overloaded": "Imezidiwa",
-            "balanced": "Imesawazishwa",
-            "underloaded": "Mzigo Mdogo"
-        }
-    },
-    "customers": {
-        "title": "Wateja",
-        "subtitle": "Wateja {{count}} wamesajiliwa",
-        "create": "Mteja Mpya",
-        "edit": "Hariri Mteja",
-        "searchPlaceholder": "Tafuta wateja...",
-        "noCustomers": "Hakuna wateja bado. Ongeza mteja wako wa kwanza.",
-        "confirmDeactivate": "Una uhakika unataka kuzima mteja huyu?",
-        "tasks": "kazi",
-        "form": {
-            "name": "Jina",
-            "company": "Kampuni",
-            "email": "Barua pepe",
-            "phone": "Simu",
-            "notes": "Maelezo"
         }
     },
     "notifications": {
@@ -218,154 +88,181 @@
             "errors": {
                 "titleRequired": "Kichwa kinahitajika",
                 "createFailed": "Imeshindwa kuunda dashibodi"
-            }
+            },
+            "scopeLabel": "AI Agent (Scope)",
+            "scopeHelp": "The MicroMind agent that generates chart queries from your questions.",
+            "scopeDefault": "Default"
+        },
+        "chartsCount": "{{count}} charts",
+        "detail": {
+            "initializing": "Initializing dashboard…",
+            "notFound": "Dashboard not found",
+            "back": "Back to Dashboards",
+            "intelligenceLayer": "Intelligence Layer",
+            "enterprise": "Shared",
+            "commandPlaceholder": "Describe the data you need (e.g., 'Total sales by month')",
+            "execute": "Generate insight",
+            "emptyTitle": "Your insights await",
+            "emptySubtitle": "This dashboard is empty. Type a natural-language request above to generate your first chart.",
+            "newSegment": "New insight",
+            "deleteCardConfirm": "Delete this chart? This cannot be undone.",
+            "cardDeleted": "Chart deleted.",
+            "cardDeleteFailed": "Failed to delete the chart. Please try again.",
+            "renameCard": "Rename chart",
+            "cardRenamed": "Chart renamed.",
+            "cardRenameFailed": "Failed to rename the chart. Please try again.",
+            "generateFailed": "Could not generate the insight. Check your AI configuration and try again."
+        },
+        "chart": {
+            "typeTag": "{{type}} visualization",
+            "downloadImage": "Download as image",
+            "maximize": "Maximize",
+            "exportImage": "Export as image",
+            "exportCsv": "Export as CSV",
+            "copyClipboard": "Copy to clipboard",
+            "rename": "Rename chart",
+            "delete": "Delete chart",
+            "noData": "No data available",
+            "formatMismatch": "Data format mismatch"
         }
     },
     "reportsExplorer": {
-        "title": "Kichunguzi cha Ripoti",
-        "subtitle": "Fikia na utengeneze ripoti kamili",
-        "selectReport": "Chagua Ripoti",
-        "chooseReport": "-- Chagua Ripoti --",
-        "parameters": "Vigezo vya Ripoti",
-        "execute": "Tekeleza Ripoti",
-        "executing": "Inatekelezwa...",
-        "results": "Matokeo ya Ripoti",
-        "recordsFound": "rekodi zimepatikana",
-        "exportCsv": "Hamisha CSV",
-        "noData": "Hakuna data inayopatikana.",
-        "summaryView": "Muhtasari",
-        "detailedView": "Maelezo Kamili",
-        "recentlyGenerated": "Zilizoundwa Hivi Karibuni",
-        "columns": {
-            "reportName": "Jina la Ripoti",
-            "date": "Tarehe",
-            "generatedBy": "Imeundwa Na",
-            "action": "Kitendo"
+        "title": "Reports Explorer",
+        "subtitle": "Browse, configure, and generate reports for your application",
+        "selectReport": "Select Report",
+        "chooseReport": "-- Choose a Report --",
+        "parameters": "Report Parameters",
+        "execute": "Execute Report",
+        "executing": "Executing...",
+        "results": "Report Results",
+        "recordsFound": "record(s) found",
+        "exportCsv": "Export CSV",
+        "noData": "No data available for the selected parameters.",
+        "noReports": "No reports configured yet. Define reports in ReportsExplorer.jsx to get started.",
+        "summaryView": "Summary View",
+        "detailedView": "Detailed View",
+        "missingFields": "Please fill in required fields",
+        "executeFailed": "Failed to execute report. Please try again.",
+        "dateLabel": "Date",
+        "recentlyGenerated": "Recently Generated",
+        "clearHistory": "Clear History",
+        "noHistory": "No reports generated yet. Select a report above and run it to get started.",
+        "download": "Download",
+        "historyColumns": {
+            "reportName": "Report Name",
+            "date": "Date",
+            "rows": "Rows",
+            "action": "Action"
+        },
+        "examples": {
+            "documentsByType": {
+                "name": "Documents by Type",
+                "description": "Counts your organization's documents grouped by file type. An example report — see server/src/reports/registry.js."
+            }
         }
     },
     "reportBot": {
-        "title": "Roboti ya Ripoti",
-        "subtitle": "Uundaji na uchambuzi wa ripoti kwa AI"
-    },
-    "aiChat": {
-        "title": "Msaidizi wa AI",
-        "newChat": "Mazungumzo Mapya",
+        "title": "Report Bot",
+        "subtitle": "AI-powered reporting assistant",
         "context": {
-            "title": "Mipangilio ya Muktadha",
-            "scope": "Upeo",
-            "mode": "Hali",
             "scopes": {
-                "visitAudit": "Ukaguzi wa Ziara",
-                "collections": "Makusanyo",
-                "weeklyPlanning": "Mpango wa Wiki",
-                "dailyActions": "Vitendo vya Kila Siku",
-                "general": "Swali la Kawaida"
-            },
-            "modes": {
-                "conversation": "Mazungumzo",
-                "reports": "Ripoti",
-                "analysis": "Uchambuzi"
+                "general": "General"
             }
         },
-        "welcome": {
-            "title": "Karibu kwa Msaidizi wa AI",
-            "startBlank": "Anza Mazungumzo Tupu"
-        },
-        "history": {
-            "title": "Historia ya Mazungumzo",
-            "untitled": "Mazungumzo Yasiyo na Jina",
-            "delete": "Futa",
-            "rename": "Badilisha Jina",
-            "confirmDelete": "Futa mazungumzo haya?"
-        },
-        "input": {
-            "placeholder": "Andika ujumbe wako...",
-            "send": "Tuma"
-        },
-        "messages": {
-            "greeting": "Niko tayari kusaidia na {{context}} katika hali ya {{mode}}.",
-            "welcomeBack": "Karibu tena! Tuendelee na {{context}}.",
-            "thinking": "Inafikiria...",
-            "error": "Kitu kimekwenda vibaya. Tafadhali jaribu tena.",
-            "serverError": "Seva haipatikani kwa sasa.",
-            "networkError": "Kosa la mtandao. Angalia muunganisho wako.",
-            "visualization": "Hii ni picha ya data yako.",
-            "loadingImage": "Inapakia picha...",
-            "imageError": "Imeshindwa kupakia picha: {{error}}"
-        },
         "prompts": {
-            "conversation": {
-                "recent": "Shughuli za Hivi Karibuni",
-                "team": "Muhtasari wa Timu",
-                "risk": "Tathmini ya Hatari"
-            },
-            "reports": {
-                "visits": "Ripoti za Ziara"
-            },
-            "analysis": {
-                "trends": "Uchambuzi wa Mwenendo"
-            },
-            "weeklyPlanning": {
-                "aging": "Uchambuzi wa Umri",
-                "balance": "Muhtasari wa Salio",
-                "efficiency": "Ripoti ya Ufanisi",
-                "gap": "Uchambuzi wa Pengo",
-                "location": "Muhtasari wa Mahali"
-            },
-            "dailyActions": {
-                "progress": "Maendeleo ya Kila Siku",
-                "cash": "Makusanyo ya Pesa Taslimu",
-                "closed": "Akaunti Zilizofungwa",
-                "compliance": "Ukaguzi wa Utiifu",
-                "efficiency": "Vipimo vya Ufanisi",
-                "reschedule": "Ziara Zilizopangwa Upya",
-                "risk": "Tahadhari za Hatari",
-                "stalled": "Vitendo Vilivyosimama"
+            "general": {
+                "reports": {
+                    "a": "Summarize this month's key metrics as a table",
+                    "b": "Top 10 records by value",
+                    "c": "Breakdown by category"
+                },
+                "conversation": {
+                    "a": "What are the highlights this week?",
+                    "b": "Where should I focus my attention?",
+                    "c": "Any anomalies I should know about?"
+                }
             }
         }
     },
+    "aiChat": {
+        "title": "AI Assistant",
+        "newChat": "New Chat",
+        "context": {
+            "title": "Context",
+            "scope": "Scope",
+            "mode": "Mode",
+            "modes": {
+                "conversation": "Conversation",
+                "reports": "Reports"
+            }
+        },
+        "welcome": {
+            "title": "Welcome to the AI Assistant",
+            "subtitle": "I'm ready to help with <1>{{context}}</1> in <3>{{mode}}</3> mode.\nSelect a prompt below to start immediately.",
+            "startBlank": "Start Blank Chat"
+        },
+        "history": {
+            "title": "Recent Chats",
+            "untitled": "Untitled Chat",
+            "rename": "Rename",
+            "delete": "Delete",
+            "confirmDelete": "Are you sure you want to delete this chat?"
+        },
+        "input": {
+            "placeholder": "Type your message…",
+            "send": "Send"
+        },
+        "messages": {
+            "greeting": "Hello! I'm ready to help with **{{context}}** in **{{mode}}** mode. Ask me anything!",
+            "welcomeBack": "Welcome back! I'm ready to help with **{{context}}**. Ask me anything!",
+            "thinking": "Thinking...",
+            "error": "Sorry, I encountered an error processing your request.",
+            "serverError": "Server error (500): The AI service is temporarily unavailable. Please try again shortly.",
+            "networkError": "Network error: Unable to reach the AI service. Check your connection.",
+            "emptyResponse": "The AI returned an empty result — likely no related data exists. Please rephrase and try again.",
+            "gatewayTimeout": "Muda wa lango umeisha — jaribu swali mahususi zaidi au jaribu tena."
+        },
+        "actions": {
+            "exportExcel": "Export to Excel"
+        },
+        "toggle": {
+            "collapseSidebar": "Hide sidebar for full reading width",
+            "expandSidebar": "Show sidebar"
+        }
+    },
     "documents": {
-        "title": "Maktaba ya Nyaraka",
-        "subtitle": "Vinjari na usimamie nyaraka, picha na vyombo vya habari",
+        "title": "Documents",
+        "subtitle": "Browse and manage your files and documents",
         "filters": {
-            "collector": "Mkusanyaji",
-            "allCollectors": "Wakusanyaji Wote",
-            "startDate": "Tarehe ya Kuanza",
-            "endDate": "Tarehe ya Mwisho",
-            "mediaType": "Aina ya Media",
-            "allTypes": "Aina Zote",
-            "search": "Tafuta",
-            "searchPlaceholder": "Tafuta kwa jina la mteja..."
+            "type": "Type",
+            "allTypes": "All Types",
+            "startDate": "Start Date",
+            "endDate": "End Date",
+            "search": "Search",
+            "searchPlaceholder": "Search by name..."
         },
         "stats": {
-            "found": "nyaraka zimepatikana"
+            "found": "documents found"
         },
         "empty": {
-            "title": "Hakuna Nyaraka Zilizopatikana",
-            "subtitle": "Jaribu kubadilisha vichujio."
+            "title": "No Documents Found",
+            "subtitle": "Try adjusting your filters or upload a new document."
         },
-        "mediaTypes": {
-            "photo": "Picha",
-            "sitePhoto": "Picha ya Eneo",
-            "voiceNote": "Ujumbe wa Sauti",
-            "siteEvaluation": "Tathmini ya Eneo"
-        },
-        "outcomes": {
-            "SUCCESS_PAYMENT": "Malipo Yamepokelewa",
-            "PTP": "Ahadi ya Malipo",
-            "CLIENT_UNAVAILABLE": "Mteja Hapatikani",
-            "FAILURE_NO_CONTACT": "Hakuna Mawasiliano",
-            "REJECTED": "Imekataliwa"
+        "types": {
+            "pdf": "PDF",
+            "image": "Image",
+            "spreadsheet": "Spreadsheet",
+            "document": "Document",
+            "other": "Other"
         },
         "table": {
-            "dateTime": "Tarehe na Saa",
-            "customer": "Mteja",
-            "collector": "Mkusanyaji",
-            "mediaType": "Aina ya Media",
-            "outcome": "Matokeo",
-            "gpsStatus": "Hali ya GPS",
-            "actions": "Vitendo",
-            "download": "Pakua"
+            "name": "Name",
+            "type": "Type",
+            "uploadedBy": "Uploaded By",
+            "date": "Date",
+            "size": "Size",
+            "actions": "Actions",
+            "download": "Download"
         }
     },
     "campus": {
@@ -410,11 +307,12 @@
                 "bullet3": "Zindua haraka — boresha shughuli za ndani za startup yako",
                 "bullet4": "Kwa waanzilishi wa kiufundi na wasio wa kiufundi"
             }
-        }
+        },
+        "contactPlaceholder": "Weka maelezo yako ya mawasiliano katika client/src/config/branding.js."
     },
     "docs": {
         "heroTitle": "Nyaraka",
-        "heroSubtitle": "Kila unachohitaji kupeleka, kupanua na kumiliki Kiolezo cha MicroMind Base SAAS.",
+        "heroSubtitle": "Kila unachohitaji kupeleka, kupanua na kumiliki YourApp by MicroMind.",
         "searchPlaceholder": "Tafuta nyaraka...",
         "backToHub": "Nyaraka zote",
         "breadcrumbHub": "Nyaraka",
@@ -489,6 +387,335 @@
             "salesFlyersDesc": "Buni vipeperushi vya A4 vilivyo tayari kuchapishwa kwa muundo wa Executive Gold."
         }
     },
+    "settings": {
+        "title": "Mipangilio",
+        "subtitle": "Dhibiti akaunti yako, shirika na usajili",
+        "tabs": {
+            "profile": "Wasifu",
+            "appearance": "Muonekano",
+            "organization": "Shirika",
+            "team": "Timu",
+            "subscription": "Usajili"
+        },
+        "profile": {
+            "title": "Taarifa za Wasifu",
+            "displayName": "Jina la Kuonyeshwa",
+            "email": "Barua pepe",
+            "notifications": "Arifa",
+            "pushNotifications": "Arifa za Push",
+            "pushDescription": "Pokea arifa kuhusu masasisho muhimu",
+            "security": "Usalama",
+            "twoFactor": "Uthibitisho wa Hatua Mbili",
+            "twoFactorDescription": "Ongeza safu ya ziada ya usalama kwa akaunti yako",
+            "changePassword": "Badilisha Nenosiri",
+            "saveChanges": "Hifadhi Mabadiliko",
+            "saved": "Mipangilio imehifadhiwa kwa mafanikio!",
+            "phone": "Namba ya Simu",
+            "picture": "Picha ya Wasifu",
+            "pictureHint": "Pakia picha mpya ya wasifu (kiwango cha juu 2MB)",
+            "region": "Eneo",
+            "readOnly": "kusoma tu",
+            "saveFailed": "Imeshindwa kuhifadhi wasifu",
+            "avatarTooLarge": "Picha lazima iwe chini ya 2MB",
+            "avatarInvalid": "Tafadhali chagua faili la picha",
+            "avatarUpdated": "Picha ya wasifu imesasishwa",
+            "avatarFailed": "Upakiaji umeshindwa"
+        },
+        "appearance": {
+            "title": "Muonekano",
+            "theme": "Mandhari",
+            "themeDescription": "Chagua mpango wa rangi unaopendelea",
+            "light": "Mwanga",
+            "dark": "Giza",
+            "language": "Lugha",
+            "themeGallery": "Mandhari ya rangi",
+            "themeGalleryDescription": "Chagua paleti inayolingana na chapa yako na hadhira yako",
+            "categoryB2b": "Biashara (B2B)",
+            "categoryB2c": "Watumiaji (B2C)",
+            "palettes": {
+                "gold": "Dhahabu ya Utendaji",
+                "sapphire": "Yakuti ya Kampuni",
+                "graphite": "Grafiti",
+                "teal": "Tili ya Operesheni",
+                "coral": "Machweo ya Marijani",
+                "violet": "Urujuani Angavu",
+                "mint": "Mnanaa Mbichi"
+            },
+            "paletteDesc": {
+                "gold": "Ushauri, fedha, zana za uongozi",
+                "sapphire": "Makampuni, fintech, TEHAMA",
+                "graphite": "Zana za wasanidi, SaaS rahisi",
+                "teal": "Operesheni, usafirishaji, timu za uwandani",
+                "coral": "Biashara, mtindo wa maisha, mitandao",
+                "violet": "Wabunifu, vyombo vya habari, burudani",
+                "mint": "Afya, ustawi, mazoezi"
+            }
+        },
+        "organization": {
+            "title": "Maelezo ya Shirika",
+            "name": "Jina la Shirika",
+            "slug": "Kitambulisho (URL)",
+            "yourRole": "Jukumu Lako",
+            "members": "Wanachama",
+            "saveOrganization": "Hifadhi Shirika",
+            "saving": "Inahifadhi...",
+            "updated": "Shirika limesasishwa!",
+            "loading": "Inapakia shirika..."
+        },
+        "teamTab": {
+            "inviteTitle": "Alika Mwanachama",
+            "emailLabel": "Anwani ya Barua Pepe",
+            "emailPlaceholder": "mwenzako@example.com",
+            "sendInvite": "Tuma Mwaliko",
+            "sending": "Inatuma...",
+            "copied": "Imenakiliwa!",
+            "copy": "Nakili",
+            "membersTitle": "Wanachama wa Timu",
+            "noMembers": "Hakuna wanachama wa timu waliopatikana",
+            "pendingTitle": "Mialiko Inayosubiri",
+            "expired": "Imeisha muda",
+            "expires": "Inaisha",
+            "removeMember": "Ondoa {{name}} kutoka shirika?",
+            "revokeInvite": "Batilisha mwaliko",
+            "inviteFailed": "Imeshindwa kualika"
+        },
+        "subscription": {
+            "title": "Matumizi ya Rasilimali",
+            "planActive": "Hai",
+            "free": "Bure",
+            "custom": "Maalum",
+            "perMonth": "/mwezi",
+            "upgradeTitle": "Boresha Mpango Wako",
+            "upgradeDescription": "Unahitaji rasilimali zaidi? Boresha ili kufungua vikomo vya juu na vipengele vya premium.",
+            "upgradeButton": "Boresha Mpango",
+            "upgradeSoon": "Ujumuishaji wa Stripe unakuja hivi karibuni! Wasiliana na msaada ili kuboresha.",
+            "loading": "Inapakia taarifa za usajili...",
+            "plan": "Mpango"
+        },
+        "roles": {
+            "owner": "Mmiliki",
+            "admin": "Msimamizi",
+            "member": "Mwanachama",
+            "viewer": "Mtazamaji"
+        },
+        "plans": {
+            "free": "Bure",
+            "starter": "Mwanzo",
+            "pro": "Mtaalamu",
+            "enterprise": "Biashara"
+        },
+        "usage": {
+            "members": "Wanachama wa Timu",
+            "dashboards": "Dashibodi",
+            "reports": "Ripoti",
+            "storage": "Hifadhi",
+            "chatMessages": "Ujumbe wa AI"
+        },
+        "password": {
+            "current": "Nenosiri la Sasa",
+            "new": "Nenosiri Jipya",
+            "confirm": "Thibitisha Nenosiri Jipya",
+            "min": "Angalau herufi 8, ikiwa na herufi kubwa, ndogo na nambari",
+            "tooShort": "Nenosiri jipya lazima liwe na angalau herufi 8",
+            "mismatch": "Manenosiri hayalingani",
+            "changed": "Nenosiri limebadilishwa kwa mafanikio",
+            "failed": "Imeshindwa kubadilisha nenosiri"
+        },
+        "twoFactor": {
+            "enable": "Washa",
+            "disable": "Zima",
+            "enabled": "Uthibitishaji wa hatua mbili umewashwa",
+            "disabled": "Uthibitishaji wa hatua mbili umezimwa",
+            "activeDesc": "Umewashwa — akaunti yako imelindwa",
+            "setupTitle": "Sanidi Uthibitishaji wa Hatua Mbili",
+            "scanQr": "Skani msimbo huu wa QR kwa kutumia Google Authenticator, Authy au programu nyingine ya TOTP, kisha weka msimbo wa tarakimu 6.",
+            "manualKey": "Ufunguo wa mkono",
+            "enterCode": "Msimbo wa Uthibitisho",
+            "verify": "Thibitisha na Washa",
+            "startFailed": "Imeshindwa kuanzisha usanidi wa 2FA",
+            "invalidCode": "Msimbo si sahihi",
+            "disableTitle": "Zima Uthibitishaji wa Hatua Mbili",
+            "disableHint": "Weka nenosiri lako kuthibitisha.",
+            "disableFailed": "Imeshindwa kuzima 2FA"
+        },
+        "userManagement": {
+            "title": "Wanachama wa Timu",
+            "addUser": "Ongeza Mtumiaji",
+            "searchPlaceholder": "Tafuta kwa jina au barua pepe...",
+            "allRoles": "Majukumu Yote",
+            "allStatus": "Hali Zote",
+            "active": "Hai",
+            "inactive": "Si Hai",
+            "colUser": "Mtumiaji",
+            "colRole": "Jukumu",
+            "colRegion": "Eneo",
+            "colContact": "Mawasiliano",
+            "col2fa": "2FA",
+            "colStatus": "Hali",
+            "colActions": "Vitendo",
+            "noPhone": "Hakuna simu",
+            "lastLogin": "Kuingia mwisho",
+            "toggle2fa": "Geuza 2FA",
+            "enabled": "Imewashwa",
+            "disabled": "Imezimwa",
+            "edit": "Hariri",
+            "resetPassword": "Weka upya Nenosiri",
+            "deactivate": "Zima",
+            "activate": "Washa",
+            "remove": "Ondoa",
+            "noResults": "Hakuna watumiaji wanaolingana na vichujio",
+            "createTitle": "Unda Mtumiaji Mpya",
+            "editTitle": "Hariri Mtumiaji",
+            "resetTitle": "Weka upya nenosiri la {{name}}",
+            "createUser": "Unda Mtumiaji",
+            "initialPassword": "Nenosiri la Awali",
+            "passwordHint": "Acha wazi ili kuzalisha kiotomatiki (angalau herufi 8)",
+            "requiredFields": "Barua pepe na jina vinahitajika",
+            "created": "Mtumiaji ameundwa",
+            "createFailed": "Imeshindwa kuunda mtumiaji",
+            "updated": "Mtumiaji amesasishwa",
+            "roleFailed": "Imeshindwa kubadilisha jukumu",
+            "removed": "Mwanachama ameondolewa",
+            "confirmActivate": "Washa upya {{name}}?",
+            "confirmDeactivate": "Zima {{name}}?",
+            "activated": "Mtumiaji amewashwa upya",
+            "deactivated": "Mtumiaji amezimwa",
+            "pwTooShort": "Nenosiri lazima liwe na angalau herufi 8",
+            "pwMin": "Angalau herufi 8",
+            "pwReset": "Nenosiri limewekwa upya"
+        }
+    },
+    "auth": {
+        "signup": {
+            "title": "Unda Akaunti Yako",
+            "fullName": "Jina Kamili",
+            "fullNamePlaceholder": "Ingiza jina lako kamili",
+            "email": "Anwani ya Barua Pepe",
+            "emailPlaceholder": "Ingiza barua pepe yako",
+            "orgName": "Jina la Shirika",
+            "orgNamePlaceholder": "Jina la kampuni au timu yako",
+            "password": "Nenosiri",
+            "passwordPlaceholder": "Unda nenosiri (herufi 8+)",
+            "confirmPassword": "Thibitisha Nenosiri",
+            "confirmPasswordPlaceholder": "Thibitisha nenosiri lako",
+            "submit": "Unda Akaunti",
+            "creating": "Inaunda akaunti...",
+            "alreadyHaveAccount": "Tayari una akaunti?",
+            "signIn": "Ingia",
+            "passwordMismatch": "Maneno ya siri hayalingani.",
+            "passwordTooShort": "Nenosiri lazima liwe na angalau herufi 8.",
+            "failed": "Usajili umeshindwa. Tafadhali jaribu tena.",
+            "requestAccess": "Omba Ufikiaji",
+            "submittingRequest": "Inatuma ombi...",
+            "companySize": "Ukubwa wa Kampuni",
+            "companySizePlaceholder": "Chagua ukubwa wa kampuni",
+            "size1to10": "Wafanyakazi 1–10",
+            "size11to50": "Wafanyakazi 11–50",
+            "size51to200": "Wafanyakazi 51–200",
+            "size201to500": "Wafanyakazi 201–500",
+            "size500plus": "Wafanyakazi 500+",
+            "phone": "Namba ya Simu",
+            "phonePlaceholder": "Namba yako ya mawasiliano",
+            "optional": "(hiari)",
+            "planTitle": "Mpango wa {{name}}",
+            "trialNotice": "Akaunti yako itaundwa na jaribio la siku 14. Timu yetu itawasiliana nawe kukamilisha usajili wako.",
+            "planFree": "Bure",
+            "planStarter": "Mwanzo",
+            "planPro": "Kitaalamu",
+            "planEnterprise": "Shirika",
+            "planPriceFree": "$0",
+            "planPricePro": "$29.99/mwezi",
+            "planPriceEnterprise": "$99.99/mwezi",
+            "badgePopular": "Maarufu Zaidi",
+            "badgeFullPower": "Nguvu Kamili",
+            "featMembers3": "Hadi wanachama 3 wa timu",
+            "featMembers5": "Hadi wanachama 5 wa timu",
+            "featMembers25": "Hadi wanachama 25 wa timu",
+            "featStorage1": "Hifadhi ya GB 1",
+            "featStorage5": "Hifadhi ya GB 5",
+            "featStorage50": "Hifadhi ya GB 50",
+            "featCopilots1": "Co-Pilot 1 wa AI",
+            "featCopilots2": "Co-Pilot 2 wa AI",
+            "featCopilots10": "Co-Pilot 10 wa AI",
+            "featIntegrations": "Miunganisho maalum",
+            "featUnlimited": "Kila kitu bila kikomo",
+            "featManager": "Meneja wa akaunti maalum",
+            "featSla": "SLA na usaidizi wa kuanza"
+        },
+        "invite": {
+            "validating": "Inathibitisha mwaliko...",
+            "expired": "Mwaliko Umeisha",
+            "expiredDescription": "Kiungo hiki cha mwaliko kimeisha muda wake. Mwombe msimamizi wa shirika atume mwaliko mpya.",
+            "invalid": "Mwaliko Batili",
+            "invalidDescription": "Kiungo hiki cha mwaliko si halali. Angalia kiungo au wasiliana na msimamizi.",
+            "goToLogin": "Nenda Kuingia",
+            "joinedTo": "Umealikwa kujiunga na",
+            "role": "Jukumu",
+            "completeRegistration": "Kamilisha Usajili",
+            "createAccount": "Unda akaunti yako ili kujiunga na timu",
+            "joinTeam": "Jiunge na Timu",
+            "joining": "Inajiunga na timu...",
+            "failed": "Imeshindwa kukubali mwaliko. Tafadhali jaribu tena."
+        },
+        "signUp": "Jisajili",
+        "noAccount": "Huna akaunti?",
+        "login": {
+            "welcomeBack": "Karibu Tena",
+            "username": "Jina la Mtumiaji",
+            "usernamePlaceholder": "Weka jina lako la mtumiaji",
+            "password": "Nenosiri",
+            "passwordPlaceholder": "Weka nenosiri lako",
+            "forgotLink": "Umesahau jina la mtumiaji au nenosiri?",
+            "twoFactorCode": "Msimbo wa Uthibitishaji wa Hatua Mbili",
+            "twoFactorPlaceholder": "123456",
+            "twoFactorHint": "Weka msimbo wa tarakimu 6 kutoka kwenye programu yako ya uthibitishaji.",
+            "submit": "Ingia",
+            "verifyCode": "Thibitisha Msimbo",
+            "loggingIn": "Inaingia...",
+            "invalidCredentials": "Taarifa za kuingia si sahihi. Tafadhali jaribu tena.",
+            "invalid2fa": "Msimbo wa hatua mbili si sahihi. Tafadhali jaribu tena.",
+            "version": "Toleo 1.0.0"
+        },
+        "forgot": {
+            "title": "Umesahau Nenosiri?",
+            "description": "Weka barua pepe yako na tutakutumia kiungo cha kuweka upya nenosiri lako.",
+            "checkEmail": "Angalia Barua Pepe Yako",
+            "sentDescription": "Ikiwa akaunti yenye barua pepe hiyo ipo, tumetuma kiungo cha kuweka upya nenosiri.",
+            "expiryNote": "Kiungo kitaisha muda baada ya <1>saa 1</1>. Angalia folda yako ya taka kama huioni.",
+            "emailRequired": "Tafadhali weka anwani yako ya barua pepe",
+            "emailInvalid": "Tafadhali weka anwani sahihi ya barua pepe",
+            "networkError": "Imeshindwa kuunganisha na seva. Tafadhali jaribu tena.",
+            "submit": "Tuma Kiungo cha Kuweka Upya",
+            "sending": "Inatuma...",
+            "backToLogin": "Rudi Kuingia"
+        },
+        "reset": {
+            "title": "Weka Nenosiri Jipya",
+            "description": "Weka nenosiri lako jipya hapa chini.",
+            "resettingFor": "Kuweka upya nenosiri kwa {{email}}",
+            "validating": "Inathibitisha kiungo cha kuweka upya...",
+            "invalidTitle": "Kiungo Batili cha Kuweka Upya",
+            "invalidLink": "Kiungo batili cha kuweka upya",
+            "invalidOrExpired": "Kiungo cha kuweka upya ni batili au kimeisha muda",
+            "noToken": "Hakuna tokeni ya kuweka upya iliyotolewa",
+            "requestNew": "Omba Kiungo Kipya",
+            "newPassword": "Nenosiri Jipya",
+            "newPasswordPlaceholder": "Weka nenosiri jipya",
+            "confirmPlaceholder": "Thibitisha nenosiri jipya",
+            "reqLength": "Herufi 8+",
+            "reqUppercase": "Herufi kubwa",
+            "reqLowercase": "Herufi ndogo",
+            "reqNumber": "Nambari",
+            "passwordMismatch": "Manenosiri hayalingani",
+            "meetRequirements": "Tafadhali timiza mahitaji yote ya nenosiri",
+            "submit": "Weka Upya Nenosiri",
+            "resetting": "Inaweka upya...",
+            "successTitle": "Nenosiri Limewekwa Upya!",
+            "successDescription": "Nenosiri lako limesasishwa. Inaelekeza kwenye ukurasa wa kuingia...",
+            "successNote": "Sasa unaweza kuingia kwa nenosiri lako jipya.",
+            "failed": "Imeshindwa kuweka upya nenosiri. Tafadhali jaribu tena."
+        }
+    },
     "common": {
         "welcome": "Karibu",
         "logout": "Ondoka",
@@ -506,6 +733,46 @@
         "edit": "Hariri",
         "search": "Tafuta",
         "filter": "Chuja",
-        "add": "Ongeza"
+        "add": "Ongeza",
+        "saving": "Inahifadhi...",
+        "failed": "Imeshindwa",
+        "confirm": "Thibitisha",
+        "pleaseConfirm": "Tafadhali thibitisha",
+        "loadFailed": "Imeshindwa kupakia data. Tafadhali jaribu tena.",
+        "actionFailed": "Kitendo kimeshindikana. Tafadhali jaribu tena."
+    },
+    "copilot": {
+        "title": "My Co-Pilot",
+        "subtitle": "Ask a question, and when you're ready the Co-Pilot drafts an action — you confirm before anything is saved.",
+        "agentName": "Co-Pilot",
+        "greeting": "Hi — I'm your Co-Pilot. Ask me anything, or request an action and I'll show you a proposal before anything is saved.",
+        "inputPlaceholder": "Ask a question or request an action…",
+        "send": "Send",
+        "thinking": "Thinking…",
+        "confirming": "Submitting…",
+        "confirmAction": "Confirm",
+        "cancelAction": "Cancel",
+        "actionConfirmed": "Action completed",
+        "actionIdempotent": "Already done (within the last 10 seconds)",
+        "actionCancelled": "Cancelled",
+        "clearChat": "Clear chat",
+        "clearChatTooltip": "Clear this conversation and start a new one",
+        "suggestions": {
+            "a": "What can you help me with?",
+            "b": "Summarize my recent activity",
+            "c": "Show me an overview"
+        },
+        "actions": {
+            "generic": "Proposed action"
+        },
+        "errors": {
+            "unknownIntent": "Unknown action type ({{type}})",
+            "invalidPayload": "Invalid action details",
+            "referenceNotFound": "Referenced {{table}} not found",
+            "unknownReferenceTable": "Unknown reference type ({{table}})",
+            "upstream": "Couldn't complete the action ({{status}}): {{message}}",
+            "bridgeException": "Action failed: {{message}}",
+            "timeout": "Muda wa Co-Pilot umeisha — jaribu swali mahususi zaidi au jaribu tena."
+        }
     }
 }

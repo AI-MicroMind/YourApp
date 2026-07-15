@@ -8,6 +8,7 @@ import {
     GraduationCap, Puzzle, ChevronRight, Megaphone
 } from 'lucide-react';
 import './DocsPage.css';
+import { branding } from '../config/branding';
 
 /* ─────────────────────── Doc Registry ─────────────────────── */
 const DOC_REGISTRY = [
@@ -144,7 +145,7 @@ const DOC_REGISTRY = [
 const MicroMindIcon = ({ size = 22 }) => (
     <img
         src="/assets/logo.png"
-        alt="MicroMind"
+        alt={branding.appName}
         style={{ width: size, height: size, objectFit: 'contain' }}
     />
 );
@@ -155,63 +156,63 @@ const getCategories = (t) => [
         icon: Rocket,
         titleKey: 'docs.categories.gettingStarted',
         descKey: 'docs.categories.gettingStartedDesc',
-        accentColor: '#E0AA3E',
+        accentColor: 'var(--primary)',
     },
     {
         id: 'deployment',
         icon: Globe,
         titleKey: 'docs.categories.deployment',
         descKey: 'docs.categories.deploymentDesc',
-        accentColor: '#34D399',
+        accentColor: 'var(--accent-emerald)',
     },
     {
         id: 'go-to-market',
         icon: Megaphone,
         titleKey: 'docs.categories.goToMarket',
         descKey: 'docs.categories.goToMarketDesc',
-        accentColor: '#A78BFA',
+        accentColor: 'var(--info-color)',
     },
     {
         id: 'saas-features',
         icon: Building2,
         titleKey: 'docs.categories.saasFeatures',
         descKey: 'docs.categories.saasFeaturesDesc',
-        accentColor: '#F472B6',
+        accentColor: 'var(--accent-rose)',
     },
     {
         id: 'ai-integration',
         icon: MicroMindIcon,
         titleKey: 'docs.categories.aiIntegration',
         descKey: 'docs.categories.aiIntegrationDesc',
-        accentColor: '#E0AA3E',
+        accentColor: 'var(--primary)',
     },
     {
         id: 'example-apps',
         icon: Package,
         titleKey: 'docs.categories.exampleApps',
         descKey: 'docs.categories.exampleAppsDesc',
-        accentColor: '#38BDF8',
+        accentColor: 'var(--info-color)',
     },
     {
         id: 'frontend-sdk',
         icon: Palette,
         titleKey: 'docs.categories.frontendSdk',
         descKey: 'docs.categories.frontendSdkDesc',
-        accentColor: '#FB923C',
+        accentColor: 'var(--warning-color)',
     },
     {
         id: 'backend-sdk',
         icon: Server,
         titleKey: 'docs.categories.backendSdk',
         descKey: 'docs.categories.backendSdkDesc',
-        accentColor: '#60A5FA',
+        accentColor: 'var(--info-color)',
     },
     {
         id: 'i18n',
         icon: Globe,
         titleKey: 'docs.categories.i18n',
         descKey: 'docs.categories.i18nDesc',
-        accentColor: '#94A3B8',
+        accentColor: 'var(--text-muted)',
         comingSoon: true,
     },
     {
@@ -219,7 +220,7 @@ const getCategories = (t) => [
         icon: Puzzle,
         titleKey: 'docs.categories.sdkGallery',
         descKey: 'docs.categories.sdkGalleryDesc',
-        accentColor: '#94A3B8',
+        accentColor: 'var(--text-muted)',
         comingSoon: true,
     },
 ];
@@ -342,7 +343,7 @@ function DocsPage() {
                                         <div
                                             className="docs-card-icon-wrapper"
                                             style={{
-                                                background: `linear-gradient(135deg, ${cat.accentColor}22 0%, ${cat.accentColor}08 100%)`,
+                                                background: `linear-gradient(135deg, color-mix(in srgb, ${cat.accentColor} 13%, transparent) 0%, color-mix(in srgb, ${cat.accentColor} 3%, transparent) 100%)`,
                                                 color: cat.accentColor,
                                             }}
                                         >

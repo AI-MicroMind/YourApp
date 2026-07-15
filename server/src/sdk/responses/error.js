@@ -93,7 +93,31 @@ class InternalServerError extends APIError {
 }
 
 /**
+ * Short labels for common HTTP error codes, included as the `error` field on
+ * every error body. Clients may switch on `data.error` (short label) or display
+ * `data.message` (human text) — both are always present.
+ */
+const STATUS_LABELS = {
+    400: 'Bad Request',
+    401: 'Unauthorized',
+    403: 'Forbidden',
+    404: 'Not Found',
+    409: 'Conflict',
+    410: 'Gone',
+    422: 'Validation Error',
+    429: 'Too Many Requests',
+    500: 'Internal Server Error',
+    502: 'Bad Gateway',
+    503: 'Service Unavailable'
+};
+
+function statusLabel(statusCode) {
+    return STATUS_LABELS[statusCode] || 'Error';
+}
+
+/**
  * Generic error response formatter
+ * Body shape: { success: false, error: <short label>, message, timestamp, errors? }
  * @param {Object} res - Express response object
  * @param {string} message - Error message
  * @param {number} statusCode - HTTP status code
@@ -102,6 +126,7 @@ class InternalServerError extends APIError {
 function error(res, message = 'An error occurred', statusCode = 500, errors = null) {
     const response = {
         success: false,
+        error: statusLabel(statusCode),
         message,
         timestamp: new Date().toISOString()
     };
@@ -188,6 +213,7 @@ module.exports = {
 
     // Error Response Functions
     error,
+    statusLabel,
     badRequest,
     unauthorized,
     forbidden,

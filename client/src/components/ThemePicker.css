@@ -1,0 +1,152 @@
+/* ThemePicker — consumes theme tokens only (definitions live in theme.css).
+   The .theme-card-preview element carries data-theme/data-palette, so tokens
+   inside it resolve to the PREVIEWED palette, not the active one. */
+
+.theme-picker {
+    margin-top: 1.25rem;
+}
+
+.theme-picker-info h3 {
+    margin: 0 0 2px;
+    font-size: 0.95rem;
+    font-family: var(--heading-font);
+    color: var(--text-main);
+}
+
+.theme-picker-info p {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.theme-picker-group {
+    margin-top: 0.85rem;
+}
+
+.theme-picker-group-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.theme-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.75rem;
+}
+
+.theme-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    font-family: inherit;
+    text-align: start;
+    cursor: pointer;
+    overflow: hidden;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.theme-card:hover {
+    border-color: var(--primary-disabled);
+}
+
+.theme-card.active {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+}
+
+/* ── Mini app preview (tokens resolve to the card's own palette) ── */
+.theme-card-preview {
+    display: flex;
+    gap: 5px;
+    padding: 8px;
+    min-height: 64px;
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--border);
+}
+
+.tp-sidebar {
+    width: 14px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 4px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+}
+
+.tp-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--primary);
+}
+
+.tp-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.tp-line {
+    height: 4px;
+    width: 90%;
+    border-radius: 2px;
+    background: var(--text-muted);
+    opacity: 0.5;
+}
+
+.tp-line-strong {
+    height: 5px;
+    width: 60%;
+    background: var(--text-main);
+    opacity: 0.9;
+}
+
+.tp-chip-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: auto;
+}
+
+.tp-btn {
+    width: 30px;
+    height: 12px;
+    border-radius: var(--radius-sm); /* B2C palettes render this rounder */
+    background: var(--primary);
+}
+
+.tp-accent {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-color);
+}
+
+/* ── Card label (active app tokens, not the preview's) ── */
+.theme-card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 8px 10px;
+}
+
+.theme-card-name {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.theme-card-desc {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}

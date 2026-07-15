@@ -2,13 +2,14 @@
 
 **Quick Reference for AI Agents developing with the MicroMind Backend SDK**
 
-Version: 1.0.0 | Last Updated: February 2, 2026
+Version: 1.2.0 | Last Updated: July 10, 2026
 
 ---
 
 ## 📑 Table of Contents
 
 - [Quick Start](#quick-start)
+- [Non-Negotiable Conventions](#non-negotiable-conventions)
 - [Documentation Index](#documentation-index)
 - [SDK Architecture](#sdk-architecture)
 - [Common Patterns](#common-patterns)
@@ -56,25 +57,53 @@ router.post('/items',
 
 ---
 
+## 🚫 Non-Negotiable Conventions (since 1.2.0)
+
+1. **ONE PrismaClient.** Get the shared client from the SDK — never instantiate your own:
+
+   ```javascript
+   const { getPrisma } = require('../sdk/database/client');
+   const prisma = getPrisma();   // ✅
+   // const prisma = new PrismaClient();  // ❌ NEVER — leaks connections
+   ```
+
+2. **ONE auth middleware.** Use the SDK `authenticateJWT` on every protected route. The old copy-pasted inline `authCheck`/`requireAuth` variants are gone — do not reintroduce them.
+
+3. **Central error handling.** The SDK `errorHandler` + `notFoundHandler` are mounted in `server/src/index.js`. Throw SDK error classes (`NotFoundError`, `BadRequestError`, …) or call `next(error)` — don't build ad-hoc error responses. Error bodies are:
+
+   ```json
+   { "success": false, "error": "<short label>", "message": "…", "timestamp": "…" }
+   ```
+
+   (Success response shapes are unchanged — keep using `success`/`created`/etc.)
+
+4. **Plans live in `server/src/config/planConfig.js`** (single source; `utils/subscriptionPlans.js` derives from it). Edit plans there only.
+
+5. **The active email transport is `server/src/services/emailService.js`** (auto-detects Resend → SMTP → console fallback). The SDK `services.email` (SendGrid) is an **unwired alternative** — prefer the app-level service unless you deliberately switch.
+
+6. **Security defaults are on** — helmet, env-driven CORS (`CORS_ORIGIN`), 1 MB JSON body limit, authenticated `/api/v1/ai`, rate limits (auth 5 / 15 min / IP; AI + Co-Pilot 100 req / min / IP, in-memory — Redis is the production upgrade path), and a boot guard that refuses to start without a 32+ char `JWT_SECRET`. Don't weaken them.
+
+---
+
 ## 📚 Documentation Index
 
 ### Primary Documentation
 
 | Document | Location | Purpose |
 |----------|----------|---------|
-| **SDK README** | [server/src/sdk/README.md](file:///D:/templates/MicroMind-Base-Template/server/src/sdk/README.md) | Complete SDK documentation with 100+ examples |
-| **Implementation Plan** | [Implementation Plan](file:///C:/Users/Melsaied/.gemini/antigravity/brain/e4dde1c9-29ca-432c-b07c-1761c8cb33dd/backend_sdk_implementation_plan.md) | Detailed SDK architecture and design decisions |
-| **Task Tracker** | [Task Tracker](file:///C:/Users/Melsaied/.gemini/antigravity/brain/e4dde1c9-29ca-432c-b07c-1761c8cb33dd/backend_sdk_task.md) | All 36 SDK files organized by phase |
-| **Completion Walkthrough** | [Walkthrough](file:///C:/Users/Melsaied/.gemini/antigravity/brain/e4dde1c9-29ca-432c-b07c-1761c8cb33dd/backend_sdk_completion_walkthrough.md) | Implementation summary and statistics |
+| **SDK README** | [server/src/sdk/README.md](server/src/sdk/README.md) | Complete SDK documentation with 100+ examples |
+| **Implementation Plan** | See SDK README | Detailed SDK architecture and design decisions |
+| **Task Tracker** | See SDK README | All 36 SDK files organized by phase |
+| **Completion Walkthrough** | See SDK README | Implementation summary and statistics |
 
 ### Related Documentation
 
 | Document | Purpose |
 |----------|---------|
-| [AI_AGENTS_GUIDE.md](file:///D:/templates/MicroMind-Base-Template/AI_AGENTS_GUIDE.md) | Main agents guide for the entire template |
-| [SAAS.md](file:///D:/templates/MicroMind-Base-Template/SAAS.md) | Multi-tenant architecture guide |
-| [BRANDING.md](file:///D:/templates/MicroMind-Base-Template/BRANDING.md) | Executive Gold theme guide |
-| [V4_SDK_REFERENCE.md](file:///D:/templates/MicroMind-Base-Template/V4_SDK_REFERENCE.md) | Frontend SDK reference |
+| [AI_AGENTS_GUIDE.md](AI_AGENTS_GUIDE.md) | Main agents guide for the entire template |
+| [SAAS.md](SAAS.md) | Multi-tenant architecture guide |
+| [BRANDING.md](BRANDING.md) | Executive Gold theme guide |
+| [V4_SDK_REFERENCE.md](V4_SDK_REFERENCE.md) | Frontend SDK reference |
 
 ---
 
@@ -140,7 +169,7 @@ server/src/sdk/
     ├── dateHelpers.js      # Date utilities
     ├── encryption.js       # JWT, bcrypt, crypto
     ├── permissions.js      # Permission checking
-    └── subscriptionPlans.js # Plan definitions
+    └── subscriptionPlans.js # Quota engine — DERIVES plans from server/src/config/planConfig.js
 ```
 
 ### Statistics
@@ -204,6 +233,10 @@ router.post('/upload',
 ```
 
 ### Pattern 3: Email Notification
+
+> **Note:** the template's ACTIVE transport is `server/src/services/emailService.js`
+> (Resend / SMTP / console fallback) — prefer it for app emails. The SDK
+> `services.email` (SendGrid) shown below is an unwired alternative.
 
 ```javascript
 const { services } = require('./src/sdk');
@@ -380,7 +413,9 @@ const {
 ```javascript
 const { services } = require('./src/sdk');
 
-services.email      // Email service (SendGrid)
+services.email      // Email service (SendGrid) — UNWIRED alternative; the app's
+                    // active transport is server/src/services/emailService.js
+                    // (Resend / SMTP / console fallback)
 services.file       // S3 file service
 services.pdf        // PDF generation
 services.excel      // Excel/CSV export
@@ -406,10 +441,10 @@ const {
   validateQuery,     // Query validation
   validateParams,    // Params validation
   rateLimit,         // Custom rate limit
-  apiRateLimit,      // API rate limit (100/min)
-  authRateLimit,     // Auth rate limit (5/min)
-  errorHandler,      // Central error handler
-  notFoundHandler,   // 404 handler
+  apiRateLimit,      // API rate limit (100/min) — applied to /api/v1/ai + /api/v1/copilot
+  authRateLimit,     // Auth rate limit (5 attempts / 15 min) — applied to login/register/forgot/reset/accept-invite
+  errorHandler,      // Central error handler (mounted in index.js)
+  notFoundHandler,   // 404 handler (mounted in index.js)
   auditMiddleware    // Auto audit logging
 } = require('./src/sdk');
 ```
@@ -634,17 +669,15 @@ AWS_S3_BUCKET=your-bucket
 **Issue: Email not sending**
 
 ```javascript
-// Solution: Check SendGrid configuration
+// The app's active transport is server/src/services/emailService.js —
+// it auto-detects from .env: RESEND_API_KEY (Resend) → SMTP_HOST (SMTP)
+// → console fallback (invite links shown in the UI).
+RESEND_API_KEY=re_xxx        // easiest: free tier at resend.com
+
+// Only if you deliberately wired the SDK SendGrid service instead:
 EMAIL_PROVIDER=sendgrid
 SENDGRID_API_KEY=your-key
 EMAIL_FROM=noreply@example.com
-
-// Test email service
-const result = await services.email.sendEmail({
-  to: 'test@example.com',
-  subject: 'Test',
-  html: '<p>Test email</p>'
-});
 ```
 
 **Issue: Cache not working**
@@ -710,10 +743,9 @@ NODE_ENV=development
 
 ### Step-by-Step Guides
 
-1. **[SDK README](file:///D:/templates/MicroMind-Base-Template/server/src/sdk/README.md)** - Start here for complete SDK documentation
-2. **[Implementation Plan](file:///C:/Users/Melsaied/.gemini/antigravity/brain/e4dde1c9-29ca-432c-b07c-1761c8cb33dd/backend_sdk_implementation_plan.md)** - Understand SDK architecture
-3. **[SAAS.md](file:///D:/templates/MicroMind-Base-Template/SAAS.md)** - Multi-tenant architecture
-4. **[AI_AGENTS_GUIDE.md](file:///D:/templates/MicroMind-Base-Template/AI_AGENTS_GUIDE.md)** - Full template guide
+1. **[SDK README](server/src/sdk/README.md)** - Start here for complete SDK documentation
+2. **[SAAS.md](SAAS.md)** - Multi-tenant architecture
+3. **[AI_AGENTS_GUIDE.md](AI_AGENTS_GUIDE.md)** - Full template guide
 
 ### Quick Reference Cards
 
@@ -809,15 +841,13 @@ await services.import.bulkInsert('model', valid, orgId);
 
 ### Primary Documentation
 
-- **[SDK README](file:///D:/templates/MicroMind-Base-Template/server/src/sdk/README.md)** - Complete SDK docs (900+ lines)
-- **[Implementation Plan](file:///C:/Users/Melsaied/.gemini/antigravity/brain/e4dde1c9-29ca-432c-b07c-1761c8cb33dd/backend_sdk_implementation_plan.md)** - Architecture & design
-- **[Completion Walkthrough](file:///C:/Users/Melsaied/.gemini/antigravity/brain/e4dde1c9-29ca-432c-b07c-1761c8cb33dd/backend_sdk_completion_walkthrough.md)** - Implementation summary
+- **[SDK README](server/src/sdk/README.md)** - Complete SDK docs (900+ lines)
 
 ### Related Guides
 
-- **[AI_AGENTS_GUIDE.md](file:///D:/templates/MicroMind-Base-Template/AI_AGENTS_GUIDE.md)** - Main template guide
-- **[SAAS.md](file:///D:/templates/MicroMind-Base-Template/SAAS.md)** - Multi-tenant guide
-- **[V4_SDK_REFERENCE.md](file:///D:/templates/MicroMind-Base-Template/V4_SDK_REFERENCE.md)** - Frontend SDK
+- **[AI_AGENTS_GUIDE.md](AI_AGENTS_GUIDE.md)** - Main template guide
+- **[SAAS.md](SAAS.md)** - Multi-tenant guide
+- **[V4_SDK_REFERENCE.md](V4_SDK_REFERENCE.md)** - Frontend SDK
 
 ### File Locations
 
@@ -827,4 +857,4 @@ await services.import.bulkInsert('model', valid, orgId);
 
 ---
 
-**Built for AI Agents** | **Version 1.0.0** | **Last Updated: February 2, 2026**
+**Built for AI Agents** | **Version 1.2.0** | **Last Updated: July 10, 2026**

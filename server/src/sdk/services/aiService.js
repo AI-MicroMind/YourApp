@@ -6,14 +6,24 @@
  * @module sdk/services/aiService
  */
 
-const { Configuration, OpenAIApi } = require('openai');
 const axios = require('axios');
 
-// Initialize OpenAI
-const configuration = new Configuration({
-    apiKey: process.env.OPENAI_API_KEY
-});
-const openai = new OpenAIApi(configuration);
+// OpenAI (v4 SDK) is an OPTIONAL dependency — lazy-required so this module loads
+// even when `openai` isn't installed. It only errors if an OpenAI-backed function
+// is actually called. To enable: `npm i openai`.
+let _openai;
+function getOpenAI() {
+    if (!_openai) {
+        let OpenAI;
+        try {
+            OpenAI = require('openai');
+        } catch {
+            throw new Error("The 'openai' package is not installed. Run: npm i openai");
+        }
+        _openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    }
+    return _openai;
+}
 
 // AI MicroMind configuration
 const AI_MICROMIND_URL = process.env.AI_MICROMIND_API_URL;
@@ -38,15 +48,15 @@ async function chatCompletion(messages, options = {}) {
             ? [{ role: 'system', content: systemPrompt }, ...messages]
             : messages;
 
-        const response = await openai.createChatCompletion({
+        const response = await getOpenAI().chat.completions.create({
             model,
             messages: conversationMessages,
             temperature,
             max_tokens: maxTokens
         });
 
-        const completion = response.data.choices[0].message;
-        const tokensUsed = response.data.usage.total_tokens;
+        const completion = response.choices[0].message;
+        const tokensUsed = response.usage.total_tokens;
 
         return {
             content: completion.content,
@@ -67,13 +77,13 @@ async function chatCompletion(messages, options = {}) {
  */
 async function generateEmbeddings(text) {
     try {
-        const response = await openai.createEmbedding({
+        const response = await getOpenAI().embeddings.create({
             model: 'text-embedding-ada-002',
             input: text
         });
 
         return {
-            vector: response.data.data[0].embedding,
+            vector: response.data[0].embedding,
             model: 'text-embedding-ada-002'
         };
     } catch (error) {
